@@ -1,0 +1,37 @@
+/* Showreel player: one rule for every case page.  */
+.reel-band { position: relative; overflow: hidden; background: #ECEEF5; padding: 48px 40px; }
+.reel { max-width: 1280px; margin: 0 auto; }
+.reel-cover { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: transparent;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%), linear-gradient(180deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%), linear-gradient(180deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  mask-composite: intersect; }
+.reel-video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; cursor: pointer; }
+.reel-bar { display: flex; align-items: center; gap: 24px; margin-top: 16px; }
+.reel-toggle { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 1px solid rgba(16,16,20,0.2); border-radius: 50%; background: #fff; color: #101014; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.reel-toggle:hover { background: #101014; color: #fff; border-color: #101014; }
+.reel-toggle:focus-visible { outline: 2px solid #5b53d6; outline-offset: 3px; }
+.reel-toggle svg { display: block; }
+.reel-toggle[data-state="playing"] .i-play, .reel-toggle[data-state="paused"] .i-pause { display: none; }
+.reel-chapters { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; }
+.reel-ch { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 8px 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: #62626e; transition: color .2s; }
+.reel-ch:hover, .reel-ch.is-on { color: #101014; }
+.reel-ch:focus-visible { outline: 2px solid #5b53d6; outline-offset: 4px; border-radius: 4px; }
+.reel-ch-label { display: flex; align-items: center; gap: 10px; font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; }
+.reel-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.reel-track { position: relative; display: block; height: 2px; background: rgba(16,16,20,0.12); border-radius: 2px; overflow: hidden; }
+.reel-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; }
+/* Phone: one timeline. Chapters are its segments, as long as they last (reel.js sets flex-grow), with a tick at each start; only the current name is shown. */
+@media (max-width: 640px) {
+  .reel-band { padding: 24px 20px; }
+  .reel-bar { gap: 16px; }
+  .reel-chapters { position: relative; display: flex; gap: 0; height: 56px; }
+  .reel-ch { position: static; flex: 1 1 0; min-width: 0; display: block; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .reel-ch:focus-visible { outline-offset: -2px; }
+  .reel-ch-label { position: absolute; left: 0; right: 0; bottom: 31px; align-items: flex-start; line-height: 14px; letter-spacing: 0; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .reel-ch.is-on .reel-ch-label { opacity: 1; }
+  .reel-dot { margin-top: 3px; }
+  .reel-track { height: 12px; margin-top: 32px; border-radius: 0; background: linear-gradient(rgba(16,16,20,0.16), rgba(16,16,20,0.16)) 0 50% / 100% 2px no-repeat; }
+  .reel-ch + .reel-ch .reel-track { border-left: 2px solid #101014; }
+  .reel-fill { top: 5px; bottom: 5px; border-radius: 0; }
+}
