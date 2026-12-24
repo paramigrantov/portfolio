@@ -1,0 +1,75 @@
+/* Blocks of a case page, shared by every case.  */
+.demo-band { position: relative; overflow: hidden; background: linear-gradient(118deg, #dcd9f6 0%, #f0eefc 38%, #d3dbf4 70%, #e9e6f9 100%); padding: 48px 40px; }
+.demo-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.key { margin: 0; padding: 20px 24px; background: #f5f4fb; border-radius: 10px; font-size: 18px; line-height: 1.45; letter-spacing: -0.01em; }
+@media (max-width: 640px) { .demo-band { padding: 24px 20px; } }
+.zoom { display: block; width: 100%; margin: 0; padding: 0; border: 1px solid rgba(16,16,20,0.12); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.zoom img { display: block; width: 100%; height: auto; }
+.zoom:focus-visible { outline: 3px solid #5b53d6; outline-offset: 3px; }
+.board { display: block; width: 100%; height: auto; border: 1px solid rgba(16,16,20,0.12); border-radius: 10px; }
+.board-wide { max-width: 1280px; margin: 0 auto; }
+.cap { margin: 8px 0 0; font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; line-height: 1.5; color: #6f6f7d; }
+.tools { width: 100%; margin: 8px 0 0; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.tools caption { padding: 0 0 12px; text-align: left; font-weight: 600; }
+.tools th { padding: 0 16px 8px 0; text-align: left; font-family: 'Fragment Mono', monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.05em; color: #6f6f7d; }
+.tools td { width: 33.33%; padding: 16px 16px 16px 0; vertical-align: top; border-top: 1px solid rgba(16,16,20,0.12); }
+.tools tr:last-child td { border-bottom: 1px solid rgba(16,16,20,0.12); }
+@media (max-width: 640px) {
+  .tools, .tools caption, .tools tbody, .tools tr, .tools td { display: block; width: auto; }
+  .tools thead { display: none; }
+  .tools tr { padding: 16px 0; border-top: 1px solid rgba(16,16,20,0.12); }
+  .tools tr:last-child { border-bottom: 1px solid rgba(16,16,20,0.12); }
+  .tools td, .tools tr:last-child td { padding: 0; border: 0; }
+  .tools td + td { margin-top: 10px; }
+  .tools td::before { content: attr(data-label); display: block; font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6f6f7d; }
+}
+.stages { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(16,16,20,0.12); }
+.stages li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 180px; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(16,16,20,0.12); font-size: 16px; line-height: 1.5; align-items: baseline; }
+.stages .n { font-family: 'Fragment Mono', monospace; font-size: 12px; color: #6f6f7d; }
+.stages .s { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #55555f; }
+.stages .s .demo-dot { margin-top: 6px; }
+@media (max-width: 640px) { .stages li { grid-template-columns: 24px minmax(0, 1fr); } .stages .s { grid-column: 2; } }
+.duo figure, .tiles figure { margin: 0; }
+.duo, .tiles { max-width: 1280px; margin: 0 auto; }
+.duo .zoom, .tiles .zoom { box-shadow: 0 24px 60px rgba(58,52,120,0.18); }
+.duo figcaption, .tiles figcaption { margin: 0 0 12px; display: flex; align-items: baseline; gap: 10px; font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; line-height: 1.5; color: #3a3a44; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.duo-cards { max-width: 960px; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 24px; }
+.tiles figure { display: flex; flex-direction: column; min-width: 0; grid-column: span 2; }
+.tiles .w3 { grid-column: span 3; }
+.tiles .w4 { grid-column: span 4; grid-row: span 2; }
+.tiles .w4 .zoom img { height: 100%; }
+.tiles .tall { grid-row: span 2; }
+.tiles .zoom { flex: 1; }
+.tiles .zoom img { aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+.tiles .tall .zoom { position: relative; min-height: 0; }
+.tiles .tall .zoom img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.tiles .n { flex: none; color: #5b53d6; }
+@media (max-width: 1024px) {
+  .tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tiles figure, .tiles .w3 { grid-column: span 1; }
+  .tiles .tall { grid-row: auto; }
+  .tiles .w4 { grid-column: 1 / -1; grid-row: auto; }
+  .tiles .w3:first-child { grid-column: 1 / -1; }
+  .tiles .tall .zoom { aspect-ratio: 958 / 1100; }
+}
+@media (max-width: 640px) {
+  .duo, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tiles figure, .tiles .w3, .tiles .w3:first-child, .tiles .w4 { grid-column: auto; grid-row: auto; }
+}
+.pairs { display: flex; flex-direction: column; gap: 1px; background: rgba(16,16,20,0.12); border-radius: 10px; overflow: hidden; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px 24px; background: #fff; }
+.pair p { margin: 0; font-size: 16px; line-height: 1.5; }
+.pair .k { font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6f6f7d; margin-bottom: 6px; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; gap: 12px; } }
+/* Enlarged picture (zoom.js). The close button has a row of its own, so it never covers the picture */
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: rgba(10,10,14,0.92); cursor: zoom-out; }
+.lightbox-close { flex: none; align-self: flex-end; width: 44px; height: 44px; margin: 12px 24px 0; padding: 0; border: none; border-radius: 50%; background: rgba(60,60,70,0.9); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.lightbox-close:focus-visible, .lightbox-area:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox-area:focus-visible { outline-offset: -2px; }
+.lightbox-area { flex: 1; min-height: 0; display: flex; padding: 12px 32px 32px; overflow: auto; overscroll-behavior: contain; }
+.lightbox img { display: block; flex: none; margin: auto; height: auto; border-radius: 6px; cursor: default; }
+.lightbox.is-small img { cursor: zoom-in; }
+.lightbox.is-big img { cursor: zoom-out; }
+@media (max-width: 640px) { .lightbox-close { margin: 8px 12px 0; } .lightbox-area { padding: 8px 12px 12px; } }

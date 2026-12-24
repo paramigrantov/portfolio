@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner onboarding platform: case study</title>
+<meta name="description" content="A case study by Kate Palu: from an application landing page to a partner portal. Research, a status model and three interfaces">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Partner onboarding platform">
+<meta property="og:description" content="A case study by Kate Palu: from an application landing page to a partner portal. Research, a status model and three interfaces">
+<meta property="og:image" content="https://ru.katepalu.com/assets/share/partners-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://katepalu.com/partner-onboarding/">
+<link rel="canonical" href="https://katepalu.com/partner-onboarding/">
+<link rel="alternate" hreflang="en" href="https://katepalu.com/partner-onboarding/">
+<link rel="alternate" hreflang="ru" href="https://ru.katepalu.com/partner-onboarding/">
+<link rel="alternate" hreflang="x-default" href="https://katepalu.com/partner-onboarding/">
+<link rel="icon" type="image/png" href="../../assets/share/icon-64.png">
+<link rel="apple-touch-icon" href="../../assets/share/icon-180.png">
+<link rel="preload" href="../../fonts/ProdigySans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../logo.css">
+<link rel="stylesheet" href="../../footer.css">
+<link rel="stylesheet" href="../../next-case.css">
+<link rel="stylesheet" href="../../case.css">
+<link rel="stylesheet" href="../../fonts-ru.css">
+<link rel="stylesheet" href="../../reel.css">
+<link rel="stylesheet" href="../../site.css">
+<style>
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @media (max-width: 1024px) {
+    [data-grid="split"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [data-grid="split"] > div:first-child { position: static !important; }
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+  @media (max-width: 640px) {
+    [data-grid="pair"] { grid-template-columns: 1fr !important; }
+    [data-grid="meta"] { grid-template-columns: 1fr !important; }
+    [data-pad] { padding-left: 20px !important; padding-right: 20px !important; }
+    h1 { letter-spacing: -0.02em; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #101014; -webkit-font-smoothing: antialiased; }
+  a { color: #101014; text-decoration: none; }
+  a:hover { color: #5b53d6; }
+  [data-reveal].armed { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+  [data-reveal].armed.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal].armed { transition: none; opacity: 1; transform: none; } }
+</style>
+<script defer src="../../header.js"></script>
+<script defer src="../../footer.js"></script>
+<script defer src="../../zoom.js"></script>
+<script defer src="../../anchors.js"></script>
+<script defer src="../../reel.js"></script>
+</head>
+<body>
+<div style="background:#fff; font-family:'Prodigy Sans', Helvetica, 'Helvetica Neue', Arial, sans-serif; letter-spacing:-0.01em">
+
+  <header class="site-header" data-pad="" style="position:sticky; top:0; z-index:30; padding:20px 40px; background:rgba(255,255,255,0.86); backdrop-filter:blur(12px)">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; max-width:1280px; margin:0 auto">
+      <a class="logo logo-en" href="../../en/" aria-label="Kate Palu, home page"></a>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:24px">
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a href="../../en/#works">Work</a>
+          <a href="../../en/#experience">Experience</a>
+          <a href="../../en/#about">About</a>
+        </nav>
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="resume" href="../../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
+          <a class="lang" href="../../partner-onboarding/" lang="ru" aria-label="Русский (RU)"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section data-pad="" style="padding:96px 40px 24px; max-width:1360px; margin:0 auto">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start">
+      <div>
+        <h1 style="margin:0 0 16px; font-size:clamp(34px, 3.4vw, 48px); font-weight:400; line-height:1.12; letter-spacing:-0.03em; max-width:24ch">Partner onboarding platform: from an&nbsp;application landing page to&nbsp;a&nbsp;partner portal</h1>
+        <p style="margin:0 0 24px; font-size:18px; line-height:1.4; max-width:44ch">For staffing partners that supply couriers and order pickers, and the&nbsp;managers who onboard them</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">0→1 MVP</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">B2B</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Service blueprint</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Status model</span></div>
+        </div>
+      </div>
+      <div>
+        <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; padding-bottom:24px; border-bottom:1px solid rgba(16,16,20,0.12)">
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Role</p><p style="margin:0; font-size:16px; line-height:1.45">Senior Product Designer: research, process design, UX/UI, usability testing</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Team</p><p style="margin:0; font-size:16px; line-height:1.45">Product manager, analyst, business stakeholders, development team</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Timeline</p><p style="margin:0; font-size:16px; line-height:1.45">About a&nbsp;year</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Product</p><p style="margin:0; font-size:16px; line-height:1.45">Platform for partners of&nbsp;a&nbsp;large quick-commerce retailer in Russia: landing page, partner portal, manager workspace</p></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:24px; margin-top:24px; max-width:62ch">
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Challenge</p><p style="margin:0; font-size:16px; line-height:1.55">The&nbsp;business asked for a&nbsp;landing page to collect applications. Onboarding a&nbsp;partner took 1.5–3 months, and the&nbsp;goal was to cut it to 14 days.</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">What I&nbsp;did</p><p style="margin:0; font-size:16px; line-height:1.55">I&nbsp;studied the&nbsp;process with an&nbsp;analyst. As a&nbsp;result, the&nbsp;task grew from collecting applications to&nbsp;a&nbsp;space where partners see the&nbsp;whole path. I&nbsp;designed a&nbsp;shared status model and three interfaces.</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Result</p><p style="margin:0; font-size:16px; line-height:1.55">Two of&nbsp;the&nbsp;five stages are live. Several applications have gone through the&nbsp;new flow, which is too few for metrics. The&nbsp;project is now on pause.</p></div>
+        </div>
+        <p style="margin:20px 0 0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d; line-height:1.5; max-width:609px">The&nbsp;company name, interface and data have been changed under an&nbsp;NDA</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="reel-band" data-pad="">
+    <div class="reel" data-reel="">
+      <div class="reel-cover">
+        <video class="reel-video" data-reel-video="" muted="muted" loop="loop" playsinline="playsinline" preload="none" poster="../../media/partners-reel-en-poster.webp" aria-label="Video without sound: the partner’s path from an application on the website to a status shared with the manager">
+          <source src="../../media/partners-reel-en@2x.mp4" type="video/mp4" media="(min-width: 721px)">
+          <source src="../../media/partners-reel-en.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="reel-bar">
+        <button type="button" class="reel-toggle" data-reel-toggle="" data-state="paused" aria-label="Play video"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2l8 5-8 5z" fill="currentColor"></path></svg></button>
+        <div class="reel-chapters" role="group" aria-label="Video chapters">
+          <button type="button" class="reel-ch is-on" data-reel-ch="" data-from="0" data-to="12.2"><span class="reel-ch-label"><span class="reel-dot" style="background:#465EE2" aria-hidden="true"></span>Partner applies</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#465EE2"></span></span></button>
+          <button type="button" class="reel-ch" data-reel-ch="" data-from="12.2" data-to="19.3"><span class="reel-ch-label"><span class="reel-dot" style="background:#2E2E2E" aria-hidden="true"></span>Manager approves access</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#2E2E2E"></span></span></button>
+          <button type="button" class="reel-ch" data-reel-ch="" data-from="19.3" data-to="38.3"><span class="reel-ch-label"><span class="reel-dot" style="background:#465EE2" aria-hidden="true"></span>Partner chooses a&nbsp;service</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#465EE2"></span></span></button>
+          <button type="button" class="reel-ch" data-reel-ch="" data-from="38.3" data-to="53.2"><span class="reel-ch-label"><span class="reel-dot" style="background:#2E2E2E" aria-hidden="true"></span>One status for both</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#2E2E2E"></span></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Context</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Onboarding took months and couldn’t keep up with peak demand</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;company hires couriers and order pickers through external partner companies. After onboarding, a&nbsp;partner needs a&nbsp;few more months to ramp up. By that time the&nbsp;peak had passed: the&nbsp;company was left short of people, and the&nbsp;new partner had no work and could leave.</p>
+        <div data-grid="pair" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:8px; background:rgba(16,16,20,0.12)"><div style="background:#fff; padding:24px"><p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">1.5–3 months</p><p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">to onboard one partner</p></div><div style="background:#fff; padding:24px"><p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">1 person</p><p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">knew the&nbsp;whole process</p></div><div style="background:#fff; padding:24px"><p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">Email and Excel</p><p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">instead of one place for applications</p></div></div>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Research</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;task grew from a&nbsp;landing page to&nbsp;a&nbsp;partner portal</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;original request was a&nbsp;landing page for collecting applications. The&nbsp;analyst and I&nbsp;interviewed stakeholders, managers and partners. We had no access to potential partners, so we talked to current ones.</p>
+        <div class="pairs">
+          <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div><p class="k">The&nbsp;request</p><p>A&nbsp;landing page for collecting applications</p></div></div>
+          <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div><p class="k">What we learned</p><p>After sending the&nbsp;documents, partners didn’t know what was happening and wrote to&nbsp;the&nbsp;manager. Managers had no single place for all applications</p></div></div>
+          <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div><p class="k">What we made</p><p>The&nbsp;landing page stayed as the&nbsp;entry point. Behind it, we added a&nbsp;portal where partners see their application status, and a&nbsp;manager workspace</p></div></div>
+        </div>
+        <p style="margin:0; font-size:16px; line-height:1.6">Later it became clear that this was the&nbsp;first step toward a&nbsp;portal for active partners.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">What else we learned:</strong></p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li><strong style="font-weight:600">Rates and contract.</strong> Every rate change required a&nbsp;contract amendment, thousands of them a&nbsp;year. A&nbsp;standard contract that partners accept online would remove this work, but partners won’t accept it without knowing the&nbsp;rates</li><li><strong style="font-weight:600">Ramp-up.</strong> Signing the&nbsp;contract doesn’t make a&nbsp;partner ready to work, so ramp-up is a&nbsp;separate stage</li></ul>
+        <figure style="margin:8px 0"><img class="board" src="../../assets/partners/board-interviews.webp" width="900" height="388" loading="lazy" alt="Overview of the partner interview board: questions, hypotheses and grouped notes"><figcaption class="cap">Partner interviews: questions, hypotheses, notes by stage and insights</figcaption></figure>
+        <table class="tools"><caption>Methods that helped make decisions</caption><thead><tr><th scope="col">Question</th><th scope="col">Method</th><th scope="col">Decision</th></tr></thead><tbody><tr><td data-label="Question">Where do partners get lost?</td><td data-label="Method">Interviews</td><td data-label="Decision">Show partners the&nbsp;application status</td></tr><tr><td data-label="Question">Why is each screen needed?</td><td data-label="Method">Job stories in task tickets</td><td data-label="Decision">Tie each screen to&nbsp;a&nbsp;specific need</td></tr><tr><td data-label="Question">Which hiring stages to improve now?</td><td data-label="Method">Service blueprint</td><td data-label="Decision">Focus on onboarding, leave the&nbsp;rest for later</td></tr><tr><td data-label="Question">Will partners understand the&nbsp;service?</td><td data-label="Method">Usability test</td><td data-label="Decision">Redesign the&nbsp;service card</td></tr></tbody></table>
+      </div>
+    </div>
+
+  </section>
+
+  <section data-pad="" style="padding:0 40px; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Decisions</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">One process and one status for partner and manager</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Shared status.</strong> When the&nbsp;manager changes the&nbsp;status, the&nbsp;partner immediately sees what is happening with the&nbsp;application and what to do next. Emails are tied to&nbsp;the&nbsp;same transitions.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Manual steps in&nbsp;the&nbsp;first version.</strong> We kept the&nbsp;security check and contract signing outside the&nbsp;product to avoid waiting for integrations with legacy systems. The&nbsp;trade-off: the&nbsp;manager passes the&nbsp;application on and changes the&nbsp;status by hand.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Clear parts first.</strong> With the&nbsp;product manager and the&nbsp;business, we decided to start with applications and work on rates in parallel. The&nbsp;cost became clear later: rates blocked the&nbsp;move to&nbsp;the&nbsp;standard contract.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Beyond one product.</strong> At&nbsp;the&nbsp;same time, the&nbsp;team was working on&nbsp;a&nbsp;strategy for hiring products. As part of it, I&nbsp;created a&nbsp;service blueprint of&nbsp;the&nbsp;whole process: nine stages, roles, tools and touchpoints.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section data-pad="" style="padding:0 40px 96px; max-width:1360px; margin:0 auto" aria-label="Service blueprint of the hiring process">
+    <figure class="board-wide"><img class="board" src="../../assets/partners/board-blueprint.webp" width="1280" height="449" loading="lazy" alt="Overview of the service blueprint: nine hiring stages, roles, tools and touchpoints. The bracket at the top groups partner onboarding and ramp-up"><figcaption class="cap">Service blueprint of&nbsp;the&nbsp;hiring process. The&nbsp;bracket marks what we decided to improve first</figcaption></figure>
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="One application as the manager and the partner see it">
+    <div class="duo">
+      <figure><figcaption><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span>Manager has accepted the&nbsp;documents</figcaption><button type="button" id="zoom-mgr" class="zoom" aria-label="Enlarge: Manager’s application card with the status “Documents accepted”"><img src="../../assets/partners/en/status-manager.webp" alt="Manager’s application card with the status “Documents accepted”"></button></figure>
+      <figure><figcaption><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Partner immediately sees the&nbsp;next step</figcaption><button type="button" id="zoom-partner" class="zoom" aria-label="Enlarge: The same application in the partner portal at the “Meeting with a manager” stage"><img src="../../assets/partners/en/status-partner.webp" alt="The same application in the partner portal at the “Meeting with a manager” stage"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Testing</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;test showed that the&nbsp;service description needed a&nbsp;redesign</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;usability test participants were managers at partner companies who sign contracts with clients. All of them submitted an&nbsp;application and called the&nbsp;interface simple, but everyone struggled with the&nbsp;terms on&nbsp;the&nbsp;service card. The&nbsp;idea of&nbsp;a&nbsp;standard contract was also unclear.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">What I&nbsp;changed on&nbsp;the&nbsp;service card:</strong></p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li>Merged repeated terms</li><li>Separated what the&nbsp;client provides from what the&nbsp;partner provides</li><li>Removed unclear wording</li></ul>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Service card before and after the test">
+    <div class="duo duo-cards">
+      <figure><figcaption>Before the&nbsp;test</figcaption><button type="button" id="zoom-before" class="zoom" aria-label="Enlarge: Service card before the test: terms are repeated for each service"><img src="../../assets/partners/en/card-before.webp" alt="Service card before the test: terms are repeated for each service" loading="lazy"></button></figure>
+      <figure><figcaption>After the&nbsp;test</figcaption><button type="button" id="zoom-after" class="zoom" aria-label="Enlarge: Service card after the test: general terms are grouped, and what the client and the partner provide is listed separately"><img src="../../assets/partners/en/card-after.webp" alt="Service card after the test: general terms are grouped, and what the client and the partner provide is listed separately" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 48px; max-width:1360px; margin:0 auto">
+    <div data-reveal="">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">How it works</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Landing page, portal and workspace as one path</h2>
+    </div>
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="The partner’s path in five screens">
+    <div class="tiles">
+      <figure class="w3"><figcaption><span class="n">1</span><span>A&nbsp;company applies</span></figcaption><button type="button" id="zoom-land" class="zoom" aria-label="Enlarge: Landing page inviting companies to become partners"><img src="../../assets/partners/en/landing.webp" alt="Landing page inviting companies to become partners" loading="lazy"></button></figure>
+      <figure class="w3"><figcaption><span class="n">2</span><span>The&nbsp;manager sees it in&nbsp;the&nbsp;list</span></figcaption><button type="button" id="zoom-wide" class="zoom" aria-label="Enlarge: Manager’s list of access applications"><img src="../../assets/partners/en/requests-wide.webp" alt="Manager’s list of access applications" loading="lazy"></button></figure>
+      <figure><figcaption><span class="n">3</span><span>Partner chooses a&nbsp;service</span></figcaption><button type="button" id="zoom-choice" class="zoom" data-full="../../assets/partners/en/choice.webp" aria-label="Enlarge: Choosing a service in the partner portal"><img src="../../assets/partners/en/choice-crop.webp" alt="Choosing a service in the partner portal" loading="lazy"></button></figure>
+      <figure><figcaption><span class="n">4</span><span>Adds details and documents</span></figcaption><button type="button" id="zoom-form" class="zoom" data-full="../../assets/partners/en/form.webp" aria-label="Enlarge: Service application form with documents"><img src="../../assets/partners/en/form-crop.webp" alt="Service application form with documents" loading="lazy"></button></figure>
+      <figure><figcaption><span class="n">5</span><span>The&nbsp;manager handles the&nbsp;application</span></figcaption><button type="button" id="zoom-change" class="zoom" data-full="../../assets/partners/en/status-change.webp" aria-label="Enlarge: The manager changes the status of a service application in the list"><img src="../../assets/partners/en/status-change-crop.webp" alt="The manager changes the status of a service application in the list" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Outcome</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Two of five stages are live, the&nbsp;effect hasn’t been measured yet</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <ol class="stages"><li><span class="n">1</span><span>Access application: landing page, manager review, invitation to&nbsp;the&nbsp;portal</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Live</span></li><li><span class="n">2</span><span>Service application: the&nbsp;partner chooses services, the&nbsp;manager processes it</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Live</span></li><li><span class="n">3</span><span>Linking the&nbsp;contract number before the&nbsp;partner is onboarded</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Designed</span></li><li><span class="n">4</span><span>Uploading the&nbsp;standard contract and viewing it in&nbsp;the&nbsp;portal</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Ready for development</span></li><li><span class="n">5</span><span>Managing coefficients, tax settings and rates</span><span class="s"><span class="demo-dot" style="background:#B3B3BF" aria-hidden="true"></span>Coefficients and taxes are designed, rates are on hold until requirements are clarified</span></li></ol>
+        <p style="margin:0; font-size:16px; line-height:1.6">According to&nbsp;the&nbsp;manager, the&nbsp;first feedback from partners was positive. Onboarding within 14 days is still a&nbsp;goal, not a&nbsp;result.</p>
+        <figure style="margin:8px 0 0"><button type="button" id="zoom-factors" class="zoom" aria-label="Enlarge: Coefficient table in edit mode"><img src="../../assets/partners/en/factors.webp" alt="Coefficient table in edit mode" loading="lazy"></button><figcaption class="cap">The&nbsp;payment model was expected to change, so managers enter coefficients as data, and no formulas are built into the&nbsp;interface</figcaption></figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Takeaways</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">I&nbsp;would suggest starting with rates earlier</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">What happened.</strong> Onboarding with a&nbsp;standard contract doesn’t work without rates. The&nbsp;link was visible after the&nbsp;first research, but no one expected rates to stop the&nbsp;move to&nbsp;the&nbsp;new contract type and delay the&nbsp;project.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Why rates didn’t move forward.</strong> The&nbsp;process owners weren’t ready to rebuild it, the&nbsp;legacy system was hard to rework, and every change needed new approvals.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">What I&nbsp;would do differently.</strong> I&nbsp;would raise this dependency right away, check how hard it is to remove, and suggest starting with rates.</p>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">More</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What I&nbsp;can talk about in&nbsp;an&nbsp;interview</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <div style="display:flex; flex-direction:column; gap:16px"><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">01</p><p style="margin:0; font-size:16px">How a&nbsp;landing page request grew into a&nbsp;partner space</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">02</p><p style="margin:0; font-size:16px">How the&nbsp;service blueprint helped set strategy priorities</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">03</p><p style="margin:0; font-size:16px">How I&nbsp;worked with the&nbsp;owners of&nbsp;the&nbsp;rates process</p></div></div>
+        <div style="padding-bottom:96px"><div><a href="#contact" style="display:inline-flex; align-items:center; justify-content:center; padding:14px 22px; border:1px solid rgba(16,16,20,0.2); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#101014; text-decoration:none; white-space:nowrap; transition:background .25s, color .25s, border-color .25s" class="btn">Get in touch →</a></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <nav class="nx" aria-label="Next case">
+    <a data-reveal="" href="../../en/health-certificates/">
+      <div class="nx-text">
+        <p class="nx-label">Next case</p>
+        <h2>Courier health certificate tracking</h2>
+        <p class="nx-sub">From a&nbsp;manual report to&nbsp;a&nbsp;service on&nbsp;the&nbsp;HR&nbsp;platform</p>
+        <span class="nx-go">View case →</span>
+      </div>
+      <span class="nx-cover nx-medbook" aria-hidden="true"><img class="s1" src="../../assets/medbook/en/table.webp" width="2560" height="1600" alt="" loading="lazy"><img class="s2" src="../../assets/medbook/en/card.webp" width="958" height="1360" alt="" loading="lazy"></span>
+    </a>
+  </nav>
+
+  <footer id="contact" class="ft">
+    <div class="ft-in">
+      <div class="ft-row">
+        <h2>I’d be glad to work together</h2>
+        <div>
+          <p class="ft-lead">Looking for a&nbsp;Senior Product Designer role in&nbsp;a&nbsp;distributed product team</p>
+          <ul class="ft-list">
+            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="resume" class="ft-link" href="../../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-row ft-foot">
+        <img class="ft-sign" src="../../assets/footer/sign-en.svg" width="1044" height="174" alt="Kate Palu">
+        <span class="ft-mono">Brazil, now <local-time zone="America/Sao_Paulo"></local-time> <span style="white-space:nowrap">(UTC-3)</span></span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script>(function () {
+  var all = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  all.forEach(function (el) {
+    el.classList.add("armed");
+    requestAnimationFrame(function () { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
+  });
+  setTimeout(function () { all.forEach(function (el) { el.classList.add("in"); }); }, 2500);
+})();</script>
+</body>
+</html>

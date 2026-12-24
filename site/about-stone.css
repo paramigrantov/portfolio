@@ -1,0 +1,45 @@
+/* "Фото под камнем": scene styles. Size variables are set by about-stone.js */
+@font-face { font-family: 'Bad Script'; src: url('fonts/BadScript-Cyrillic.woff2') format('woff2'); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Bad Script'; src: url('fonts/BadScript-Latin.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+photo-stone { display: block; position: relative; isolation: isolate; padding-bottom: 52px; --w: 232px; --h: 290px; --stone: 400px; }
+photo-stone .ps-scene { position: relative; height: var(--scene, 640px); transition: height .6s cubic-bezier(.45,0,.2,1); perspective: 1500px; perspective-origin: 50% 40%; }
+photo-stone .ps-print { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; will-change: transform; -webkit-tap-highlight-color: transparent; }
+photo-stone .ps-print { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+photo-stone .ps-print.is-down, photo-stone .ps-print.is-top { cursor: grab; }
+photo-stone .ps-print.is-held { cursor: grabbing; }
+photo-stone .ps-flat { transition: transform .6s cubic-bezier(.45,0,.2,1), box-shadow .4s ease; }
+photo-stone .ps-print.is-held .ps-flat, photo-stone .ps-print.is-held:hover .ps-flat { transform: translateY(-7px); box-shadow: 0 0 0 0.5px rgba(40,36,30,0.14), 3px 6px 8px rgba(40,36,52,0.1), 14px 26px 38px -8px rgba(40,36,62,0.3); }
+photo-stone .ps-print.is-press .ps-flat { transform: scale(0.978); box-shadow: 0 0 0 0.5px rgba(40,36,30,0.18), 1px 1px 2px rgba(40,36,52,0.2), 2px 3px 7px -2px rgba(40,36,62,0.24); transition: transform .14s ease-out, box-shadow .14s ease-out; }
+photo-stone .ps-stone img { transition: transform .45s cubic-bezier(.45,0,.2,1); }
+photo-stone .ps-stone.is-press img { transform: scale(0.978); transition: transform .14s ease-out; }
+@media (hover: hover) { photo-stone .ps-print.is-top:hover .ps-flat, photo-stone .ps-print.is-down:hover .ps-flat { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { photo-stone .ps-scene { transition: none; } photo-stone .ps-print .ps-flat { transition: none; transform: none !important; } }
+photo-stone .ps-print:focus-visible, photo-stone .ps-stone:focus-visible { outline: 3px solid #5b53d6; outline-offset: 4px; }
+photo-stone .ps-stone:focus-visible { outline: none; }
+photo-stone .ps-stone:focus-visible::after { content: ''; position: absolute; inset: 2% 4%; border: 3px solid #5b53d6; border-radius: 50%; }
+photo-stone .ps-face { position: absolute; inset: 0; overflow: hidden; border-radius: 2px; background: #fdfcf9; }
+photo-stone .ps-flat { position: absolute; inset: 0; border-radius: 2px; box-shadow: 0 0 0 0.5px rgba(40,36,30,0.16), 1px 2px 2px rgba(40,36,52,0.16), 5px 9px 18px -4px rgba(40,36,62,0.26); }
+photo-stone .ps-photo { position: absolute; inset: 11px 11px 11px; background: #ddd center / cover no-repeat; display: grid; place-items: start; padding: 12px; }
+photo-stone .ps-front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.14) 100%); }
+photo-stone .ps-back { background: #f8f5ed; }
+photo-stone .ps-back::after { content: ''; position: absolute; inset: 0; background: url('assets/noise.svg') 0 0 / 200px; opacity: 0.22; mix-blend-mode: multiply; }
+photo-stone .ps-fact { position: absolute; inset: 0; display: grid; align-content: start; padding: 26px 20px; font-family: 'Bad Script', cursive; font-size: calc(var(--w) * 0.108); line-height: 1.42; color: #2c356f; transform: rotate(-3deg); }
+photo-stone .ps-strip { position: absolute; top: 0; left: 0; height: 100%; transform-style: preserve-3d; transform-origin: 0 50%; }
+photo-stone .ps-strip > div { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+photo-stone .ps-strip > div > .ps-face { inset: auto; top: 0; width: var(--w); height: var(--h); border-radius: 0; }
+photo-stone .ps-strip i { position: absolute; inset: 0; background: #1c1a2c; opacity: 0; }
+photo-stone .ps-air { position: absolute; inset: 0; transform-style: preserve-3d; }
+photo-stone .ps-shade { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); background: rgba(40,36,62,0.5); pointer-events: none; opacity: 0; }
+photo-stone .ps-stone { position: absolute; left: 0; top: 0; width: var(--stone); aspect-ratio: 1.25; margin: calc(var(--stone) * -0.4) 0 0 calc(var(--stone) * -0.5); padding: 0; border: 0; background: none; cursor: grab; touch-action: manipulation; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; z-index: 900; }
+photo-stone .ps-stone.is-held { cursor: grabbing; }
+photo-stone .ps-stone img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+photo-stone .ps-stone .ps-hit { position: absolute; left: 21%; top: 21%; width: 58%; height: 58%; border-radius: 50%; pointer-events: auto; }
+photo-stone .ps-bar { text-align: center; position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; min-height: 44px; font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6f6f7d; }
+photo-stone .ps-bar button { min-height: 44px; padding: 0 22px; border: 1px solid rgba(16,16,20,0.2); border-radius: 999px; background: #fff; font: inherit; letter-spacing: inherit; color: #101014; cursor: pointer; }
+photo-stone .ps-bar button:hover { border-color: #101014; }
+photo-stone .ps-bar button:focus-visible { outline: 3px solid #5b53d6; outline-offset: 3px; }
+photo-stone .ps-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+photo-stone.on-axis .ps-bar { justify-content: flex-start; text-align: left; padding-left: var(--axis); }
+/* a print in the hand passes over the header and the footer */
+photo-stone.is-carrying { z-index: 40; }
+photo-stone.is-carrying .ps-scene { z-index: 1; }

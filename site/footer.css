@@ -1,0 +1,38 @@
+/* Site footer: heading and signature on the left, contacts from the middle axis. */
+.ft { position: relative; isolation: isolate; overflow: hidden; background: #fff; border-top: 1px solid rgba(16,16,20,0.12); }
+.ft-in { max-width: 1360px; margin: 0 auto; padding: 96px 40px 44px; }
+.ft-row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: baseline; }
+.ft h2 { margin: 0; font-size: clamp(34px, 3.4vw, 48px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.16; text-wrap: balance; }
+.ft-lead { margin: 0 0 24px; font-size: 18px; line-height: 1.5; max-width: 40ch; }
+.ft-list { margin: 0; padding: 0; list-style: none; }
+.ft-list li + li { border-top: 1px solid rgba(16,16,20,0.12); }
+.ft-link { display: grid; grid-template-columns: 132px 1fr auto; align-items: baseline; box-sizing: border-box; width: 100%; min-height: 52px; padding: 14px 0; border: 0; background: none; font: inherit; font-size: 18px; letter-spacing: inherit; text-align: left; color: #101014; cursor: pointer; transition: color .25s; }
+.ft-link:hover { color: #5b53d6; }
+.ft-link:focus-visible { outline: 3px solid #5b53d6; outline-offset: 2px; border-radius: 4px; }
+.ft-mono, .ft-link > :first-child, .ft-end { font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6f6f7d; }
+.ft-link:hover .ft-end { color: #5b53d6; }
+.ft-copy .ft-end { position: relative; }
+.ft-copy .ft-end > span { opacity: 0; transition: opacity .25s; }
+.ft-copy .ft-end .done { position: absolute; right: 0; top: 0; }
+.ft-copy:hover .ask, .ft-copy:focus-visible .ask { opacity: 1; }
+.ft-copy.is-done .ask { opacity: 0 !important; }
+.ft-copy.is-done .done { opacity: 1; }
+.ft-copy.is-failed .done { display: none; }
+@media (hover: none) { .ft-copy .ask { opacity: 1; } }
+.ft-foot { align-items: end; margin-top: 88px; }
+.ft-sign { display: block; width: min(100%, 440px); height: auto; }
+.ft-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1024px) { .ft-in { padding-left: 24px; padding-right: 24px; } .ft-row { grid-template-columns: 1fr; gap: 28px; } .ft-foot { margin-top: 56px; } .ft-sign { width: min(78%, 360px); } }
+@media (max-width: 640px) { .ft-in { padding: 72px 20px 32px; } .ft-link { grid-template-columns: 76px 1fr auto; font-size: 16px; } .ft-link .ft-end { letter-spacing: 0; font-size: 11px; } .ft-link > :first-child { letter-spacing: 0.02em; } }
+/* Phones have no room for the words beside the address: a copy sign on the right, "Скопировано" in place of the label */
+@media (max-width: 640px) {
+  .ft-copy { position: relative; }
+  .ft-copy .ft-end { position: static; align-self: center; width: 14px; height: 14px; }
+  .ft-copy .ft-end::before { content: ''; display: block; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--copy) center / contain no-repeat; mask: var(--copy) center / contain no-repeat; --copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.1'%3E%3Crect x='4.5' y='4.5' width='8.5' height='8.5' rx='1.5'/%3E%3Cpath d='M9.5 4.5V2.5A1.5 1.5 0 0 0 8 1H2.5A1.5 1.5 0 0 0 1 2.5V8a1.5 1.5 0 0 0 1.5 1.5h2'/%3E%3C/svg%3E"); }
+  .ft-copy .ask { display: none; }
+  .ft-copy .ft-end .done { left: 0; right: auto; top: 50%; transform: translateY(-50%); color: #5b53d6; letter-spacing: -0.02em; }
+  .ft-copy > :first-child { transition: opacity .25s; }
+  .ft-copy.is-done > :first-child { opacity: 0; }
+}
+/* The time stands on the same line as the letters of the signature; only the tail of "у" goes below it */
+@media (min-width: 1025px) { .ft-sign[src*="sign-ru"] + .ft-mono { margin-bottom: 48px; } .ft-sign[src*="sign-en"] + .ft-mono { margin-bottom: -1px; } }

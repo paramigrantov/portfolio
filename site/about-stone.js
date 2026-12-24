@@ -1,0 +1,599 @@
+/* "Фото под камнем": a pile of prints held down by a river stone.
+   Move the stone once (drag, click or Enter) and a draught turns the top print over.
+   From then on a click on the pile turns the next print; the stone moves on its own and can be dropped anywhere,
+   back on the pile too. A click on a print that lies under the stone moves the stone aside first.
+   Prints can be dragged too: off the pile, around the table, back onto the pile. A press without movement is a click.
+   Touch has taps only: a finger that moves always scrolls the page, so nothing is dragged by mistake.
+   Small screens (this.small) get a closer camera, a higher and wider flight, and a breath of air that stirs the other prints.
+   A print never lands under the stone: it takes a free place, and if there is none the stone moves aside.
+   To put real photos in: edit ITEMS. photo = path to the picture (640 x 815), alt = what is on it, fact = the line on the back, first = always on top of the pile (the rest are shuffled). */
+(() => {
+  const BASE = new URL('.', document.currentScript.src).href;
+  /* Russian and English pages share this file: the language comes from <html lang>, tr(ru, en) picks the text */
+  const EN = document.documentElement.lang === 'en';
+  const tr = (ru, en) => (EN ? en : ru);
+  const ITEMS = [
+    { photo: BASE + 'assets/about/elephant.webp', alt: tr('Селфи со слоном', 'Selfie with an elephant'), fact: tr('Слоны шершаво-приятные на ощупь!', 'Elephants feel rough and nice to touch!') },
+    { photo: BASE + 'assets/about/ocean.webp', alt: tr('На камнях у океана, остров Ломбок', 'On the rocks by the ocean, Lombok island'), fact: tr('Любимое место в мире — остров Ломбок, Индонезия', 'My favorite place in the world is Lombok, Indonesia') },
+    { photo: BASE + 'assets/about/lake.webp', alt: tr('У горного озера, в капюшоне и бафе', 'By a mountain lake, in a hood and a neck gaiter'), fact: tr('Люблю горы и походы, но сейчас нет времени, соскучилась!', 'I love mountains and hiking, but there’s no time for it now, I miss it!') },
+    { photo: BASE + 'assets/about/orchid.webp', alt: tr('Фиолетовая орхидея', 'Purple orchid'), fact: tr('Фотографирую все цветы, которые вижу', 'I take photos of every flower I see') },
+    { photo: BASE + 'assets/about/rio.webp', alt: tr('Пальмы и статуя Христа на горе в Рио', 'Palm trees and the Christ statue on a mountain in Rio'), fact: tr('Живу в Бразилии и учу португальский', 'I live in Brazil and I’m learning Portuguese') },
+    { photo: BASE + 'assets/about/capybara.webp', alt: tr('Капибара в пруду', 'Capybara in a pond'), fact: tr('В парке у дома живут капибары!', 'Capybaras live in the park near my home!') },
+    { photo: BASE + 'assets/about/cake.webp', alt: tr('Шоколадный торт с ягодной начинкой', 'Chocolate cake with berry filling'), fact: tr('Недавно открыла в себе чакру кондитера', 'I recently unlocked my pastry chef chakra') },
+    { photo: BASE + 'assets/about/falls.webp', alt: tr('На фоне водопадов Игуасу', 'In front of the Iguazu Falls'), fact: tr('Это я!', 'This is me!'), first: true },
+    { photo: BASE + 'assets/about/diving.webp', alt: tr('Два дайвера у рифа', 'Two divers by a reef'), fact: tr('Я сертифицированный дайвер, хехе', 'I’m a certified diver, hehe') },
+  ];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const inOut = (t) => t * t * (3 - 2 * t);
+  /* a new order every time, but the print marked `first` stays on top */
+  const shuffle = (list, of) => list.map((v) => [of(v).first ? -1 : Math.random(), v]).sort((a, b) => a[0] - b[0]).map((v) => v[1]);
+  const div = (cls, parent) => { const e = document.createElement('div'); e.className = cls; parent && parent.append(e); return e; };
+
+  class PhotoStone extends HTMLElement {
+    connectedCallback() {
+      if (this.scene) return;
+      this.calm = matchMedia('(prefers-reduced-motion: reduce)');
+      this.touch = matchMedia('(hover: none) and (pointer: coarse)');
+      const items = shuffle(ITEMS, (v) => v);
+      this.scene = div('ps-scene', this);
+      this.shade = div('ps-shade', this.scene);
+      this.prints = items.map((item, i) => this.makePrint(item, i));
+      this.stone = document.createElement('button');
+      this.stone.type = 'button';
+      this.stone.className = 'ps-stone';
+      this.stone.innerHTML = '<img src="' + BASE + 'assets/about/stone-shadow.webp" alt=""><img src="' + BASE + 'assets/about/stone.webp" alt=""><span class="ps-hit"></span>';
+      this.scene.append(this.stone);
+      this.bar = div('ps-bar', this);
+      this.live = div('ps-live', this);
+      this.live.setAttribute('aria-live', 'polite');
+      this.pile = this.prints.slice();
+      this.landed = [];
+      this.on = true;
+      this.s = { x: 0, y: 0, vx: 0, vy: 0, r: 0 };
+      this.bindStone();
+      this.ro = new ResizeObserver(() => this.layout());
+      this.ro.observe(this);
+      this.layout();
+    }
+    disconnectedCallback() { this.ro && this.ro.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.timer); }
+
+    makePrint(item, i) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'ps-print';
+      const front = div('ps-face ps-front'), ph = div('ps-photo', front);
+      ph.style.backgroundImage = `url("${item.photo}")`;
+      const back = div('ps-face ps-back');
+      div('ps-fact', back).textContent = item.fact;
+      const flat = div('ps-flat', el);
+      flat.append(front, back);
+      this.scene.append(el);
+      const p = { el, flat, front, back, item, i, jx: (Math.random() - 0.5) * 16, jy: (Math.random() - 0.5) * 12, jr: (Math.random() - 0.5) * 11, side: 0, x: 0, y: 0, r: 0 };
+      this.bindPrint(p);
+      return p;
+    }
+
+    layout() {
+      const W = this.clientWidth;
+      if (!W || W === this.W) return;
+      this.W = W;
+      const small = this.small = W < 760, w = small ? Math.min(196, W * 0.54) : clamp(W * 0.185, 176, 236), h = w * 1.25;
+      this.w = w; this.h = h;
+      const st = small ? w * 1.5 : w * 1.72;
+      this.style.setProperty('--w', w + 'px'); this.style.setProperty('--h', h + 'px'); this.style.setProperty('--stone', st + 'px');
+      /* <photo-stone axis>: on wide screens the pile starts on the page's middle axis (two equal columns, 64px gap) */
+      const axis = !small && this.hasAttribute('axis') && matchMedia('(min-width: 1025px)').matches ? W / 2 + 32 : 0;
+      this.style.setProperty('--axis', axis + 'px'); this.classList.toggle('on-axis', !!axis);
+      this.cx = axis ? axis + w / 2 + 8 : W / 2; this.cy = h / 2 + (small ? 48 : 64);
+      const H = small ? h * 2 + st * 0.6 + 134 : h * 1.55 + 174;
+      this.H = H;
+      this.room();
+      this.scene.style.perspective = small ? '820px' : '';
+      this.homeS = { x: this.cx + w * 0.2, y: this.cy + h * 0.24 };
+      this.restS = small ? { x: W - st * 0.36, y: H - st * 0.38 } : { x: this.cx + w * 0.02, y: H - st * 0.4 };
+      const far = Math.min(W / 2 - w * 0.56, w * 2.3), near = Math.min(w * 1.18, far * 0.62), mid = (far + near) / 2;
+      this.slots = small
+        ? [[-0.24, 0, -5], [0.24, 0.05, 6], [-0.12, 0.06, 3], [0.18, -0.03, -4], [-0.26, 0.05, 7], [0.05, 0.03, -2], [0.25, 0.08, 4], [-0.2, -0.03, -3], [0.0, 0.07, 5]].map(([a, b, r]) => ({ x: this.cx + a * W, y: this.cy + h * 1.18 + b * h, r }))
+        : axis
+        ? [[-1.24, 0.0, -5], [1.22, -0.03, 4], [-2.42, 0.05, 5], [-1.72, 0.56, 3], [1.4, 0.55, -4], [-0.98, 0.62, -3], [-2.6, 0.62, -4], [-1.86, 0.02, 4], [1.46, 0.24, 6]].map(([a, b, r]) => ({ x: clamp(this.cx + a * w, w * 0.56, W - w * 0.56), y: this.cy + b * h, r }))
+        : [[-near, 0.0, -5], [near, -0.03, 4], [-far, 0.04, 5], [far, 0.05, -5], [-mid, 0.56, 3], [mid, 0.54, -3], [-far * 1.02, 0.6, -4], [far * 1.02, 0.58, 5], [-mid, 0.06, 4]].map(([a, b, r]) => ({ x: this.cx + a, y: this.cy + b * h, r }));
+      clearTimeout(this.timer);
+      if (this.busy) { this.busy = false; this.prints.forEach((p) => p.fly && this.endFly(p)); this.prints.forEach((p) => { p.side = 0; }); this.pile = this.prints.slice(); this.landed = []; this.on = true; this.opened = false; this.say(); }
+      this.st = st;
+      this.landed.forEach((p, k) => { p.spot = this.slots[k]; });
+      this.classList.remove('is-carrying');
+      this.prints.forEach((p) => { p.hold = null; p.el.classList.remove('is-held'); if (p.fly) this.endFly(p); this.place(p); });
+      Object.assign(this.s, this.on ? this.homeS : this.restS, { vx: 0, vy: 0 });
+      this.target = null;
+      this.drawStone();
+      this.say();
+    }
+
+    /* until the stone is moved there is nothing below the pile, so no empty room is kept there */
+    room() {
+      this.style.setProperty('--scene', (this.wide ? this.H : this.cy + this.h * 0.5 + 72) + 'px');
+    }
+
+    place(p) {
+      const k = this.landed.indexOf(p);
+      if (k >= 0) { Object.assign(p, p.spot); p.el.style.zIndex = 100 + (p.z || k); }
+      else { const n = this.pile.indexOf(p); p.x = this.cx + p.jx; p.y = this.cy + p.jy; p.r = p.jr; p.el.style.zIndex = 50 - n; }
+      p.el.classList.toggle('is-down', k >= 0);
+      p.el.classList.toggle('is-top', this.pile[0] === p);
+      p.el.tabIndex = k >= 0 || this.pile[0] === p ? 0 : -1;
+      p.el.setAttribute('aria-hidden', k >= 0 || this.pile[0] === p ? 'false' : 'true');
+      this.face(p);
+      this.pose(p);
+    }
+    face(p) {
+      p.front.style.visibility = p.side ? 'hidden' : 'visible';
+      p.back.style.visibility = p.side ? 'visible' : 'hidden';
+      p.el.setAttribute('aria-label', p.side ? tr(`На обороте: ${p.item.fact}. Перевернуть`, `On the back: ${p.item.fact}. Turn over`) : tr(`Снимок: ${p.item.alt}. Перевернуть`, `Photo: ${p.item.alt}. Turn over`));
+    }
+    pose(p, dx = 0, dy = 0, extra = '') { p.el.style.transform = `translate(${p.x + dx}px, ${p.y + dy}px) rotate(${p.r}deg) ${extra}`; }
+
+    /* a finger has no hover: the thing gives a little under it at once, before the tap is finished */
+    pressable(el, which) {
+      let on = null;
+      const off = () => { if (on) { on.classList.remove('is-press'); on = null; } };
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !this.busy) { off(); on = which(); on.classList.add('is-press'); } });
+      for (const n of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, off);
+    }
+    /* moving paper pushes air: the prints around it stir and lie down again, the nearer the more */
+    stir(at, but, power) {
+      if (!this.small || this.calm.matches) return;
+      this.prints.forEach((q) => {
+        if (q === but || q.fly || q.hold) return;
+        const n = this.pile.indexOf(q);
+        if (n > 3 || (n >= 0 && this.on)) return;
+        const dx = q.x - at.x, dy = q.y - at.y, l = Math.hypot(dx, dy) || 1, near = Math.max(0, 1 - l / (this.h * 1.7)) * power;
+        if (near < 0.05) return;
+        const a = -q.r * Math.PI / 180, ux = dx / l, uy = dy / l;
+        const mx = (ux * Math.cos(a) - uy * Math.sin(a)) * near * 7, my = (ux * Math.sin(a) + uy * Math.cos(a)) * near * 7, rot = (q.i % 2 ? 1 : -1) * near * 2.6;
+        q.flat.animate([
+          { transform: 'none', easing: 'cubic-bezier(.3,0,.3,1)' },
+          { transform: `translate(${mx}px, ${my}px) rotate(${rot}deg) scale(${1 + near * 0.022})`, offset: 0.32, easing: 'cubic-bezier(.45,0,.25,1)' },
+          { transform: 'none' },
+        ], { duration: 950, delay: n > 0 ? n * 45 : 0 });
+      });
+    }
+    /* reduced motion: no flight, the print changes its side with a soft fade */
+    fade(p) { p.flat.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease' }); }
+
+    /* ---- stone ---- */
+    bindStone() {
+      const st = this.stone;
+      let d = null;
+      this.pressable(st, () => st);
+      st.addEventListener('pointerdown', (e) => {
+        if (e.button || e.pointerType === 'touch') return;
+        d = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: this.s.x, sy: this.s.y, moved: false };
+        try { st.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      st.addEventListener('pointermove', (e) => {
+        if (!d || e.pointerId !== d.id) return;
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        if (!d.moved && Math.hypot(dx, dy) < 6) return;
+        d.moved = true;
+        this.want = null;
+        st.classList.add('is-held');
+        this.goStone({ x: clamp(d.sx + dx, this.w * 0.3, this.W - this.w * 0.3), y: clamp(d.sy + dy, this.w * 0.2, this.H - this.w * 0.62) }, true);
+      });
+      const up = (e) => {
+        if (!d || e.pointerId !== d.id) return;
+        this.dragged = d.moved;
+        const moved = d.moved;
+        d = null;
+        st.classList.remove('is-held');
+        if (moved && this.target) {
+          if (this.over(this.target)) this.goStone(this.homeS);
+          else if (this.hits(this.target, this.deck)) {
+            /* dropped on the edge of the pile: let it slide the rest of the way off */
+            const a = this.deck, q = { ...this.target }, l = Math.hypot(q.x - a.x, q.y - a.y) || 1, ux = (q.x - a.x) / l, uy = (q.y - a.y) / l;
+            for (let i = 0; i < 80 && this.hits(q, a); i++) { q.x += ux * 6; q.y += uy * 6; }
+            const inside = q.x > this.w * 0.3 && q.x < this.W - this.w * 0.3 && q.y > this.w * 0.2 && q.y < this.H - this.w * 0.5;
+            this.goStone(inside ? q : this.restS);
+          }
+        }
+        setTimeout(() => { this.dragged = false; }, 0);
+      };
+      st.addEventListener('pointerup', up);
+      st.addEventListener('pointercancel', up);
+      st.addEventListener('click', () => { if (!this.dragged) this.goStone(this.on ? this.restS : this.homeS); });
+    }
+    /* does the stone at q cover any part of a print at a? (ellipse against rectangle, with a small margin) */
+    hits(q, a) {
+      const hx = this.w * 0.54, hy = this.h * 0.53, x = q.x + this.st * 0.01, y = q.y + this.st * 0.01;
+      const dx = Math.max(0, Math.abs(x - a.x) - hx), dy = Math.max(0, Math.abs(y - a.y) - hy);
+      return Math.hypot(dx / (this.st * 0.26), dy / (this.st * 0.212)) < 1;
+    }
+    stoneOn(a) { return this.hits(this.s, a) || (!!this.target && this.hits(this.target, a)); }
+    get deck() { return { x: this.cx, y: this.cy }; }
+    /* a place on the table for a print: one of the usual ones, else the least crowded spot the stone does not touch */
+    pick(p) {
+      const others = this.landed.filter((q) => q !== p).map((q) => q.spot);
+      const lap = (a, b) => Math.max(0, 1 - Math.abs(a.x - b.x) / this.w) * Math.max(0, 1 - Math.abs(a.y - b.y) / this.h);
+      const free = this.slots.filter((s) => !others.includes(s) && !this.stoneOn(s));
+      const usual = free.find((s) => others.every((o) => lap(s, o) < 0.4)) || free[0];
+      if (usual) return usual;
+      let best = null, cost = 1e9;
+      for (let i = 0; i <= 12; i++) for (let j = 0; j <= 6; j++) {
+        const a = { x: lerp(this.w * 0.52, this.W - this.w * 0.52, i / 12), y: lerp(this.cy, this.H - this.h * 0.52, j / 6), r: ((i * 5 + j * 3) % 11) - 5 };
+        if (this.stoneOn(a) || lap(a, this.deck) > 0.04) continue;
+        const v = others.reduce((sum, o) => sum + lap(a, o), 0) + Math.hypot(a.x - this.cx, a.y - this.cy) / this.W * 0.2;
+        if (v < cost) { cost = v; best = a; }
+      }
+      return best;
+    }
+    /* where the stone goes to clear a print: its usual resting place, else the nearest free one */
+    park(a) {
+      if (!this.hits(this.restS, a)) return this.restS;
+      let best = this.restS, cost = 1e9;
+      for (let i = 0; i <= 10; i++) for (let j = 0; j <= 8; j++) {
+        const q = { x: lerp(this.w * 0.45, this.W - this.w * 0.45, i / 10), y: lerp(this.w * 0.4, this.H - this.w * 0.62, j / 8) };
+        const d = Math.hypot(q.x - this.s.x, q.y - this.s.y);
+        if (d < cost && !this.hits(q, a) && !this.hits(q, this.deck)) { cost = d; best = q; }
+      }
+      return best;
+    }
+    over(q) { return Math.abs(q.x - this.cx) < this.w * 0.62 && Math.abs(q.y - this.cy) < this.h * 0.6; }
+
+    goStone(to, hand) {
+      this.target = { x: to.x, y: to.y };
+      this.hand = !!hand;
+      if (!this.wide) { this.wide = true; this.room(); }
+      if (this.calm.matches) { Object.assign(this.s, this.target, { vx: 0, vy: 0 }); this.target = null; this.drawStone(); this.checkStone(); return; }
+      if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); }
+    }
+    /* Heavy, critically damped follow: it lags behind the hand and never bounces */
+    tick(now) {
+      const dt = Math.min(0.032, (now - this.last) / 1000), s = this.s;
+      this.last = now;
+      const k = this.hand ? 190 : 46, c = 2 * Math.sqrt(k), g = this.target;
+      if (!g) { this.raf = 0; return; }
+      for (let i = 0; i < 2; i++) {
+        s.vx += (k * (g.x - s.x) - c * s.vx) * dt / 2; s.vy += (k * (g.y - s.y) - c * s.vy) * dt / 2;
+        s.x += s.vx * dt / 2; s.y += s.vy * dt / 2;
+      }
+      s.r += (clamp(s.vx * 0.012 - s.vy * 0.006, -9, 9) - s.r) * Math.min(1, dt * 5);
+      this.drawStone();
+      this.checkStone();
+      const top = this.pile[0];
+      if (top && !top.fly && this.on) this.pose(top, clamp((s.x - this.homeS.x) * 0.12, -9, 9), clamp((s.y - this.homeS.y) * 0.12, -9, 9));
+      const still = Math.hypot(s.vx, s.vy) < 3 && Math.hypot(g.x - s.x, g.y - s.y) < 0.5 && Math.abs(s.r) < 0.15;
+      this.raf = still ? 0 : requestAnimationFrame((t) => this.tick(t));
+    }
+    drawStone() { this.stone.style.transform = `translate(${this.s.x}px, ${this.s.y}px) rotate(${this.s.r}deg)`; }
+
+    checkStone() {
+      const on = this.hits(this.s, this.deck);
+      if (on === this.on) return;
+      this.on = on;
+      clearTimeout(this.timer);
+      const top = this.pile[0];
+      /* the draught comes only the first time; later the stone leaves the pile without any effect on it */
+      if (!on && top && !this.opened) this.timer = setTimeout(() => { if (!this.on && this.pile[0] === top && !top.fly) this.blow(top); }, this.calm.matches ? 0 : 260);
+      else if (on && top && !top.fly) this.pose(top);
+      this.say();
+    }
+
+    /* ---- paper ---- */
+    raise(p) { p.z = this.top = Math.max(this.top || 0, ITEMS.length) + 1; }
+    /* the print that has just become the top one can be taken */
+    promote(focus) {
+      const next = this.pile[0];
+      if (!next) return;
+      next.el.classList.add('is-top');
+      next.el.tabIndex = 0;
+      next.el.setAttribute('aria-hidden', 'false');
+      if (focus) next.el.focus({ preventScroll: true });
+    }
+    bindPrint(own) {
+      const el = own.el;
+      let d = null, dragged = false;
+      this.pressable(el, () => (this.pile.includes(own) ? this.pile[0] : own).el);
+      el.addEventListener('pointerdown', (e) => {
+        /* the edge of a lower print belongs to the pile, so the top one is taken */
+        const p = this.pile.includes(own) ? this.pile[0] : own;
+        if (e.button || e.pointerType === 'touch' || this.busy || p.fly) return;
+        d = { id: e.pointerId, p, x: e.clientX, y: e.clientY, px: p.x, py: p.y, hold: null };
+        dragged = false;
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!d || e.pointerId !== d.id) return;
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        if (!d.hold) {
+          if (Math.hypot(dx, dy) < 6 || d.p.fly || this.busy) return;
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+          dragged = true;
+          d.hold = this.grab(d.p);
+        }
+        /* in the hand it goes wherever the pointer goes, but stays whole inside the window; drop() brings it back to the table */
+        const v = this.view();
+        d.hold.x = clamp(d.px + dx, v.l, v.r);
+        d.hold.y = clamp(d.py + dy, v.t, v.b);
+      });
+      const up = (e) => {
+        if (!d || e.pointerId !== d.id) return;
+        if (d.hold && d.p.hold === d.hold) this.drop(d.p);
+        d = null;
+      };
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', up);
+      el.addEventListener('click', () => {
+        if (dragged) { dragged = false; return; }
+        this.tap(this.pile.includes(own) ? this.pile[0] : own);
+      });
+    }
+    /* where the middle of a print can be for the whole print to be seen in the window */
+    view() {
+      const x = this.w * 0.5 + 16, y = this.h * 0.5 + 14, s = this.scene.getBoundingClientRect();
+      return { l: x - s.left, r: document.documentElement.clientWidth - s.left - x, t: y - s.top, b: window.innerHeight - s.top - y };
+    }
+    grab(p) {
+      this.classList.add('is-carrying');
+      this.opened = this.wide = true;
+      this.room();
+      clearTimeout(this.timer);
+      this.want = null;
+      if (this.pile[0] === p) { this.pile.shift(); this.landed.push(p); this.promote(); }
+      this.raise(p);
+      p.spot = { x: p.x, y: p.y, r: p.r };
+      this.place(p);
+      if (this.stoneOn(p)) this.goStone(this.park(p)); /* pressed by the stone: it gives way first */
+      p.hold = { x: p.x, y: p.y, r: p.r, free: false, tilt: 0, vx: 0, vy: 0, last: performance.now() };
+      const hold = p.hold;
+      const step = (now) => { if (p.hold === hold) { this.carry(p, hold, now); if (p.hold === hold) requestAnimationFrame(step); } };
+      requestAnimationFrame(step);
+      this.say();
+      return hold;
+    }
+    /* paper follows the hand almost at once and leans a little against the movement */
+    carry(p, h, now) {
+      const dt = clamp((now - h.last) / 1000, 0, 0.032);
+      h.last = now;
+      if (!h.free) {
+        if (this.hits(this.s, p)) return;
+        h.free = true;
+        p.el.style.zIndex = 950;
+        p.el.classList.add('is-held');
+      }
+      if (this.calm.matches) { p.x = h.x; p.y = h.y; p.r = h.r; }
+      else {
+        const k = h.down ? 150 : 520, c = 2 * Math.sqrt(k);
+        for (let i = 0; i < 3; i++) {
+          h.vx += (k * (h.x - p.x) - c * h.vx) * dt / 3; h.vy += (k * (h.y - p.y) - c * h.vy) * dt / 3;
+          p.x += h.vx * dt / 3; p.y += h.vy * dt / 3;
+        }
+        p.r += (h.r - p.r) * Math.min(1, dt * 8);
+        h.tilt += (clamp(h.vx * 0.006, -7, 7) - h.tilt) * Math.min(1, dt * 7);
+      }
+      p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.r + h.tilt}deg)`;
+      if (h.down && Math.hypot(h.x - p.x, h.y - p.y) < 0.5 && Math.hypot(h.vx, h.vy) < 4 && Math.abs(h.tilt) < 0.1 && Math.abs(h.r - p.r) < 0.1) this.settle(p);
+    }
+    drop(p) {
+      const h = p.hold;
+      h.down = true;
+      const v = this.view();
+      h.x = clamp(h.x, Math.max(v.l, this.w * 0.2), Math.min(v.r, this.W - this.w * 0.2));
+      h.y = clamp(h.y, this.h * 0.4, this.H - this.h * 0.4);
+      p.el.classList.remove('is-held');
+      const stoneAway = !this.stoneOn(this.deck);
+      if (this.pile.length && stoneAway && this.over(h)) {
+        /* back onto the pile, whichever side is up */
+        this.pile[0].el.classList.remove('is-top');
+        this.landed.splice(this.landed.indexOf(p), 1);
+        this.pile.unshift(p);
+        Object.assign(h, { x: this.cx + p.jx, y: this.cy + p.jy, r: p.jr });
+      } else {
+        if (this.stoneOn(h)) {
+          /* put onto the stone: the paper slides off to the nearest free place */
+          let best = null, cost = 1e9;
+          for (let i = 0; i <= 24; i++) for (let j = 0; j <= 14; j++) {
+            const a = { x: lerp(this.w * 0.45, this.W - this.w * 0.45, i / 24), y: lerp(this.h * 0.5, this.H - this.h * 0.45, j / 14) };
+            const v = Math.hypot(a.x - h.x, a.y - h.y);
+            if (v < cost && !this.stoneOn(a) && !(this.pile.length && this.over(a))) { cost = v; best = a; }
+          }
+          if (best) Object.assign(h, best); else this.goStone(this.park(h));
+        }
+        p.spot = { x: h.x, y: h.y, r: h.r };
+      }
+      this.say();
+    }
+    settle(p) { p.hold = null; this.classList.toggle('is-carrying', this.prints.some((q) => q.hold)); p.el.classList.remove('is-held'); this.pile.forEach((q) => { if (!q.hold && !q.fly) this.place(q); }); if (this.landed.includes(p)) this.place(p); }
+
+    tap(p) {
+      if (!p || p.fly || this.busy) return;
+      if (p.hold) { Object.assign(p, { x: p.hold.x, y: p.hold.y, r: p.hold.r }); this.settle(p); }
+      const go = () => { if (p.fly || this.busy) return; if (this.pile[0] === p) { const now = performance.now(); if (now - (this.lastBlow || 0) > 300) this.blow(p, true); } else if (this.landed.includes(p)) this.turn(p); };
+      if (!this.stoneOn(p)) return go();
+      const first = !this.opened && this.pile[0] === p;
+      this.want = p;
+      this.goStone(this.park(p));
+      if (first) return;
+      if (this.calm.matches) return go();
+      this.whenClear(p, () => { if (this.want === p) { this.want = null; go(); } });
+    }
+    whenClear(a, then, n = 0) { if (n > 60 || !this.hits(this.s, a)) then(); else setTimeout(() => this.whenClear(a, then, n + 1), 40); }
+    blow(p, click) {
+      const spot = this.pick(p) || this.slots.find((s) => !this.landed.some((q) => q.spot === s)) || this.slots[0];
+      if (this.stoneOn(spot)) {
+        /* no free place at all: the stone makes room first */
+        this.goStone(this.park(spot));
+        if (!this.calm.matches) { this.opened = true; this.whenClear(spot, () => { if (this.pile[0] === p && !p.fly) this.blow(p, click); }); return; }
+      }
+      const focused = document.activeElement === p.el;
+      this.opened = true;
+      this.lastBlow = performance.now();
+      p.el.style.pointerEvents = 'none'; /* the next click reaches the pile while this print is in the air */
+      p.spot = spot;
+      const from = { x: p.x, y: p.y, r: p.r };
+      this.pile.shift();
+      this.landed.push(p);
+      this.raise(p);
+      const to = 1 - p.side;
+      const done = () => { p.side = to; this.place(p); if (to) this.live.textContent = tr(`На обороте снимка: ${p.item.fact}`, `On the back of the photo: ${p.item.fact}`); this.say(); if (focused && !this.pile.length && this.bar.firstElementChild) this.bar.firstElementChild.focus({ preventScroll: true }); };
+      this.promote(focused);
+      if (this.calm.matches) { p.el.style.pointerEvents = ''; done(); return this.fade(p); }
+      this.stir(from, p, 0.8);
+      this.fly(p, from, spot, (click ? 1250 : 1500) + (this.small ? 250 : 0), 1, done, false, true);
+      this.say();
+    }
+    turn(p) {
+      this.raise(p);
+      const to = 1 - p.side, done = () => { p.side = to; this.place(p); if (to) this.live.textContent = tr(`На обороте снимка: ${p.item.fact}`, `On the back of the photo: ${p.item.fact}`); };
+      if (this.calm.matches) { done(); return this.fade(p); }
+      const at = { x: p.x, y: p.y, r: p.r };
+      this.fly(p, at, at, this.small ? 1150 : 900, this.small ? 0.8 : 0.55, done);
+    }
+    gather() {
+      /* the order of the new pile is known at once: the bottom print goes first, so nothing changes places at the end */
+      const next = shuffle(this.prints, (p) => p.item), list = next.slice().reverse();
+      this.goStone(this.restS);
+      this.live.textContent = tr('Снимки снова в стопке', 'The photos are back in the pile');
+      const finish = () => {
+        this.busy = false;
+        this.pile = next;
+        this.landed = []; this.top = 0; this.opened = false; this.want = null;
+        this.prints.forEach((p) => { p.z = 0; p.side = 0; });
+        this.prints.forEach((p) => this.place(p));
+        this.goStone(this.homeS);
+        this.stone.focus({ preventScroll: true });
+        this.say();
+      };
+      if (this.calm.matches) return finish();
+      this.busy = true;
+      this.prints.forEach((p) => { if (p.hold) { Object.assign(p, { x: p.hold.x, y: p.hold.y }); this.settle(p); } });
+      const run = this.run = {}, live = () => this.busy && this.run === run;
+      const wait = list.some((p) => this.hits(this.s, p)) ? 240 : 0;
+      let left = list.length;
+      list.forEach((p, i) => setTimeout(() => {
+        if (!live()) return;
+        p.el.style.zIndex = 800 + i;
+        this.sweep(p, { x: this.cx + p.jx, y: this.cy + p.jy, r: p.jr }, p.side ? 640 : 540, () => { if (live() && !--left) finish(); });
+      }, wait + i * 60));
+      this.say();
+    }
+
+    /* Nine prints in the air at once are too heavy for the bending sheet of fly(): here each print is one stiff card,
+       and its whole way is handed to the browser beforehand, so it stays smooth whatever the page is busy with */
+    sweep(p, to, ms, done) {
+      const from = { x: p.x, y: p.y, r: p.r }, turns = p.side, dir = to.x >= from.x ? 1 : -1, SWAP = 0.42, N = 24;
+      const shade = this.shade.cloneNode(); this.scene.append(shade);
+      shade.style.zIndex = 799; shade.style.filter = 'blur(10px)'; shade.style.willChange = 'transform, opacity';
+      const card = [], shadow = [];
+      const at = (t, phi) => {
+        const go = 1 - Math.pow(1 - t, 2.4) * (1 + 1.2 * t), up = Math.sin(Math.PI * t) * (turns ? 1 : 0.45);
+        const x = lerp(from.x, to.x, go), y = lerp(from.y, to.y, go), r = lerp(from.r, to.r, go), edge = Math.abs(Math.sin(phi * Math.PI / 180));
+        card.push({ offset: t, transform: `translate3d(${x}px, ${y - up * this.h * 0.05}px, ${up * 40 + edge * this.w * 0.5}px) rotateZ(${r}deg) rotateY(${phi}deg)` });
+        shadow.push({ offset: t, opacity: up * 0.34, transform: `translate(${x + up * 22}px, ${y + up * 30}px) rotate(${r}deg) scaleX(${Math.max(0.16, 1 - edge)})` });
+      };
+      for (let i = 0; i <= N; i++) {
+        const t = i / N, turn = turns ? inOut(clamp(t / (SWAP * 2), 0, 1)) * 180 : 0;
+        at(t, (turn > 90 ? turn - 180 : turn) * dir);
+        /* edge-on nobody sees the sheet: the back gives way to the photo here */
+        if (turns && t < SWAP && (i + 1) / N > SWAP) { at(SWAP, 90 * dir); at(SWAP, -90 * dir); }
+      }
+      const anims = [p.el.animate(card, ms), shade.animate(shadow, ms)];
+      if (turns) {
+        p.front.style.visibility = p.back.style.visibility = 'visible';
+        const face = (el, a, b) => anims.push(el.animate([{ offset: 0, opacity: a }, { offset: SWAP, opacity: a }, { offset: SWAP, opacity: b }, { offset: 1, opacity: b }], ms));
+        face(p.front, 0, 1); face(p.back, 1, 0);
+      }
+      p.fly = { anims, shade, side: 0 };
+      anims[0].onfinish = () => { Object.assign(p, to); this.endFly(p); this.face(p); this.pose(p); done(); };
+    }
+
+    /* The print is cut into strips laid along a curve, so the paper bends as it turns */
+    fly(p, a, b, ms, lift, done, noflip, seek) {
+      b = { x: b.x, y: b.y, r: b.r };
+      const S = this.small, STRIPS = 20, w = this.w, h = this.h, sw = w / STRIPS, dir = b.x >= a.x ? 1 : -1, back = p.side;
+      const rise = S ? 0.17 : 0.03, near = S ? 120 : 60, swing = S && seek ? w * 0.2 * dir : 0;
+      let felt = false;
+      const air = div('ps-air'), strips = [];
+      for (let i = 0; i < STRIPS; i++) {
+        const s = div('ps-strip', air), A = div('', s), B = div('', s);
+        s.style.width = sw + 1 + 'px';
+        const fa = (back ? p.back : p.front).cloneNode(true), fb = (back ? p.front : p.back).cloneNode(true);
+        fa.style.visibility = fb.style.visibility = 'visible';
+        fa.style.left = -i * sw + 'px';
+        fb.style.left = -(STRIPS - 1 - i) * sw + 'px';
+        B.style.transform = 'rotateY(180deg)';
+        A.append(fa); B.append(fb);
+        const ia = document.createElement('i'), ib = document.createElement('i');
+        A.append(ia); B.append(ib);
+        strips.push({ s, ia, ib });
+      }
+      p.flat.style.display = 'none';
+      p.el.append(air);
+      p.el.style.transformStyle = 'preserve-3d';
+      p.el.style.zIndex = 800;
+      const shade = this.shade.cloneNode(); this.scene.append(shade); shade.style.zIndex = 799;
+      if (S) { shade.style.filter = 'blur(13px)'; shade.style.willChange = 'transform, opacity'; } /* a blur that changes every frame is too slow on phones */
+      const job = { air, shade, t0: performance.now(), side: noflip ? p.side : 1 - p.side };
+      p.fly = job;
+      const frame = (now) => {
+        if (p.fly !== job) return;
+        const t = clamp((now - job.t0) / ms, 0, 1);
+        /* the stone was put where the print is heading: steer to another place while still in the air */
+        if (seek) {
+          if (t < 0.8 && this.stoneOn(p.spot)) p.spot = this.pick(p) || p.spot;
+          for (const k of ['x', 'y', 'r']) b[k] += (p.spot[k] - b[k]) * (t > 0.92 ? 0.5 : 0.14);
+        }
+        /* the edge lifts first, then the sheet lets go, then it settles */
+        const turn = noflip ? 0 : inOut(clamp((t - 0.06) / 0.74, 0, 1));
+        const go = inOut(clamp((t - 0.16) / 0.78, 0, 1));
+        const up = Math.sin(Math.PI * Math.pow(t, 0.8)) * lift;
+        const sway = Math.sin(t * Math.PI * 3) * (1 - t) * 7 * lift;
+        const bend = (Math.sin(Math.PI * clamp(t / 0.9, 0, 1)) * 78 + Math.sin(t * 13) * 14 * (1 - t)) * (0.45 + 0.55 * lift) * dir;
+        const phi = turn * 180 * dir;
+        const x = lerp(a.x, b.x, go) + Math.sin(Math.PI * 2 * go) * swing * (1 - go * 0.5), y = lerp(a.y, b.y, go) - up * h * rise, r = lerp(a.r, b.r, go) + sway * 0.6;
+        const edge = Math.abs(Math.sin(phi * Math.PI / 180)) * w * 0.5;
+        p.el.style.transform = `translate3d(${x}px, ${y}px, ${edge + up * near}px) rotateZ(${r}deg) rotateX(${sway}deg) rotateY(${phi}deg)`;
+        let px = 0, pz = 0; const pts = [];
+        for (let i = 0; i < STRIPS; i++) {
+          const an = ((i + 0.5) / STRIPS - 0.5) * bend, ra = an * Math.PI / 180;
+          pts.push([px, pz, an]); px += Math.cos(ra) * sw; pz -= Math.sin(ra) * sw;
+        }
+        const ox = (w - px) / 2, oz = pz / 2 - Math.min(...pts.map((q) => q[1])) * 0;
+        strips.forEach((q, i) => {
+          const [qx, qz, an] = pts[i];
+          q.s.style.transform = `translate3d(${ox + qx}px, 0, ${qz - oz}px) rotateY(${an}deg)`;
+          const n = Math.cos((phi + an - 28) * Math.PI / 180);
+          const dark = (1 - Math.abs(n)) * (S ? 0.26 : 0.36) * Math.min(1, t * 8, (1 - t) * 8);
+          q.ia.style.opacity = dark; q.ib.style.opacity = dark;
+        });
+        const hgt = up + edge / w;
+        shade.style.transform = `translate(${x + hgt * 46}px, ${y + up * h * rise + hgt * 62}px) rotate(${r}deg) scaleX(${Math.max(0.16, Math.abs(Math.cos(phi * Math.PI / 180)))})`;
+        if (!S) shade.style.filter = `blur(${5 + hgt * 20}px)`;
+        shade.style.opacity = Math.min(1, t * 7, (1 - t) * 7) * (0.5 - Math.min(0.28, hgt * 0.2));
+        if (!felt && t > 0.84 && !noflip) { felt = true; this.stir({ x, y }, p, seek ? 1 : 0.6); }
+        if (t < 1) requestAnimationFrame(frame); else { this.endFly(p); done(); }
+      };
+      job.done = done;
+      frame(job.t0);
+    }
+    endFly(p) {
+      if (p.fly.anims) p.fly.anims.forEach((a) => a.cancel()); else p.fly.air.remove();
+      p.fly.shade.remove(); p.side = p.fly.side; p.fly = null;
+      p.el.style.pointerEvents = '';
+      p.flat.style.display = ''; p.el.style.transformStyle = '';
+    }
+
+    say() {
+      const n = this.pile.length, flying = this.prints.some((p) => p.fly);
+      this.stone.setAttribute('aria-label', this.on ? tr('Камень на стопке снимков. Сдвинуть', 'Stone on the pile of photos. Move it') : tr('Камень на столе. Вернуть на стопку', 'Stone on the table. Put it back on the pile'));
+      this.bar.textContent = '';
+      this.bar.style.top = (!this.opened ? this.cy + this.h * 0.5 + 72 : this.H) + 'px';
+      if (!n && !flying && !this.busy) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = tr('Собрать снимки', 'Gather the photos'); b.onclick = () => this.gather();
+        this.bar.append(b);
+        return;
+      }
+      this.bar.textContent = this.busy || !n ? '' : !this.opened ? (this.touch.matches ? tr('Нажмите на камень', 'Tap the stone') : tr('Сдвиньте камень', 'Move the stone')) : this.landed.length === 1 ? tr('Нажмите на стопку, чтобы перевернуть следующий снимок', 'Click the pile to turn over the next photo') : '';
+    }
+  }
+  if (!customElements.get('photo-stone')) customElements.define('photo-stone', PhotoStone);
+})();

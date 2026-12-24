@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Платформа подключения партнёров: кейс</title>
+<meta name="description" content="Кейс Кати Палу: от лендинга для заявок к личному кабинету партнёра. Исследование, статусная модель и три интерфейса">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Платформа подключения партнёров">
+<meta property="og:description" content="Кейс Кати Палу: от лендинга для заявок к личному кабинету партнёра. Исследование, статусная модель и три интерфейса">
+<meta property="og:image" content="https://ru.katepalu.com/assets/share/partners-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://ru.katepalu.com/partner-onboarding/">
+<link rel="canonical" href="https://ru.katepalu.com/partner-onboarding/">
+<link rel="alternate" hreflang="en" href="https://katepalu.com/partner-onboarding/">
+<link rel="alternate" hreflang="ru" href="https://ru.katepalu.com/partner-onboarding/">
+<link rel="alternate" hreflang="x-default" href="https://katepalu.com/partner-onboarding/">
+<link rel="icon" type="image/png" href="../assets/share/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/share/icon-180.png">
+<link rel="preload" href="../fonts/ProdigySans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Onest-Cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../logo.css">
+<link rel="stylesheet" href="../footer.css">
+<link rel="stylesheet" href="../next-case.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="../fonts-ru.css">
+<link rel="stylesheet" href="../reel.css">
+<link rel="stylesheet" href="../site.css">
+<style>
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @media (max-width: 1024px) {
+    [data-grid="split"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [data-grid="split"] > div:first-child { position: static !important; }
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+  @media (max-width: 640px) {
+    [data-grid="pair"] { grid-template-columns: 1fr !important; }
+    [data-grid="meta"] { grid-template-columns: 1fr !important; }
+    [data-pad] { padding-left: 20px !important; padding-right: 20px !important; }
+    h1 { letter-spacing: -0.02em; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #101014; -webkit-font-smoothing: antialiased; }
+  a { color: #101014; text-decoration: none; }
+  a:hover { color: #5b53d6; }
+  [data-reveal].armed { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+  [data-reveal].armed.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal].armed { transition: none; opacity: 1; transform: none; } }
+</style>
+<script defer src="../header.js"></script>
+<script defer src="../footer.js"></script>
+<script defer src="../zoom.js"></script>
+<script defer src="../anchors.js"></script>
+<script defer src="../reel.js"></script>
+</head>
+<body>
+<div style="background:#fff; font-family:'Prodigy Sans', Helvetica, 'Helvetica Neue', Arial, sans-serif; letter-spacing:-0.01em">
+
+  <header class="site-header" data-pad="" style="position:sticky; top:0; z-index:30; padding:20px 40px; background:rgba(255,255,255,0.86); backdrop-filter:blur(12px)">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; max-width:1280px; margin:0 auto">
+      <a class="logo logo-ru" href="../" aria-label="Катя Палу, на главную"></a>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:24px">
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a href="../#works">Работы</a>
+          <a href="../#experience">Опыт</a>
+          <a href="../#about">Обо мне</a>
+        </nav>
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="resume" href="../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download aria-label="CV, скачать резюме в PDF">CV</a>
+          <a class="lang" href="../en/partner-onboarding/" lang="en" aria-label="English (EN)"><span class="lang-full">English</span><span class="lang-short">EN</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section data-pad="" style="padding:96px 40px 24px; max-width:1360px; margin:0 auto">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start">
+      <div>
+        <h1 style="margin:0 0 16px; font-size:clamp(34px, 3.4vw, 48px); font-weight:400; line-height:1.12; letter-spacing:-0.03em; max-width:24ch">Платформа подключения партнёров: от&nbsp;лендинга для&nbsp;заявок к&nbsp;личному кабинету партнёра</h1>
+        <p style="margin:0 0 24px; font-size:18px; line-height:1.4; max-width:44ch">Для&nbsp;внешних компаний-партнёров по&nbsp;найму и&nbsp;менеджеров, которые их&nbsp;подключают</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">0→1 MVP</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">B2B</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Service blueprint</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Статусная модель</span></div>
+        </div>
+      </div>
+      <div>
+        <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; padding-bottom:24px; border-bottom:1px solid rgba(16,16,20,0.12)">
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Роль</p><p style="margin:0; font-size:16px; line-height:1.45">Senior Product Designer: исследование, проектирование процесса, UX/UI, <span style="white-space:nowrap">юзабилити-тесты</span></p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Команда</p><p style="margin:0; font-size:16px; line-height:1.45">Продакт, аналитик, <span style="white-space:nowrap">бизнес-стейкхолдеры</span>, команда разработки</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Срок</p><p style="margin:0; font-size:16px; line-height:1.45">Около года</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Продукт</p><p style="margin:0; font-size:16px; line-height:1.45">Платформа для партнёров крупного quick-commerce ритейлера: лендинг, личный кабинет, рабочее место менеджера</p></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:24px; margin-top:24px; max-width:62ch">
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Задача</p><p style="margin:0; font-size:16px; line-height:1.55">Бизнес попросил лендинг для сбора заявок. Подключение партнёра занимало 1,5–3 месяца, цель была сократить его до 14 дней.</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Что я сделала</p><p style="margin:0; font-size:16px; line-height:1.55">Вместе с аналитиком исследовала процесс. По итогам задача расширилась от сбора заявок до пространства, где партнёр видит весь путь. Спроектировала общую статусную модель и три интерфейса.</p></div>
+          <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Результат</p><p style="margin:0; font-size:16px; line-height:1.55">Запущены два этапа из пяти. Через новый путь прошло несколько заявок, для метрик этого мало. Сейчас проект на паузе.</p></div>
+        </div>
+        <p style="margin:20px 0 0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d; line-height:1.5; max-width:609px">Название компании, интерфейс и данные изменены из-за NDA</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="reel-band" data-pad="">
+    <div class="reel" data-reel="">
+      <div class="reel-cover">
+        <video class="reel-video" data-reel-video="" muted="muted" loop="loop" playsinline="playsinline" preload="none" poster="../media/partners-reel-poster.webp" aria-label="Ролик без звука: путь партнёра от заявки на сайте до общего с менеджером статуса">
+          <source src="../media/partners-reel@2x.mp4" type="video/mp4" media="(min-width: 721px)">
+          <source src="../media/partners-reel.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="reel-bar">
+        <button type="button" class="reel-toggle" data-reel-toggle="" data-state="paused" aria-label="Смотреть ролик"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2l8 5-8 5z" fill="currentColor"></path></svg></button>
+        <div class="reel-chapters" role="group" aria-label="Главы ролика">
+          <button type="button" class="reel-ch is-on" data-reel-ch="" data-from="0" data-to="12.2"><span class="reel-ch-label"><span class="reel-dot" style="background:#465EE2" aria-hidden="true"></span>Партнёр оставляет заявку</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#465EE2"></span></span></button>
+          <button type="button" class="reel-ch" data-reel-ch="" data-from="12.2" data-to="19.3"><span class="reel-ch-label"><span class="reel-dot" style="background:#2E2E2E" aria-hidden="true"></span>Менеджер одобряет доступ</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#2E2E2E"></span></span></button>
+          <button type="button" class="reel-ch" data-reel-ch="" data-from="19.3" data-to="38.3"><span class="reel-ch-label"><span class="reel-dot" style="background:#465EE2" aria-hidden="true"></span>Партнёр выбирает услугу</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#465EE2"></span></span></button>
+          <button type="button" class="reel-ch" data-reel-ch="" data-from="38.3" data-to="53.2"><span class="reel-ch-label"><span class="reel-dot" style="background:#2E2E2E" aria-hidden="true"></span>Общий статус для обоих</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#2E2E2E"></span></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Контекст</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Подключение занимало месяцы и&nbsp;не&nbsp;успевало за&nbsp;пиком спроса</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Компания нанимает курьеров и сборщиков через внешние компании-партнёры. После подключения партнёру нужно ещё несколько месяцев на адаптацию. За это время пик спроса проходил: компания не закрывала потребность в людях, а новый партнёр оставался без загрузки и мог уйти.</p>
+        <div data-grid="pair" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:8px; background:rgba(16,16,20,0.12)"><div style="background:#fff; padding:24px"><p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">1,5–3 месяца</p><p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">занимало подключение одного партнёра</p></div><div style="background:#fff; padding:24px"><p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">1 человек</p><p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">знал процесс целиком</p></div><div style="background:#fff; padding:24px"><p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">Почта и Excel</p><p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">вместо общего места для заявок</p></div></div>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Исследование</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Задача расширилась от&nbsp;лендинга до&nbsp;личного кабинета партнёра</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Исходный запрос был на лендинг для сбора заявок. Мы с аналитиком провели интервью со стейкхолдерами, менеджерами и партнёрами. К потенциальным партнёрам доступа не было, поэтому говорили с действующими.</p>
+        <div class="pairs">
+          <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div><p class="k">Просили</p><p>Лендинг для сбора заявок</p></div></div>
+          <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div><p class="k">Узнали</p><p>После отправки документов партнёр не понимал, что происходит, и писал менеджеру. Менеджерам не хватало одного места для всех заявок</p></div></div>
+          <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div><p class="k">Сделали</p><p>Лендинг остался входом, а за ним появились кабинет, где партнёр видит статус заявки, и рабочее место менеджера</p></div></div>
+        </div>
+        <p style="margin:0; font-size:16px; line-height:1.6">Позже стало ясно, что это нулевой шаг к личному кабинету действующих партнёров.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Что ещё выяснили:</strong></p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li><strong style="font-weight:600">Ставки и договор.</strong> Каждое изменение ставок оформляли допсоглашением, всего тысячи допсоглашений в год. Оферта убрала бы эту работу, но, не зная ставок, партнёр к ней не подключится</li><li><strong style="font-weight:600">Адаптация.</strong> После договора партнёр ещё не готов работать, адаптация это отдельный этап</li></ul>
+        <figure style="margin:8px 0"><img class="board" src="../assets/partners/board-interviews.webp" width="900" height="388" loading="lazy" alt="Общий вид доски с интервью партнёров: вопросы, гипотезы и заметки по группам"><figcaption class="cap">Интервью с партнёрами: вопросы, гипотезы, заметки по этапам и инсайты</figcaption></figure>
+        <table class="tools"><caption>Какие инструменты помогли принять решения</caption><thead><tr><th scope="col">Вопрос</th><th scope="col">Инструмент</th><th scope="col">Решение</th></tr></thead><tbody><tr><td data-label="Вопрос">Где партнёр теряется?</td><td data-label="Инструмент">Интервью</td><td data-label="Решение">Показать партнёру статус заявки</td></tr><tr><td data-label="Вопрос">Зачем нужен каждый экран?</td><td data-label="Инструмент">Job stories в карточках задач</td><td data-label="Решение">Привязать каждый экран к конкретной потребности</td></tr><tr><td data-label="Вопрос">На какие этапы найма влиять сейчас?</td><td data-label="Инструмент">Service blueprint</td><td data-label="Решение">Сосредоточиться на подключении, остальное позже</td></tr><tr><td data-label="Вопрос">Поймёт ли партнёр услугу?</td><td data-label="Инструмент"><span style="white-space:nowrap">Юзабилити-тест</span></td><td data-label="Решение">Переработать карточку услуги</td></tr></tbody></table>
+      </div>
+    </div>
+
+  </section>
+
+  <section data-pad="" style="padding:0 40px; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Решения</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Один процесс и&nbsp;общий статус для&nbsp;партнёра и&nbsp;менеджера</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Общий статус.</strong> Менеджер меняет статус, и партнёр сразу видит, что происходит с заявкой и что нужно от него. Письма привязаны к тем же переходам.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Ручные шаги в первой версии.</strong> Проверку службы безопасности и подписание оферты оставили вне продукта, чтобы не ждать интеграций с легаси-системами. Цена: менеджер сам передаёт заявку и меняет статус.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Сначала понятные части.</strong> Вместе с продактом и бизнесом решили начать с заявок, а ставки разбирать параллельно. Цена стала понятна позже: ставки заблокировали переход на оферту.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Шире одного продукта.</strong> Параллельно шла работа над стратегией продуктов найма. В её рамках я собрала service blueprint всего процесса: девять этапов, роли, инструменты и точки касания.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section data-pad="" style="padding:0 40px 96px; max-width:1360px; margin:0 auto" aria-label="Service blueprint процесса найма">
+    <figure class="board-wide"><img class="board" src="../assets/partners/board-blueprint.webp" width="1280" height="449" loading="lazy" alt="Общий вид service blueprint: девять этапов найма, роли, инструменты и точки касания. Скобка сверху объединяет подключение и адаптацию партнёров"><figcaption class="cap">Service blueprint процесса найма. Скобкой выделено, на что решили влиять сначала</figcaption></figure>
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Одна заявка глазами менеджера и партнёра">
+    <div class="duo">
+      <figure><figcaption><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span>Менеджер принял документы</figcaption><button type="button" id="zoom-mgr" class="zoom" aria-label="Увеличить: Карточка заявки у менеджера со статусом «Документы приняты»"><img src="../assets/partners/status-manager.webp" alt="Карточка заявки у менеджера со статусом «Документы приняты»"></button></figure>
+      <figure><figcaption><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Партнёр сразу видит следующий шаг</figcaption><button type="button" id="zoom-partner" class="zoom" aria-label="Увеличить: Та же заявка в кабинете партнёра на этапе «Встреча с менеджером»"><img src="../assets/partners/status-partner.webp" alt="Та же заявка в кабинете партнёра на этапе «Встреча с менеджером»"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Проверка</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Тест показал, что&nbsp;описание услуги нужно переработать</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">В <span style="white-space:nowrap">юзабилити-тесте</span> участвовали менеджеры компаний-партнёров, которые заключают договоры с контрагентами. Все подали заявку и назвали интерфейс простым, но условия в карточке услуги вызвали трудности у каждого. Смысл оферты тоже остался неясен.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Что я изменила в карточке услуги:</strong></p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li>Объединила повторяющиеся условия</li><li>Разделила, что даёт заказчик и что партнёр</li><li>Убрала непонятные формулировки</li></ul>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Карточка услуги до и после теста">
+    <div class="duo duo-cards">
+      <figure><figcaption>До теста</figcaption><button type="button" id="zoom-before" class="zoom" aria-label="Увеличить: Карточка услуги до теста: условия повторяются для каждой услуги"><img src="../assets/partners/card-before.webp" alt="Карточка услуги до теста: условия повторяются для каждой услуги" loading="lazy"></button></figure>
+      <figure><figcaption>После теста</figcaption><button type="button" id="zoom-after" class="zoom" aria-label="Увеличить: Карточка услуги после теста: общие условия собраны вместе, отдельно указано, что даёт заказчик и что партнёр"><img src="../assets/partners/card-after.webp" alt="Карточка услуги после теста: общие условия собраны вместе, отдельно указано, что даёт заказчик и что партнёр" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 48px; max-width:1360px; margin:0 auto">
+    <div data-reveal="">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Как это работает</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Лендинг, кабинет и&nbsp;рабочее место как&nbsp;один путь</h2>
+    </div>
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Путь партнёра в пяти экранах">
+    <div class="tiles">
+      <figure class="w3"><figcaption><span class="n">1</span><span>Компания оставляет заявку</span></figcaption><button type="button" id="zoom-land" class="zoom" aria-label="Увеличить: Лендинг с предложением стать партнёром"><img src="../assets/partners/landing.webp" alt="Лендинг с предложением стать партнёром" loading="lazy"></button></figure>
+      <figure class="w3"><figcaption><span class="n">2</span><span>Менеджер видит её в списке</span></figcaption><button type="button" id="zoom-wide" class="zoom" aria-label="Увеличить: Список заявок на доступ у менеджера"><img src="../assets/partners/requests-wide.webp" alt="Список заявок на доступ у менеджера" loading="lazy"></button></figure>
+      <figure><figcaption><span class="n">3</span><span>Партнёр выбирает услугу</span></figcaption><button type="button" id="zoom-choice" class="zoom" data-full="../assets/partners/choice.webp" aria-label="Увеличить: Выбор услуги в личном кабинете партнёра"><img src="../assets/partners/choice-crop.webp" alt="Выбор услуги в личном кабинете партнёра" loading="lazy"></button></figure>
+      <figure><figcaption><span class="n">4</span><span>Загружает данные и документы</span></figcaption><button type="button" id="zoom-form" class="zoom" data-full="../assets/partners/form.webp" aria-label="Увеличить: Форма заявки на услугу с документами"><img src="../assets/partners/form-crop.webp" alt="Форма заявки на услугу с документами" loading="lazy"></button></figure>
+      <figure><figcaption><span class="n">5</span><span>Менеджер ведёт заявку</span></figcaption><button type="button" id="zoom-change" class="zoom" data-full="../assets/partners/status-change.webp" aria-label="Увеличить: Менеджер меняет статус заявки на услуги в списке"><img src="../assets/partners/status-change-crop.webp" alt="Менеджер меняет статус заявки на услуги в списке" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Итог</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Запущены два этапа из&nbsp;пяти, эффект измерить не&nbsp;успели</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <ol class="stages"><li><span class="n">1</span><span>Заявка на доступ: лендинг, проверка менеджером, приглашение в кабинет</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Запущен</span></li><li><span class="n">2</span><span>Заявка на услугу: партнёр выбирает услуги, менеджер обрабатывает</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Запущен</span></li><li><span class="n">3</span><span>Привязка номера договора перед подключением партнёра</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Спроектирован</span></li><li><span class="n">4</span><span>Загрузка оферты и просмотр её в кабинете</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Готов к разработке</span></li><li><span class="n">5</span><span>Управление коэффициентами, налогообложением и ставками</span><span class="s"><span class="demo-dot" style="background:#B3B3BF" aria-hidden="true"></span>Коэффициенты и налоги спроектированы, ставки приостановлены на уточнении требований</span></li></ol>
+        <p style="margin:0; font-size:16px; line-height:1.6">По словам менеджера, первые отзывы партнёров были положительными. Срок до 14 дней остаётся целью, а не результатом.</p>
+        <figure style="margin:8px 0 0"><button type="button" id="zoom-factors" class="zoom" aria-label="Увеличить: Таблица коэффициентов в режиме редактирования"><img src="../assets/partners/factors.webp" alt="Таблица коэффициентов в режиме редактирования" loading="lazy"></button><figcaption class="cap">Модель оплаты должна была меняться, поэтому менеджер вносит коэффициенты как данные, а формулы в интерфейс не зашиты</figcaption></figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Выводы</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Я&nbsp;бы раньше предложила начать со&nbsp;ставок</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Что произошло.</strong> Без ставок не работает подключение по оферте. Связь было видно после первых исследований, но никто не ожидал, что ставки остановят переход на новый тип договора и растянут проект.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Почему ставки не сдвинулись.</strong> Владельцы процесса не были готовы его перестраивать, легаси оказалось сложно переработать, а изменения требовали новых согласований.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Что я сделала бы иначе.</strong> Сразу вынесла бы эту зависимость на обсуждение, проверила, насколько сложно её снять, и предложила начать со ставок.</p>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Подробнее</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <div style="display:flex; flex-direction:column; gap:16px"><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">01</p><p style="margin:0; font-size:16px">Как запрос на лендинг вырос в пространство партнёра</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">02</p><p style="margin:0; font-size:16px">Как service blueprint помог выбрать приоритеты в стратегии</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">03</p><p style="margin:0; font-size:16px">Как шла работа с владельцами процесса ставок</p></div></div>
+        <div style="padding-bottom:96px"><div><a href="#contact" style="display:inline-flex; align-items:center; justify-content:center; padding:14px 22px; border:1px solid rgba(16,16,20,0.2); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#101014; text-decoration:none; white-space:nowrap; transition:background .25s, color .25s, border-color .25s" class="btn">Обсудить →</a></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <nav class="nx" aria-label="Следующий кейс">
+    <a data-reveal="" href="../health-certificates/">
+      <div class="nx-text">
+        <p class="nx-label">Следующий кейс</p>
+        <h2>Контроль медкнижек курьеров</h2>
+        <p class="nx-sub">От&nbsp;сводного отчёта к&nbsp;сервису <span style="white-space:nowrap">на&nbsp;HR-платформе</span></p>
+        <span class="nx-go">Смотреть кейс →</span>
+      </div>
+      <span class="nx-cover nx-medbook" aria-hidden="true"><img class="s1" src="../assets/medbook/table.webp" width="2560" height="1600" alt="" loading="lazy"><img class="s2" src="../assets/medbook/card.webp" width="958" height="1360" alt="" loading="lazy"></span>
+    </a>
+  </nav>
+
+  <footer id="contact" class="ft">
+    <div class="ft-in">
+      <div class="ft-row">
+        <h2>Буду рада поработать вместе</h2>
+        <div>
+          <p class="ft-lead">Ищу роль Senior Product Designer в&nbsp;распределённой продуктовой команде</p>
+          <ul class="ft-list">
+            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Адрес скопирован" data-copy="katemazieva@gmail.com" aria-label="Скопировать почту katemazieva@gmail.com"><span>Почта</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Скопировать</span><span class="done">Скопировано</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="telegram" class="ft-link" href="https://t.me/catiabr" target="_blank" rel="noopener"><span>Telegram</span><span>@catiabr</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="resume" class="ft-link" href="../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download><span>CV</span><span>Резюме, PDF</span><span class="ft-end">↓</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-row ft-foot">
+        <img class="ft-sign" src="../assets/footer/sign-ru.svg" width="1078" height="297" alt="Катя Палу">
+        <span class="ft-mono">Бразилия, сейчас <local-time zone="America/Sao_Paulo"></local-time> <span style="white-space:nowrap">(UTC-3)</span></span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script>(function () {
+  var all = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  all.forEach(function (el) {
+    el.classList.add("armed");
+    requestAnimationFrame(function () { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
+  });
+  setTimeout(function () { all.forEach(function (el) { el.classList.add("in"); }); }, 2500);
+})();</script>
+</body>
+</html>

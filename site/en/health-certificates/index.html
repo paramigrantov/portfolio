@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Courier health certificate tracking: case study</title>
+<meta name="description" content="A case study by Kate Palu: from a manual report to a service on an HR platform. Discovery, a status model, an MVP and a concept for the next versions">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Courier health certificate tracking">
+<meta property="og:description" content="A case study by Kate Palu: from a manual report to a service on an HR platform. Discovery, a status model, an MVP and a concept for the next versions">
+<meta property="og:image" content="https://ru.katepalu.com/assets/share/medbook-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://katepalu.com/health-certificates/">
+<link rel="canonical" href="https://katepalu.com/health-certificates/">
+<link rel="alternate" hreflang="en" href="https://katepalu.com/health-certificates/">
+<link rel="alternate" hreflang="ru" href="https://ru.katepalu.com/health-certificates/">
+<link rel="alternate" hreflang="x-default" href="https://katepalu.com/health-certificates/">
+<link rel="icon" type="image/png" href="../../assets/share/icon-64.png">
+<link rel="apple-touch-icon" href="../../assets/share/icon-180.png">
+<link rel="preload" href="../../fonts/ProdigySans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../logo.css">
+<link rel="stylesheet" href="../../footer.css">
+<link rel="stylesheet" href="../../next-case.css">
+<link rel="stylesheet" href="../../case.css">
+<link rel="stylesheet" href="../../fonts-ru.css">
+<link rel="stylesheet" href="../../reel.css">
+<link rel="stylesheet" href="../../site.css">
+<style>
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @media (max-width: 1024px) {
+    [data-grid="split"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [data-grid="split"] > div:first-child { position: static !important; }
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+  @media (max-width: 640px) {
+    [data-grid="pair"] { grid-template-columns: 1fr !important; }
+    [data-grid="meta"] { grid-template-columns: 1fr !important; }
+    [data-pad] { padding-left: 20px !important; padding-right: 20px !important; }
+    h1 { letter-spacing: -0.02em; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #101014; -webkit-font-smoothing: antialiased; }
+  a { color: #101014; text-decoration: none; }
+  a:hover { color: #5b53d6; }
+  [data-reveal].armed { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+  [data-reveal].armed.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal].armed { transition: none; opacity: 1; transform: none; } }
+</style>
+<script defer src="../../header.js"></script>
+<script defer src="../../footer.js"></script>
+<script defer src="../../zoom.js"></script>
+<script defer src="../../anchors.js"></script>
+<script defer src="../../reel.js"></script>
+</head>
+<body>
+<div style="background:#fff; font-family:'Prodigy Sans', Helvetica, 'Helvetica Neue', Arial, sans-serif; letter-spacing:-0.01em">
+
+  <header class="site-header" data-pad="" style="position:sticky; top:0; z-index:30; padding:20px 40px; background:rgba(255,255,255,0.86); backdrop-filter:blur(12px)">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; max-width:1280px; margin:0 auto">
+      <a class="logo logo-en" href="../../en/" aria-label="Kate Palu, home page"></a>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:24px">
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a href="../../en/#works">Work</a>
+          <a href="../../en/#experience">Experience</a>
+          <a href="../../en/#about">About</a>
+        </nav>
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="resume" href="../../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
+          <a class="lang" href="../../health-certificates/" lang="ru" aria-label="Русский (RU)"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section data-pad="" style="padding:96px 40px 24px; max-width:1360px; margin:0 auto">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start">
+      <div>
+        <h1 style="margin:0 0 16px; font-size:clamp(34px, 3.4vw, 48px); font-weight:400; line-height:1.12; letter-spacing:-0.03em; max-width:24ch">Courier health certificate tracking: from a&nbsp;manual report to&nbsp;a&nbsp;service on&nbsp;the&nbsp;HR&nbsp;platform</h1>
+        <p style="margin:0 0 24px; font-size:18px; line-height:1.4; font-weight:400; max-width:40ch">Partner companies can see which couriers have certificate issues and what to do about them</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Discovery</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">JTBD</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">MVP scope</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Roadmap</span></div>
+        </div>
+      </div>
+      <div>
+        <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; padding-bottom:24px; border-bottom:1px solid rgba(16,16,20,0.12)">
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Role</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">The&nbsp;only designer on this project, led it from research to launch</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Team</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">Product manager, business analyst, UX researcher (research review), developers, QA, UX writer</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Timeline</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">About a&nbsp;month</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Product</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">High-volume hiring platform, 75+ cities in Russia, thousands of users</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:24px; margin-top:24px; max-width:62ch">
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Challenge</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">Move the&nbsp;courier health certificate report, which analysts compiled by hand, to&nbsp;the&nbsp;HR&nbsp;platform. The&nbsp;business goal behind it: at least 80% of couriers with a&nbsp;valid certificate, otherwise operations could be suspended.</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">What I&nbsp;did</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">I&nbsp;ran 11 interviews and 2 JTBD workshops and showed that the&nbsp;report covers only the&nbsp;first step of&nbsp;the&nbsp;work with certificates. With an&nbsp;analyst, I&nbsp;built a&nbsp;status model, then designed the&nbsp;MVP and checked it in&nbsp;a&nbsp;usability test with 5 partner managers.</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Result</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">The&nbsp;MVP is live. Analysts compile the&nbsp;summary report in 30&nbsp;minutes instead of two&nbsp;days. The&nbsp;average share of valid certificates has grown, and data errors are found and fixed faster. My concept for the&nbsp;next versions became the&nbsp;basis for the&nbsp;technical roadmap.</p>
+          </div>
+        </div>
+        <p style="margin:20px 0 0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; line-height:1.5; color:#6f6f7d; max-width:609px">The&nbsp;company name, interface and data have been changed under an&nbsp;NDA</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="reel-band" data-pad="">
+    <div class="reel" data-reel="">
+      <div class="reel-cover">
+        <video class="reel-video" data-reel-video="" muted="muted" loop="loop" playsinline="playsinline" preload="none" poster="../../media/medbook-reel-en-poster.webp" aria-label="Video without sound: first the live MVP, then the concept for the next version">
+          <source src="../../media/medbook-reel-en@2x.mp4" type="video/mp4" media="(min-width: 721px)">
+          <source src="../../media/medbook-reel-en.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="reel-bar">
+        <button type="button" class="reel-toggle" data-reel-toggle="" data-state="paused" aria-label="Play video"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2l8 5-8 5z" fill="currentColor"></path></svg></button>
+        <div class="reel-chapters" role="group" aria-label="Video chapters">
+          <button type="button" class="reel-ch is-on" data-reel-ch="" data-from="0" data-to="13.5"><span class="reel-ch-label"><span class="reel-dot" style="background:#2E2E2E" aria-hidden="true"></span>MVP, live</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#2E2E2E"></span></span></button>
+          <button type="button" class="reel-ch" data-reel-ch="" data-from="13.5" data-to="39.2"><span class="reel-ch-label"><span class="reel-dot" style="background:#465EE2" aria-hidden="true"></span>Concept, approved by stakeholders</span><span class="reel-track" aria-hidden="true"><span class="reel-fill" style="background:#465EE2"></span></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Problem</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;data exists but is hard to work with</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;HR&nbsp;platform replaced the&nbsp;spreadsheets and messages that the&nbsp;company and its partners used for high-volume hiring. It was already live when I&nbsp;joined the&nbsp;team. Health certificates were still handled outside the&nbsp;platform: analysts compiled the&nbsp;report on them by hand.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">In Russia, sanitary law requires anyone who handles food, including couriers, to have a&nbsp;valid health certificate, paper or digital. It confirms a&nbsp;medical exam and hygiene certification. The&nbsp;80% goal applies to every city and every partner.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Partner companies hire the&nbsp;couriers and are responsible for the&nbsp;certificate data. The&nbsp;client, a&nbsp;delivery service, monitors the&nbsp;result. The&nbsp;process looked like this:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li>Partners make decisions based on outdated data, so many keep their own spreadsheets</li>
+          <li>Digital certificates don’t get into the&nbsp;summary report</li>
+          <li>Corrections go into the&nbsp;client’s ERP through bulk import, and some partner managers have no access to it</li>
+        </ul>
+        <div data-grid="pair" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:8px; background:rgba(16,16,20,0.12)">
+          <div style="background:#fff; padding:24px">
+            <p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">2</p>
+            <p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">source systems with conflicting data</p>
+          </div>
+          <div style="background:#fff; padding:24px">
+            <p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">1–2 times</p>
+            <p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">a&nbsp;week partners received the&nbsp;summary report</p>
+          </div>
+          <div style="background:#fff; padding:24px">
+            <p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">2 days</p>
+            <p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">a&nbsp;week analysts spent compiling it by hand</p>
+          </div>
+        </div>
+        <figure style="margin:8px 0 0"><img class="board" src="../../assets/cjm-en-board.webp" width="1280" height="720" loading="lazy" alt="Customer journey map of the work with health certificates: seven stages from hiring to renewal, with rows for steps, artifacts and problems"><figcaption class="cap">Customer journey map of&nbsp;the&nbsp;work with health certificates</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Research</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;task is bigger than a&nbsp;report</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">I&nbsp;planned the&nbsp;research and agreed the&nbsp;plan with a&nbsp;UX researcher. 11 interviews with partner managers and the&nbsp;client’s HR managers showed how the&nbsp;work is done on both sides. A&nbsp;journey map brought them into one process and showed where it breaks. In two JTBD workshops with the&nbsp;product manager and the&nbsp;analyst, we turned the&nbsp;findings into a&nbsp;list of user jobs and set priorities from it instead of starting with features.</p>
+        <p class="key">The&nbsp;work with certificates has four steps: find the&nbsp;problem, understand the&nbsp;reason, correct the&nbsp;data and follow up with the&nbsp;courier until it is solved. The&nbsp;requested report covered only the&nbsp;first one.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">We chose the&nbsp;partner manager as the&nbsp;first user: they are the&nbsp;majority, and they do all the&nbsp;work with the&nbsp;data. Partner directors and the&nbsp;client’s managers need to monitor the&nbsp;share of valid certificates, which we moved to&nbsp;the&nbsp;next version.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">We decided to build the&nbsp;MVP around monitoring but design it so that the&nbsp;next steps could be added without a&nbsp;rework</p>
+        <figure style="margin:8px 0 0"><img class="board" src="../../assets/job-stories-en-board.webp" width="1280" height="720" loading="lazy" alt="JTBD workshop board: job stories and features for the partner manager, the partner director and the client’s hiring manager"><figcaption class="cap">Job stories from the&nbsp;JTBD workshops</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Decision</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Status model: what happened, why, and what to do first</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">A&nbsp;backend service already checked the&nbsp;data against the&nbsp;state registry of certificates, but its technical states didn’t answer the&nbsp;manager’s questions. With the&nbsp;business analyst, I&nbsp;separated three concepts: status (whether the&nbsp;certificate is valid), reason and urgency.</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li>One courier can have several issues at once. The&nbsp;row shows the&nbsp;most critical status and the&nbsp;first reason with a&nbsp;“+N more” label, and the&nbsp;tooltip lists them all</li>
+          <li>Urgency is set by thresholds: days until the&nbsp;medical exam and hygiene certification, hours a&nbsp;new courier has worked without a&nbsp;certificate, and time without an&nbsp;answer from the&nbsp;registry</li>
+        </ul>
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;model became the&nbsp;team’s shared language: the&nbsp;terms went straight into the&nbsp;documentation, and developers used it to discuss the&nbsp;implementation</p>
+        <figure style="margin:8px 0 0"><img class="board" src="../../assets/status-model-en.webp" width="1280" height="720" loading="lazy" alt="Diagram of transitions between certificate statuses"><figcaption class="cap">Status model: transitions between statuses</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">MVP</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">A&nbsp;table that shows right away who needs attention</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Development resources were limited, so the&nbsp;interface stayed a&nbsp;table: users already work with lists, filters and exports, and it is faster to build</p>
+        <div class="pairs">
+          <div class="pair">
+            <div><p class="k">Learned</p><p>Partners only need couriers with issues</p></div>
+            <div><p class="k">Did</p><p>One list sorted by urgency instead of tabs by status: the&nbsp;couriers to work on today are at&nbsp;the&nbsp;top</p></div>
+          </div>
+          <div class="pair">
+            <div><p class="k">Learned</p><p>Users understood statuses and reasons but not where the&nbsp;data came from: the&nbsp;ERP or the&nbsp;courier app</p></div>
+            <div><p class="k">Did</p><p>A&nbsp;source icon with a&nbsp;tooltip</p></div>
+          </div>
+          <div class="pair">
+            <div><p class="k">Learned</p><p>Data still has to be corrected in&nbsp;the&nbsp;ERP, and not everyone has access</p></div>
+            <div><p class="k">Did</p><p>An&nbsp;Excel export of&nbsp;the&nbsp;filtered list in&nbsp;the&nbsp;ERP import format, with name and phone in separate columns</p></div>
+          </div>
+        </div>
+        <p class="key">We kept the&nbsp;Excel export even though a&nbsp;file with personal data is a&nbsp;leak risk: without it, the&nbsp;MVP wouldn’t support the&nbsp;basic job of correcting data. Removing the&nbsp;export is planned for the&nbsp;next version.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Deliberately postponed: the&nbsp;share of valid certificates (a&nbsp;technical limitation), editing on&nbsp;the&nbsp;platform, owners and comments, notifications to couriers</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="MVP: the table and two details">
+    <div class="tiles">
+      <figure class="w4"><figcaption><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span><span>The&nbsp;most urgent at&nbsp;the&nbsp;top</span></figcaption><button type="button" id="zoom-tile" class="zoom" aria-label="Enlarge: Certificate monitoring table: urgent couriers at the top, a tooltip with the reason is open"><img src="../../assets/medbook/en/table-tile.webp" alt="Certificate monitoring table: urgent couriers at the top, a tooltip with the reason is open" loading="lazy"></button></figure>
+      <figure><figcaption><span>All reasons and next steps in&nbsp;a&nbsp;tooltip</span></figcaption><button type="button" id="zoom-reasons" class="zoom" aria-label="Enlarge: Tooltip in the table: two reasons for one courier and what to do about them"><img src="../../assets/medbook/en/reasons.webp" alt="Tooltip in the table: two reasons for one courier and what to do about them" loading="lazy"></button></figure>
+      <figure><figcaption><span>Data source: an&nbsp;icon with a&nbsp;tooltip</span></figcaption><button type="button" id="zoom-source" class="zoom" aria-label="Enlarge: Icon next to the certificate and a tooltip with the data source"><img src="../../assets/medbook/en/source.webp" alt="Icon next to the certificate and a tooltip with the data source" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Concept</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;platform becomes the&nbsp;source of data</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Alongside the&nbsp;MVP, I&nbsp;prepared a&nbsp;concept of&nbsp;the&nbsp;target version and presented it to stakeholders. Its main idea: the&nbsp;platform becomes the&nbsp;source of certificate data, and the&nbsp;ERP only receives it. The&nbsp;concept covers the&nbsp;jobs that the&nbsp;MVP left for later:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">Entering and correcting data</strong> in&nbsp;the&nbsp;courier card: the&nbsp;next dates are calculated automatically, the&nbsp;registry checks the&nbsp;data within minutes, and the&nbsp;export and the&nbsp;ERP are no longer needed</li>
+          <li><strong style="font-weight:600">Following up with the&nbsp;courier:</strong> an&nbsp;owner, comments and history in one feed, automatic reminders in&nbsp;the&nbsp;courier app</li>
+          <li><strong style="font-weight:600">Share of valid certificates</strong> by city and role against the&nbsp;80% goal: a&nbsp;courier counts if they have a&nbsp;certificate and it is valid</li>
+        </ul>
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;concept was approved, and the&nbsp;team used it to define the&nbsp;technical roadmap. The&nbsp;concept wasn’t tested separately: it is based on&nbsp;the&nbsp;interviews and the&nbsp;results of&nbsp;the&nbsp;MVP test.</p>
+        <blockquote style="margin:0; padding:20px 24px; background:#f5f4fb; border-radius:10px">
+          <p style="margin:0; font-size:18px; line-height:1.45; letter-spacing:-0.01em">Monitoring → Correction → Management → Automation</p>
+          <p style="margin:8px 0 0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Roadmap, the&nbsp;MVP covers the&nbsp;first stage</p>
+        </blockquote>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Concept: data entry, checking, follow-up and share">
+    <div class="tiles">
+      <figure class="tall"><figcaption><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span><span>Data entry: the&nbsp;next dates are calculated automatically</span></figcaption><button type="button" id="zoom-form" class="zoom" aria-label="Enlarge: Form for adding a certificate: the next dates are calculated automatically"><img src="../../assets/medbook/en/form.webp" alt="Form for adding a certificate: the next dates are calculated automatically" loading="lazy"></button></figure>
+      <figure class="tall"><figcaption><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span><span>Follow-up: owner and history</span></figcaption><button type="button" id="zoom-card" class="zoom" aria-label="Enlarge: Courier card: owner, sent reminder, comment and history"><img src="../../assets/medbook/en/card.webp" alt="Courier card: owner, sent reminder, comment and history" loading="lazy"></button></figure>
+      <figure><figcaption><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span><span>Check: the&nbsp;registry has confirmed the&nbsp;data</span></figcaption><button type="button" id="zoom-registry" class="zoom" aria-label="Enlarge: Certificate card with the status “Valid” after the registry check"><img src="../../assets/medbook/en/registry.webp" alt="Certificate card with the status “Valid” after the registry check" loading="lazy"></button></figure>
+      <figure><figcaption><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span><span>Share: how far it is from the&nbsp;80% goal</span></figcaption><button type="button" id="zoom-share" class="zoom" aria-label="Enlarge: Share of valid certificates: 42% against a goal of 80%"><img src="../../assets/medbook/en/share.webp" alt="Share of valid certificates: 42% against a goal of 80%" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Outcome</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;MVP is live, the&nbsp;report takes 30&nbsp;minutes instead of two&nbsp;days</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;MVP is live, and the&nbsp;product is developing along the&nbsp;roadmap. Analysts still compile the&nbsp;report on&nbsp;the&nbsp;share of valid certificates themselves, because the&nbsp;platform can’t calculate it yet. But all the&nbsp;data is now exported from one place, and this takes 30&nbsp;minutes instead of two&nbsp;days. After the&nbsp;launch, the&nbsp;average share of valid certificates grew, and it now takes less time to bring it up to&nbsp;the&nbsp;target. With filters, managers find errors for many couriers at once and enter data faster, so fewer couriers are wrongly listed as having no certificate.</p>
+        <p class="key">My main takeaway: when the&nbsp;team takes part in&nbsp;a&nbsp;design task, it has more ideas and is more engaged</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">I&nbsp;wrote job stories together with the&nbsp;product manager and the&nbsp;analyst, and built the&nbsp;data and status model with analysts and developers. According to&nbsp;the&nbsp;tech lead, this makes it much easier to design the&nbsp;architecture.</p>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Other work</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What else I&nbsp;did on&nbsp;the&nbsp;HR&nbsp;platform</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">Referral program.</strong> A&nbsp;courier invites a&nbsp;friend to work and gets a&nbsp;bonus. Referrals used to be tracked in Excel, where they could get lost, and couriers had to ask support about the&nbsp;status. I&nbsp;designed an&nbsp;MVP: all referrals are in one place, the&nbsp;manager updates the&nbsp;statuses, and couriers see them in&nbsp;the&nbsp;app. Support requests on this topic dropped almost to zero</li>
+          <li><strong style="font-weight:600">Hiring analytics.</strong> I&nbsp;designed an&nbsp;MVP of&nbsp;a&nbsp;daily report that replaced heavy Excel files. More managers see current figures, and they react faster</li>
+          <li><strong style="font-weight:600">Courier availability.</strong> I&nbsp;designed a&nbsp;report on&nbsp;the&nbsp;time slots when couriers are available. Couriers with no slots are found and contacted faster</li>
+          <li><strong style="font-weight:600">Platform UI kit.</strong> I&nbsp;rebuilt many of&nbsp;the&nbsp;components</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">More</p>
+        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What I&nbsp;can talk about in&nbsp;an&nbsp;interview</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px; max-width:66ch">
+        <div style="display:flex; flex-direction:column; gap:16px">
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">01</p>
+            <p style="margin:0; font-size:16px">How I&nbsp;prepared and ran the&nbsp;JTBD workshops</p>
+          </div>
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">02</p>
+            <p style="margin:0; font-size:16px">How I&nbsp;presented the&nbsp;concept to stakeholders and what made it into the&nbsp;roadmap</p>
+          </div>
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">03</p>
+            <p style="margin:0; font-size:16px">How we decided what to include in&nbsp;the&nbsp;MVP without losing sight of&nbsp;the&nbsp;next stages</p>
+          </div>
+        </div>
+        <div style="padding-bottom:96px">
+          <div><a href="#contact" style="display:inline-flex; align-items:center; justify-content:center; padding:14px 22px; border:1px solid rgba(16,16,20,0.2); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#101014; text-decoration:none; white-space:nowrap; transition:background .25s, color .25s, border-color .25s" class="btn">Get in touch →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nx" aria-label="Next case">
+    <a data-reveal="" href="../../en/partner-onboarding/">
+      <div class="nx-text">
+        <p class="nx-label">Next case</p>
+        <h2>Partner onboarding platform</h2>
+        <p class="nx-sub">From an&nbsp;application landing page to&nbsp;a&nbsp;partner portal</p>
+        <span class="nx-go">View case →</span>
+      </div>
+      <span class="nx-cover nx-partners" aria-hidden="true"><img class="s1" src="../../assets/partners/en/landing.webp" width="2000" height="1250" alt="" loading="lazy"><img class="s2" src="../../assets/partners/en/status-partner.webp" width="1120" height="1240" alt="" loading="lazy"></span>
+    </a>
+  </nav>
+
+  <footer id="contact" class="ft">
+    <div class="ft-in">
+      <div class="ft-row">
+        <h2>I’d be glad to work together</h2>
+        <div>
+          <p class="ft-lead">Looking for a&nbsp;Senior Product Designer role in&nbsp;a&nbsp;distributed product team</p>
+          <ul class="ft-list">
+            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="resume" class="ft-link" href="../../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-row ft-foot">
+        <img class="ft-sign" src="../../assets/footer/sign-en.svg" width="1044" height="174" alt="Kate Palu">
+        <span class="ft-mono">Brazil, now <local-time zone="America/Sao_Paulo"></local-time> <span style="white-space:nowrap">(UTC-3)</span></span>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+</div>
+<script>(function () {
+  var all = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  all.forEach(function (el) {
+    el.classList.add("armed");
+    requestAnimationFrame(function () { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
+  });
+  setTimeout(function () { all.forEach(function (el) { el.classList.add("in"); }); }, 2500);
+})();</script>
+</body>
+</html>
