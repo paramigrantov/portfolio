@@ -7,7 +7,10 @@ BUCKET=ru.katepalu.com
 SRC=https://codeload.github.com/paramigrantov/portfolio/tar.gz/refs/heads/ru
 
 command -v yc >/dev/null || { echo "ОШИБКА: команда yc не найдена. Запустите это в Cloud Shell."; exit 1; }
-yc storage bucket get --name "$BUCKET" >/dev/null || { echo "ОШИБКА: бакет $BUCKET не найден. Пришлите скриншот."; exit 1; }
+if ! yc storage bucket get --name "$BUCKET" >/dev/null 2>&1; then
+  echo "Бакета ещё нет, создаю $BUCKET..."
+  yc storage bucket create --name "$BUCKET" --public-read >/dev/null || { echo "ОШИБКА: не получилось создать бакет. Пришлите скриншот."; exit 1; }
+fi
 
 TMP=$(mktemp -d)
 echo "1/4 Скачиваю сайт..."
