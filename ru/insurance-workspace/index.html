@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кабинет страхового агента: кейс</title>
+<meta name="description" content="Кейс Кати Палу: единое рабочее место агента крупной страховой компании. Исследование, состав MVP, договор для компьютера и телефона, управление командой">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Кабинет страхового агента">
+<meta property="og:description" content="Кейс Кати Палу: единое рабочее место агента крупной страховой компании. Исследование, состав MVP, договор для компьютера и телефона, управление командой">
+<meta property="og:image" content="https://katepalu.com/assets/share/insurance-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://ru.katepalu.com/insurance-workspace/">
+<link rel="canonical" href="https://ru.katepalu.com/insurance-workspace/">
+<link rel="alternate" hreflang="en" href="https://katepalu.com/insurance-workspace/">
+<link rel="alternate" hreflang="ru" href="https://ru.katepalu.com/insurance-workspace/">
+<link rel="alternate" hreflang="x-default" href="https://katepalu.com/insurance-workspace/">
+<link rel="icon" type="image/png" href="../../assets/share/icon-64.png">
+<link rel="apple-touch-icon" href="../../assets/share/icon-180.png">
+<link rel="preload" href="../../fonts/ProdigySans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Onest-Cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../logo.css">
+<link rel="stylesheet" href="../../footer.css">
+<link rel="stylesheet" href="../../next-case.css">
+<link rel="stylesheet" href="../../case.css">
+<link rel="stylesheet" href="../../fonts-ru.css">
+<link rel="stylesheet" href="../../site.css">
+<style>
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../../fonts/ProdigySans-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @media (max-width: 1024px) {
+    [data-grid="split"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [data-grid="split"] > div:first-child { position: static !important; }
+    [data-grid="split"] > div { padding-top: 0 !important; }
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+  @media (max-width: 640px) {
+    [data-grid="pair"] { grid-template-columns: 1fr !important; }
+    [data-grid="meta"] { grid-template-columns: 1fr !important; }
+    [data-pad] { padding-left: 20px !important; padding-right: 20px !important; }
+    h1 { letter-spacing: -0.02em; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #101014; -webkit-font-smoothing: antialiased; }
+  a { color: #101014; text-decoration: none; }
+  a:hover { color: #5b53d6; }
+  [data-reveal].armed { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+  [data-reveal].armed.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal].armed { transition: none; opacity: 1; transform: none; } }
+  .ins-hero { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 9% 5% 0; }
+  .ins-mob { position: absolute; right: 0; bottom: 0; width: 21%; }
+  .ins-mob .zoom { border-radius: 18px; }
+  .ins-hero .zoom, .ins-one .zoom { box-shadow: 0 24px 60px rgba(58,52,120,0.18); }
+  .ins-one { max-width: 1040px; }
+  .ins-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; gap: 32px 48px; max-width: 1280px; margin: 48px auto 0; }
+  .ins-phones figure { margin: 0; }
+  .ins-phones figcaption { margin: 0 0 12px; font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; line-height: 1.5; color: #3a3a44; }
+  .ins-phones .zoom { border-radius: 18px; box-shadow: 0 24px 60px rgba(58,52,120,0.18); }
+  .ins-spec .zoom img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+  @media (max-width: 640px) {
+    .ins-hero { padding: 0 0 22% 0; }
+    .ins-mob { width: 32%; }
+    .ins-mob .zoom { border-radius: 10px; }
+    .ins-phones { grid-template-columns: minmax(0, 260px); }
+  }
+</style>
+<script defer src="../../header.js"></script>
+<script defer src="../../footer.js"></script>
+<script defer src="../../zoom.js"></script>
+<script defer src="../../anchors.js"></script>
+<script>(function () {
+  var m = /[?&]stats=(on|off)\b/.exec(location.search); if (!m) return;
+  var off = m[1] === "off", ok = true;
+  try { if (off) localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled"); } catch (e) { ok = false; }
+  history.replaceState(null, "", location.pathname + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.setAttribute("role", "status");
+    n.textContent = !ok ? "Не получилось: браузер запрещает хранить настройки" : off ? "Готово: заходы с этого браузера больше не считаются" : "Готово: заходы с этого браузера снова считаются";
+    n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;padding:14px 20px;border-radius:12px;background:#101014;color:#fff;font:15px/1.4 sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box";
+    document.body.append(n); setTimeout(function () { n.remove(); }, 8000);
+  });
+})();</script>
+<script defer src="../../stats.js"></script>
+<script async src="https://cloud.umami.is/script.js" data-website-id="1a19847a-cce6-4c7a-82fa-0bda9f9b2a87" data-domains="katepalu.com,ru.katepalu.com"></script>
+</head>
+<body>
+<div style="background:#fff; font-family:'Prodigy Sans', Helvetica, 'Helvetica Neue', Arial, sans-serif; letter-spacing:-0.01em">
+
+  <header class="site-header" data-pad="" style="position:sticky; top:0; z-index:30; padding:20px 40px; background:rgba(255,255,255,0.86); backdrop-filter:blur(12px)">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; max-width:1280px; margin:0 auto">
+      <a class="logo logo-ru" href="../../ru/" aria-label="Катя Палу, на главную"></a>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:24px">
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a href="../../ru/#works">Работы</a>
+          <a href="../../ru/#experience">Опыт</a>
+          <a href="../../ru/#about">Обо мне</a>
+        </nav>
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="Telegram" href="https://t.me/catiabr" target="_blank" rel="noopener">Telegram</a>
+          <a data-umami-event="Резюме" href="../../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download aria-label="CV, скачать резюме в PDF">CV</a>
+          <a class="lang" href="../../insurance-workspace/" lang="en" aria-label="English (EN)"><span class="lang-full">English</span><span class="lang-short">EN</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section data-pad="" style="padding:96px 40px 24px; max-width:1360px; margin:0 auto">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start">
+      <div>
+        <h1 style="margin:0 0 16px; font-size:clamp(34px, 3.4vw, 48px); font-weight:400; line-height:1.12; letter-spacing:-0.03em; max-width:24ch">Кабинет страхового агента: один сервис вместо нескольких порталов</h1>
+        <p style="margin:0 0 24px; font-size:18px; line-height:1.4; font-weight:400; max-width:40ch">Агент оформляет договор, ведёт клиентов и&nbsp;видит свой доход в&nbsp;одном месте</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Discovery</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Скоуп MVP</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Дизайн-библиотека</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Управление командой</span></div>
+        </div>
+      </div>
+      <div style="padding-top:calc(clamp(34px, 3.4vw, 48px) * 0.26 - 3px)">
+        <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; padding-bottom:24px; border-bottom:1px solid rgba(16,16,20,0.12)">
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Роль</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">Дизайнер и&nbsp;лид: вела исследования, проектировала договор и&nbsp;раздел клиентов, управляла командой</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Команда</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">До&nbsp;6 дизайнеров в&nbsp;студии, 20+&nbsp;экспертов со&nbsp;стороны заказчика</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Срок</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">Год</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Продукт</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">Рабочее место сотрудников крупной страховой компании, веб и&nbsp;мобильная версия</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:24px; margin-top:24px; max-width:62ch">
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Задача</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">Объединить функции старых порталов в&nbsp;одном рабочем месте: быстрее выпускать полис, сделать доход агента прозрачнее и&nbsp;перевести работу с&nbsp;бумаги в&nbsp;онлайн.</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Что я сделала</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">Провела интервью, собрала CJM и&nbsp;карту историй, по&nbsp;ним договорились о&nbsp;составе MVP. Спроектировала оформление договора и&nbsp;раздел клиентов для&nbsp;компьютера и&nbsp;телефона. Организовала согласование с&nbsp;бизнесом и&nbsp;передачу макетов в&nbsp;разработку.</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Результат</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">MVP спроектирован, согласован и&nbsp;передан в&nbsp;разработку. На&nbsp;этом работа студии закончилась, поэтому данных после запуска у&nbsp;меня нет.</p>
+          </div>
+        </div>
+        <p style="margin:20px 0 0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d; line-height:1.5; max-width:609px">Названия компании и продуктов, имена и данные изменены из-за NDA</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Главная страница агента на компьютере и договор на телефоне">
+    <div class="ins-hero">
+      <div class="ins-desk"><button type="button" id="zoom-home" class="zoom" aria-label="Увеличить: Главная страница агента: план продаж, вознаграждение, задолженность, портфель и список задач"><img src="../../assets/insurance/home.webp" width="2400" height="1494" alt="Главная страница агента: план продаж, вознаграждение, задолженность, портфель и список задач" ></button></div>
+      <div class="ins-mob"><button type="button" id="zoom-terms" class="zoom" aria-label="Увеличить: Условия договора на телефоне, шаг 2 из 7"><img src="../../assets/insurance/phone-terms.webp" width="750" height="1625" alt="Условия договора на телефоне, шаг 2 из 7" ></button></div>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Проблема</p>
+        <h2 data-read="Дошли: 1. Чтобы продать полис, агент…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Чтобы продать полис, агент переключается между порталами</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">За&nbsp;годы у&nbsp;страховой накопилось несколько порталов. Чтобы выпустить полис и&nbsp;закрыть рутинные задачи, агент переходил из&nbsp;одного в&nbsp;другой и&nbsp;многое держал в&nbsp;голове.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Это сказывалось на&nbsp;продажах. К&nbsp;тому же&nbsp;агенты уходили к&nbsp;конкурентам, где&nbsp;условия понятнее, а&nbsp;бумажной работы меньше.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">С&nbsp;бизнесом мы&nbsp;сформулировали три цели:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">Быстрее выпускать полис,</strong> чтобы сэкономить время агента и&nbsp;клиента</li>
+          <li><strong style="font-weight:600">Сделать доход прозрачнее,</strong> чтобы агенту было интереснее продавать</li>
+          <li><strong style="font-weight:600">Перевести работу с&nbsp;бумаги в&nbsp;онлайн,</strong> чтобы удержать агентов и&nbsp;привлечь новых</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Исследование</p>
+        <h2 data-read="Дошли: 2. Продление полиса: девять шагов, и…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Продление полиса: девять шагов, и&nbsp;почти на&nbsp;каждом есть ручная работа</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Я&nbsp;изучила проблемные места старых интерфейсов, поговорила со&nbsp;стейкхолдерами и&nbsp;сотрудниками страховой и&nbsp;собрала CJM продления полиса, от&nbsp;обзвона клиентов до&nbsp;отчёта о&nbsp;продажах. Вот что&nbsp;мешало агентам:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li>Список клиентов на&nbsp;продление приходит на&nbsp;распечатке</li>
+          <li>Одни и&nbsp;те же&nbsp;данные приходится заполнять по&nbsp;нескольку раз. Если параметры дома изменились, расчёт начинают заново</li>
+          <li>Калькулятор в&nbsp;Excel неудобен, поэтому часть агентов считает вручную</li>
+          <li>Отчёты заполняют на&nbsp;бумаге, автоматически их&nbsp;создать нельзя</li>
+        </ul>
+        <p class="key">На&nbsp;восьми шагах из&nbsp;девяти агенты считали неудобства обычной частью работы. Критичным был последний: агентам тяжело предлагать дополнительные продукты, и&nbsp;от&nbsp;этого страдали продажи.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Встреча, согласование цены и&nbsp;оплата проходят у&nbsp;клиента, а&nbsp;компьютер есть не&nbsp;у&nbsp;всех агентов. Поэтому договор нужно было проектировать и&nbsp;для&nbsp;телефона.</p>
+        <figure style="margin:8px 0 0"><img class="board" src="../../assets/insurance/cjm.webp" width="1000" height="673" loading="lazy" alt="CJM продления полиса: девять шагов, для каждого результат, место, эмоции, барьеры, критичность и текущее решение"><figcaption class="cap">CJM продления полиса, как&nbsp;было</figcaption></figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Состав MVP</p>
+        <h2 data-read="Дошли: 3. Карта историй помогла договориться с…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Карта историй помогла договориться с&nbsp;бизнесом о&nbsp;приоритетах</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">На&nbsp;старте заказчик не&nbsp;понимал, какие функции важнее. Я&nbsp;разложила пользовательские сценарии на&nbsp;шаги и&nbsp;отделила то, что&nbsp;нужно в&nbsp;первом релизе, от&nbsp;того, что&nbsp;может подождать.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Например, агенту нужно найти полис с&nbsp;истекающим сроком и&nbsp;договориться о&nbsp;встрече:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">В&nbsp;релиз:</strong> список клиентов на&nbsp;главной, размер комиссии за&nbsp;продление, напоминание клиенту на&nbsp;почту, дата встречи в&nbsp;карточке клиента</li>
+          <li><strong style="font-weight:600">Позже:</strong> готовые сообщения для&nbsp;мессенджеров, фото объекта с&nbsp;помощью «умной» камеры, бонусная программа</li>
+        </ul>
+        <figure style="margin:8px 0 0"><img class="board" src="../../assets/insurance/storymap.webp" width="1000" height="1031" loading="lazy" alt="Карта историй: шаги агента от входа в систему до договорённости о встрече, под ними функции первого релиза и необязательные"><figcaption class="cap">Карта историй для&nbsp;одного сценария</figcaption></figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Договор</p>
+        <h2 data-read="Дошли: 4. Семь шагов, которые можно пройти и на…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Семь шагов, которые можно пройти и&nbsp;на&nbsp;компьютере, и&nbsp;на&nbsp;телефоне</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">По&nbsp;user flow и&nbsp;информационной архитектуре я&nbsp;собрала вайрфреймы основных разделов. На&nbsp;них мы&nbsp;вместе с&nbsp;экспертами страховой прошли путь агента и&nbsp;согласовали функции до&nbsp;отрисовки макетов.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">В&nbsp;макетах длинная форма превратилась в&nbsp;семь шагов: от&nbsp;страхователя до&nbsp;согласования. Рядом видно, что&nbsp;уже заполнено, что&nbsp;в&nbsp;работе и&nbsp;что&nbsp;впереди. Незаконченный договор остаётся в&nbsp;черновиках.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">На&nbsp;телефоне те же&nbsp;семь шагов идут по&nbsp;одному на&nbsp;экран, а&nbsp;кнопка «Далее» включается, когда заполнено всё обязательное</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Договор: вайрфрейм и макет">
+    <div class="duo">
+      <figure><figcaption><span>Вайрфрейм: разделы полиса во&nbsp;вкладках</span></figcaption><button type="button" id="zoom-wire" class="zoom" aria-label="Увеличить: Вайрфрейм полиса: разделы во вкладках, объекты страхования, стоимость и комиссия агента"><img src="../../assets/insurance/wireframe.webp" width="2000" height="1245" alt="Вайрфрейм полиса: разделы во вкладках, объекты страхования, стоимость и комиссия агента" loading="lazy"></button></figure>
+      <figure><figcaption><span>Макет: семь шагов со&nbsp;статусами</span></figcaption><button type="button" id="zoom-contract" class="zoom" aria-label="Увеличить: Макет договора: условия страхования и список из семи шагов со статусами"><img src="../../assets/insurance/contract.webp" width="2400" height="1492" alt="Макет договора: условия страхования и список из семи шагов со статусами" loading="lazy"></button></figure>
+    </div>
+    <div class="ins-phones">
+      <figure><figcaption><span>Шаг 3: строения</span></figcaption><button type="button" id="zoom-objects" class="zoom" aria-label="Увеличить: Шаг 3 на телефоне: дом с пристройкой и критерии нестандартности"><img src="../../assets/insurance/phone-objects.webp" width="750" height="1629" alt="Шаг 3 на телефоне: дом с пристройкой и критерии нестандартности" loading="lazy"></button></figure>
+      <figure><figcaption><span>Шаг 4: расчёт</span></figcaption><button type="button" id="zoom-calc" class="zoom" aria-label="Увеличить: Шаг 4 на телефоне: рассчитанная страховая стоимость по элементам"><img src="../../assets/insurance/phone-calc.webp" width="750" height="1629" alt="Шаг 4 на телефоне: рассчитанная страховая стоимость по элементам" loading="lazy"></button></figure>
+      <figure><figcaption><span>Шаг 5: документы</span></figcaption><button type="button" id="zoom-documents" class="zoom" aria-label="Увеличить: Шаг 5 на телефоне: документы не требуются, видна цена полиса"><img src="../../assets/insurance/phone-documents.webp" width="750" height="1629" alt="Шаг 5 на телефоне: документы не требуются, видна цена полиса" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Главная и&nbsp;задачи</p>
+        <h2 data-read="Дошли: 5. План, доход и дела на сегодня на одном…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">План, доход и&nbsp;дела на&nbsp;сегодня на&nbsp;одном экране</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">На&nbsp;главной агент видит, сколько осталось до&nbsp;плана, какое вознаграждение уже выплачено и&nbsp;какая есть задолженность. Так мы&nbsp;закрыли вторую цель проекта, прозрачный доход.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Ниже идут задачи, в&nbsp;том числе на&nbsp;продление полисов. Они заменяют распечатку: просроченные выделены, список можно отфильтровать и&nbsp;выгрузить.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Раздел задач">
+    <div class="board-wide ins-one"><button type="button" id="zoom-tasks" class="zoom" aria-label="Увеличить: Раздел задач: счётчики просроченных, сегодняшних и открытых задач, таблица со статусами и сроками"><img src="../../assets/insurance/tasks.webp" width="2400" height="1494" alt="Раздел задач: счётчики просроченных, сегодняшних и открытых задач, таблица со статусами и сроками" loading="lazy"></button></div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Проверка</p>
+        <h2 data-read="Дошли: 6. Что показали тесты с сотрудниками" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Что&nbsp;показали тесты с&nbsp;сотрудниками</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Я&nbsp;тестировала прототипы и&nbsp;готовые решения на&nbsp;пользователях. Из&nbsp;заметок одного теста с&nbsp;продавцом из&nbsp;офиса:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li>Не&nbsp;увидела кнопку новой страховки. Вывод: назвать действие привычнее, «Оформление нового договора»</li>
+          <li>Чтобы изменить паспортные данные клиента, пошла в&nbsp;действующий договор, а&nbsp;не&nbsp;в&nbsp;данные клиента</li>
+          <li>Приняла историю изменений за&nbsp;место, где&nbsp;можно вносить правки</li>
+        </ul>
+        <p style="margin:0; font-size:16px; line-height:1.6">Такие наблюдения помогали находить места, где&nbsp;логика системы расходится с&nbsp;привычками людей</p>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Передача в&nbsp;разработку</p>
+        <h2 data-read="Дошли: 7. Сложные правила описаны так, чтобы…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Сложные правила описаны так, чтобы разработчики не&nbsp;додумывали</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">В&nbsp;страховании много расчётных правил. Например, доли отделки по&nbsp;элементам всегда должны давать 100%. Форма сразу показывает, сколько процентов убрать или&nbsp;добавить, а&nbsp;в&nbsp;макетах расписан каждый случай: больше 100%, меньше, недопустимое значение.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Параллельно мы&nbsp;собирали <span style="white-space:nowrap">дизайн-библиотеку.</span> Для&nbsp;компонентов описаны размеры, состояния и&nbsp;поведение, чтобы на&nbsp;ней можно было развивать следующие сервисы.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Макеты передавали в&nbsp;вёрстку поэтапно, этот процесс выстроила я</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Описание механики и компонентов">
+    <div class="duo ins-spec">
+      <figure><figcaption><span>Правило 100%: ошибка и&nbsp;подсказка</span></figcaption><button type="button" id="zoom-sums" class="zoom" aria-label="Увеличить: Механика проверки: сумма по элементам отделки должна быть 100%, форма подсказывает, сколько убрать или добавить"><img src="../../assets/insurance/sums.webp" width="1280" height="967" alt="Механика проверки: сумма по элементам отделки должна быть 100%, форма подсказывает, сколько убрать или добавить" loading="lazy"></button></figure>
+      <figure><figcaption><span>Календарь: ввод и&nbsp;сброс даты</span></figcaption><button type="button" id="zoom-library" class="zoom" aria-label="Увеличить: Страница дизайн-библиотеки: поведение календаря при вводе и сбросе даты"><img src="../../assets/insurance/library.webp" width="1280" height="941" alt="Страница дизайн-библиотеки: поведение календаря при вводе и сбросе даты" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Управление</p>
+        <h2 data-read="Дошли: 8. Команда, согласования и перемены по…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Команда, согласования и&nbsp;перемены по&nbsp;ходу проекта</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Я&nbsp;управляла командой до&nbsp;6 дизайнеров и&nbsp;отвечала за&nbsp;процесс со&nbsp;стороны студии. За&nbsp;год проект прошёл через несколько сложных поворотов:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">Много согласующих.</strong> Решения принимали больше 20 экспертов, я&nbsp;организовала с&nbsp;ними процесс согласования</li>
+          <li><strong style="font-weight:600">Новая команда заказчика.</strong> За&nbsp;время проекта она сменилась полностью</li>
+          <li><strong style="font-weight:600">Новые приоритеты.</strong> Их&nbsp;меняло высшее руководство страховой</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Итог</p>
+        <h2 data-read="Дошли: 9. MVP передан в разработку" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">MVP передан в&nbsp;разработку</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Мы&nbsp;спроектировали и&nbsp;передали в&nbsp;разработку MVP единого рабочего места. После этого сотрудничество студии с&nbsp;заказчиком закончилось, и&nbsp;о&nbsp;запуске и&nbsp;результатах я&nbsp;не&nbsp;знаю.</p>
+        <p class="key">Главный вывод для&nbsp;меня: когда приоритеты неясны, исследование нужно не&nbsp;только дизайнеру. Оно помогает бизнесу договориться о&nbsp;составе первой версии.</p>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Подробнее</p>
+        <h2 data-read="Дошли: 10. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px; max-width:66ch">
+        <div style="display:flex; flex-direction:column; gap:16px">
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">01</p>
+            <p style="margin:0; font-size:16px">Как&nbsp;согласовывала решения с&nbsp;20+&nbsp;экспертами</p>
+          </div>
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">02</p>
+            <p style="margin:0; font-size:16px">Что&nbsp;делала, когда у&nbsp;заказчика сменилась вся команда</p>
+          </div>
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">03</p>
+            <p style="margin:0; font-size:16px">Как&nbsp;распределяла работу между 6 дизайнерами</p>
+          </div>
+        </div>
+        <div style="padding-bottom:96px">
+          <div><a href="#contact" style="display:inline-flex; align-items:center; justify-content:center; padding:14px 22px; border:1px solid rgba(16,16,20,0.2); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#101014; text-decoration:none; white-space:nowrap; transition:background .25s, color .25s, border-color .25s" class="btn">Обсудить →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nx" aria-label="Следующий кейс">
+    <a data-umami-event="Следующий кейс" data-reveal="" href="../../ru/partner-onboarding/">
+      <div class="nx-text">
+        <p class="nx-label">Следующий кейс</p>
+        <h2 data-read="Дошли: блок «Следующий кейс»">Платформа подключения партнёров</h2>
+        <p class="nx-sub">От&nbsp;лендинга для&nbsp;заявок к&nbsp;личному кабинету партнёра</p>
+        <span class="nx-go">Смотреть кейс →</span>
+      </div>
+      <span class="nx-cover nx-partners" aria-hidden="true"><img class="s1" src="../../assets/partners/landing.webp" width="2000" height="1250" alt="" loading="lazy"><img class="s2" src="../../assets/partners/status-partner.webp" width="1120" height="1240" alt="" loading="lazy"></span>
+    </a>
+  </nav>
+
+  <footer id="contact" class="ft">
+    <div class="ft-in">
+      <div class="ft-row">
+        <h2 data-read="Дошли: конец страницы">Буду рада поработать вместе</h2>
+        <div>
+          <p class="ft-lead">Ищу роль Senior Product Designer в&nbsp;распределённой продуктовой команде</p>
+          <ul class="ft-list">
+            <li><button data-umami-event="Почта: скопировали" type="button" class="ft-link ft-copy" data-said="Адрес скопирован" data-copy="katemazieva@gmail.com" aria-label="Скопировать почту katemazieva@gmail.com"><span>Почта</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Скопировать</span><span class="done">Скопировано</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="Telegram" class="ft-link" href="https://t.me/catiabr" target="_blank" rel="noopener"><span>Telegram</span><span>@catiabr</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="LinkedIn" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="Резюме" class="ft-link" href="../../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download><span>CV</span><span>Резюме, PDF</span><span class="ft-end">↓</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-row ft-foot">
+        <img class="ft-sign" src="../../assets/footer/sign-ru.svg" width="1078" height="297" alt="Катя Палу">
+        <span class="ft-mono">Бразилия, сейчас <local-time zone="America/Sao_Paulo"></local-time> <span style="white-space:nowrap">(UTC-3)</span></span>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+</div>
+<script>(function () {
+  var all = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  all.forEach(function (el) {
+    el.classList.add("armed");
+    requestAnimationFrame(function () { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
+  });
+  setTimeout(function () { all.forEach(function (el) { el.classList.add("in"); }); }, 2500);
+})();</script>
+</body>
+</html>

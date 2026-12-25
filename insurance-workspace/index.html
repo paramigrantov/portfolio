@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insurance agent workspace: case study</title>
+<meta name="description" content="A case study by Kate Palu: one workspace for the agents of a large insurer. Research, MVP scope, a policy flow for desktop and mobile, and design leadership">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Insurance agent workspace">
+<meta property="og:description" content="A case study by Kate Palu: one workspace for the agents of a large insurer. Research, MVP scope, a policy flow for desktop and mobile, and design leadership">
+<meta property="og:image" content="https://katepalu.com/assets/share/insurance-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://katepalu.com/insurance-workspace/">
+<link rel="canonical" href="https://katepalu.com/insurance-workspace/">
+<link rel="alternate" hreflang="en" href="https://katepalu.com/insurance-workspace/">
+<link rel="alternate" hreflang="ru" href="https://ru.katepalu.com/insurance-workspace/">
+<link rel="alternate" hreflang="x-default" href="https://katepalu.com/insurance-workspace/">
+<link rel="icon" type="image/png" href="../assets/share/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/share/icon-180.png">
+<link rel="preload" href="../fonts/ProdigySans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../logo.css">
+<link rel="stylesheet" href="../footer.css">
+<link rel="stylesheet" href="../next-case.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="../fonts-ru.css">
+<link rel="stylesheet" href="../site.css">
+<style>
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Prodigy Sans'; src: url('../fonts/ProdigySans-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @media (max-width: 1024px) {
+    [data-grid="split"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [data-grid="split"] > div:first-child { position: static !important; }
+    [data-grid="split"] > div { padding-top: 0 !important; }
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+  }
+  @media (max-width: 640px) {
+    [data-grid="pair"] { grid-template-columns: 1fr !important; }
+    [data-grid="meta"] { grid-template-columns: 1fr !important; }
+    [data-pad] { padding-left: 20px !important; padding-right: 20px !important; }
+    h1 { letter-spacing: -0.02em; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #101014; -webkit-font-smoothing: antialiased; }
+  a { color: #101014; text-decoration: none; }
+  a:hover { color: #5b53d6; }
+  [data-reveal].armed { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }
+  [data-reveal].armed.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal].armed { transition: none; opacity: 1; transform: none; } }
+  .ins-hero { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 9% 5% 0; }
+  .ins-mob { position: absolute; right: 0; bottom: 0; width: 21%; }
+  .ins-mob .zoom { border-radius: 18px; }
+  .ins-hero .zoom, .ins-one .zoom { box-shadow: 0 24px 60px rgba(58,52,120,0.18); }
+  .ins-one { max-width: 1040px; }
+  .ins-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; gap: 32px 48px; max-width: 1280px; margin: 48px auto 0; }
+  .ins-phones figure { margin: 0; }
+  .ins-phones figcaption { margin: 0 0 12px; font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; line-height: 1.5; color: #3a3a44; }
+  .ins-phones .zoom { border-radius: 18px; box-shadow: 0 24px 60px rgba(58,52,120,0.18); }
+  .ins-spec .zoom img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+  @media (max-width: 640px) {
+    .ins-hero { padding: 0 0 22% 0; }
+    .ins-mob { width: 32%; }
+    .ins-mob .zoom { border-radius: 10px; }
+    .ins-phones { grid-template-columns: minmax(0, 260px); }
+  }
+</style>
+<script defer src="../header.js"></script>
+<script defer src="../footer.js"></script>
+<script defer src="../zoom.js"></script>
+<script defer src="../anchors.js"></script>
+<script>(function () {
+  var m = /[?&]stats=(on|off)\b/.exec(location.search); if (!m) return;
+  var off = m[1] === "off", ok = true;
+  try { if (off) localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled"); } catch (e) { ok = false; }
+  history.replaceState(null, "", location.pathname + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.setAttribute("role", "status");
+    n.textContent = !ok ? "Не получилось: браузер запрещает хранить настройки" : off ? "Готово: заходы с этого браузера больше не считаются" : "Готово: заходы с этого браузера снова считаются";
+    n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;padding:14px 20px;border-radius:12px;background:#101014;color:#fff;font:15px/1.4 sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box";
+    document.body.append(n); setTimeout(function () { n.remove(); }, 8000);
+  });
+})();</script>
+<script defer src="../stats.js"></script>
+<script async src="https://cloud.umami.is/script.js" data-website-id="1a19847a-cce6-4c7a-82fa-0bda9f9b2a87" data-domains="katepalu.com,ru.katepalu.com"></script>
+</head>
+<body>
+<div style="background:#fff; font-family:'Prodigy Sans', Helvetica, 'Helvetica Neue', Arial, sans-serif; letter-spacing:-0.01em">
+
+  <header class="site-header" data-pad="" style="position:sticky; top:0; z-index:30; padding:20px 40px; background:rgba(255,255,255,0.86); backdrop-filter:blur(12px)">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; max-width:1280px; margin:0 auto">
+      <a class="logo logo-en" href="../" aria-label="Kate Palu, home page"></a>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:24px">
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a href="../#works">Work</a>
+          <a href="../#experience">Experience</a>
+          <a href="../#about">About</a>
+        </nav>
+        <nav style="display:flex; gap:22px; font-size:14px">
+          <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="Резюме" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
+          <a class="lang" href="../ru/insurance-workspace/" lang="ru" aria-label="Русский (RU)"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section data-pad="" style="padding:96px 40px 24px; max-width:1360px; margin:0 auto">
+    <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start">
+      <div>
+        <h1 style="margin:0 0 16px; font-size:clamp(34px, 3.4vw, 48px); font-weight:400; line-height:1.12; letter-spacing:-0.03em; max-width:24ch">Insurance agent workspace: one service instead of several portals</h1>
+        <p style="margin:0 0 24px; font-size:18px; line-height:1.4; font-weight:400; max-width:40ch">Agents issue policies, manage clients and see their income in one place</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px">
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Discovery</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">MVP scope</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Design library</span></div>
+          <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Team leadership</span></div>
+        </div>
+      </div>
+      <div style="padding-top:calc(clamp(34px, 3.4vw, 48px) * 0.26 - 3px)">
+        <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; padding-bottom:24px; border-bottom:1px solid rgba(16,16,20,0.12)">
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Role</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">Product designer and team lead at&nbsp;a&nbsp;design studio: research, the&nbsp;policy flow, the&nbsp;client section, team management</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Team</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">Up to 6 designers at&nbsp;the&nbsp;studio, 20+ subject-matter experts on&nbsp;the&nbsp;client side</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Timeline</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">One year</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Product</p>
+            <p style="margin:0; font-size:16px; line-height:1.45">Workspace for the&nbsp;agents and staff of&nbsp;a&nbsp;large insurance company in Russia, web and mobile</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:24px; margin-top:24px; max-width:62ch">
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Challenge</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">Bring the&nbsp;functions of&nbsp;the&nbsp;legacy portals into one workspace: issue policies faster, make agent income clearer and move paperwork online.</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">What I&nbsp;did</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">I&nbsp;ran interviews and built a&nbsp;customer journey map and a&nbsp;story map, which we used to agree on&nbsp;the&nbsp;MVP scope. I&nbsp;designed the&nbsp;policy flow and the&nbsp;client section for desktop and mobile, and set up the&nbsp;approval process and the&nbsp;handoff to development.</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Result</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">The&nbsp;MVP was designed, approved and handed over to development. The&nbsp;studio’s work ended there, so I&nbsp;have no post-launch data.</p>
+          </div>
+        </div>
+        <p style="margin:20px 0 0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d; line-height:1.5; max-width:609px">Company and product names, people’s names and data have been changed under an&nbsp;NDA</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Agent home page on desktop and a policy on a phone">
+    <div class="ins-hero">
+      <div class="ins-desk"><button type="button" id="zoom-home" class="zoom" aria-label="Enlarge: Agent home page: sales target, commission, outstanding payments, policy portfolio and task list"><img src="../assets/insurance/en/home.webp" width="2400" height="1494" alt="Agent home page: sales target, commission, outstanding payments, policy portfolio and task list" ></button></div>
+      <div class="ins-mob"><button type="button" id="zoom-terms" class="zoom" aria-label="Enlarge: Policy details on a phone, step 2 of 7"><img src="../assets/insurance/en/phone-terms.webp" width="750" height="1625" alt="Policy details on a phone, step 2 of 7" ></button></div>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Problem</p>
+        <h2 data-read="Дошли: 1. Чтобы продать полис, агент…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Selling one policy meant switching between portals</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Over the&nbsp;years, the&nbsp;insurer had built up several portals. To issue a&nbsp;policy and get through routine tasks, agents moved from one to another and kept a&nbsp;lot in their heads.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">This affected sales. Agents were also leaving for competitors with clearer terms and less paperwork.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Together with the&nbsp;business, we set three goals:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">Issue policies faster</strong> to save time for agents and clients</li>
+          <li><strong style="font-weight:600">Make income clearer</strong> to give agents more reason to sell</li>
+          <li><strong style="font-weight:600">Move paperwork online</strong> to keep agents and attract new ones</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Research</p>
+        <h2 data-read="Дошли: 2. Продление полиса: девять шагов, и…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Renewing a&nbsp;policy took nine steps, almost all with manual work</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">I&nbsp;reviewed the&nbsp;pain points of&nbsp;the&nbsp;legacy interfaces, talked to stakeholders and the&nbsp;insurer’s staff, and mapped the&nbsp;renewal journey from the&nbsp;first client calls to&nbsp;the&nbsp;sales report. This is what got in&nbsp;the&nbsp;agents’ way:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li>The&nbsp;list of clients due for renewal came as a&nbsp;printout</li>
+          <li>The&nbsp;same data had to be entered several times. If the&nbsp;details of&nbsp;a&nbsp;house had changed, the&nbsp;quote was started from scratch</li>
+          <li>The&nbsp;Excel calculator was awkward to use, so some agents worked out prices by hand</li>
+          <li>Reports were filled in on paper and could not be generated automatically</li>
+        </ul>
+        <p class="key">At eight of&nbsp;the&nbsp;nine steps, agents saw the&nbsp;inconvenience as a&nbsp;normal part of&nbsp;the&nbsp;job. The&nbsp;last step was critical: agents found it hard to cross-sell, and sales suffered.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">These agents often sell in person: they agree on&nbsp;the&nbsp;price and take payment at&nbsp;the&nbsp;client’s home, and not all of them have a&nbsp;computer. So the&nbsp;policy flow had to work on&nbsp;a&nbsp;phone too.</p>
+        <figure style="margin:8px 0 0"><img class="board" src="../assets/insurance/cjm.webp" width="1000" height="673" loading="lazy" alt="Customer journey map of a policy renewal: nine steps, each with its result, place, emotions, barriers, severity and current workaround"><figcaption class="cap">Customer journey map of&nbsp;a&nbsp;renewal before the&nbsp;redesign, original board in Russian</figcaption></figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">MVP scope</p>
+        <h2 data-read="Дошли: 3. Карта историй помогла договориться с…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">A&nbsp;story map helped us agree on priorities with the&nbsp;business</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">At&nbsp;the&nbsp;start, the&nbsp;client was not sure which features mattered most. I&nbsp;broke the&nbsp;user scenarios into steps and separated what the&nbsp;first release needed from what could wait.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">For example, an&nbsp;agent needs to find a&nbsp;policy that is about to expire and arrange a&nbsp;meeting:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">First release:</strong> a&nbsp;client list on&nbsp;the&nbsp;home page, the&nbsp;commission for the&nbsp;renewal, an&nbsp;email reminder to&nbsp;the&nbsp;client, the&nbsp;meeting date in&nbsp;the&nbsp;client profile</li>
+          <li><strong style="font-weight:600">Later:</strong> message templates for chat apps, property photos taken with a&nbsp;smart camera, a&nbsp;bonus program</li>
+        </ul>
+        <figure style="margin:8px 0 0"><img class="board" src="../assets/insurance/storymap.webp" width="1000" height="1031" loading="lazy" alt="Story map: the agent’s steps from signing in to arranging a meeting, with first-release and optional features below"><figcaption class="cap">Story map for one scenario, original board in Russian</figcaption></figure>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Policy flow</p>
+        <h2 data-read="Дошли: 4. Семь шагов, которые можно пройти и на…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Seven steps that work on both desktop and mobile</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">I&nbsp;built wireframes of&nbsp;the&nbsp;main sections from the&nbsp;user flows and information architecture. We used them to walk through the&nbsp;agent’s journey with the&nbsp;insurer’s experts and agree on&nbsp;the&nbsp;features before moving to&nbsp;the&nbsp;final UI.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">In&nbsp;the&nbsp;final design, a&nbsp;long form became seven steps, from the&nbsp;policyholder to approval. A&nbsp;list next to&nbsp;the&nbsp;form shows what is complete, what is in progress and what comes next. An&nbsp;unfinished policy is kept as a&nbsp;draft.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">On&nbsp;a&nbsp;phone, the&nbsp;same seven steps go one per screen, and the&nbsp;Next button becomes active once all required fields are filled in</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Policy flow: wireframe and final design">
+    <div class="duo">
+      <figure><figcaption><span>Wireframe: policy sections as tabs</span></figcaption><button type="button" id="zoom-wire" class="zoom" aria-label="Enlarge: Policy wireframe: sections as tabs, insured property, premium and agent commission"><img src="../assets/insurance/en/wireframe.webp" width="2000" height="1245" alt="Policy wireframe: sections as tabs, insured property, premium and agent commission" loading="lazy"></button></figure>
+      <figure><figcaption><span>Final design: seven steps with statuses</span></figcaption><button type="button" id="zoom-contract" class="zoom" aria-label="Enlarge: Policy screen: policy details and a list of seven steps with statuses"><img src="../assets/insurance/en/contract.webp" width="2400" height="1492" alt="Policy screen: policy details and a list of seven steps with statuses" loading="lazy"></button></figure>
+    </div>
+    <div class="ins-phones">
+      <figure><figcaption><span>Step 3: buildings</span></figcaption><button type="button" id="zoom-objects" class="zoom" aria-label="Enlarge: Step 3 on a phone: a house with a terrace and special features"><img src="../assets/insurance/en/phone-objects.webp" width="750" height="1629" alt="Step 3 on a phone: a house with a terrace and special features" loading="lazy"></button></figure>
+      <figure><figcaption><span>Step 4: valuation</span></figcaption><button type="button" id="zoom-calc" class="zoom" aria-label="Enlarge: Step 4 on a phone: the calculated property value by element"><img src="../assets/insurance/en/phone-calc.webp" width="750" height="1629" alt="Step 4 on a phone: the calculated property value by element" loading="lazy"></button></figure>
+      <figure><figcaption><span>Step 5: documents</span></figcaption><button type="button" id="zoom-documents" class="zoom" aria-label="Enlarge: Step 5 on a phone: no documents needed, the price of the policy is shown"><img src="../assets/insurance/en/phone-documents.webp" width="750" height="1629" alt="Step 5 on a phone: no documents needed, the price of the policy is shown" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Home and tasks</p>
+        <h2 data-read="Дошли: 5. План, доход и дела на сегодня на одном…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Target, income and today’s tasks on one screen</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;home page shows how much is left to reach the&nbsp;sales target, the&nbsp;commission already paid and any outstanding payments. This covered our second goal, clearer income.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Tasks come next, including policy renewals. They replace the&nbsp;printout: overdue tasks stand out, and the&nbsp;list can be filtered and exported.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Tasks section">
+    <div class="board-wide ins-one"><button type="button" id="zoom-tasks" class="zoom" aria-label="Enlarge: Tasks section: counters for overdue, due today and open tasks, a table with statuses and due dates"><img src="../assets/insurance/en/tasks.webp" width="2400" height="1494" alt="Tasks section: counters for overdue, due today and open tasks, a table with statuses and due dates" loading="lazy"></button></div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Testing</p>
+        <h2 data-read="Дошли: 6. Что показали тесты с сотрудниками" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What tests with staff showed</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">I&nbsp;tested prototypes and finished designs with users. From my notes on one session with a&nbsp;salesperson from a&nbsp;branch office:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li>They missed the&nbsp;button for a&nbsp;new policy. Takeaway: name the&nbsp;action in&nbsp;the&nbsp;words staff already use</li>
+          <li>To update a&nbsp;client’s ID details, they opened an&nbsp;active policy instead of&nbsp;the&nbsp;client profile</li>
+          <li>They took the&nbsp;change history for a&nbsp;place to make edits</li>
+        </ul>
+        <p style="margin:0; font-size:16px; line-height:1.6">Notes like these helped us find where the&nbsp;logic of&nbsp;the&nbsp;system differed from people’s habits</p>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Handoff</p>
+        <h2 data-read="Дошли: 7. Сложные правила описаны так, чтобы…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Complex rules were specified so that developers did not have to guess</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Insurance is full of calculation rules. For example, when the&nbsp;value of interior finishes is split between walls, floors and other elements, the&nbsp;shares must add up to 100%. The&nbsp;form shows right away how much to add or remove, and the&nbsp;specs cover every case: over 100%, under 100% and an&nbsp;invalid value.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">In parallel, we were building a&nbsp;design library. Sizes, states and behavior are documented for its components, so that the&nbsp;next services could be built on it.</p>
+        <p style="margin:0; font-size:16px; line-height:1.6">Designs were handed over to development in stages, a&nbsp;process I&nbsp;set up</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="demo-band" data-pad="" aria-label="Specs for rules and components">
+    <div class="duo ins-spec">
+      <figure><figcaption><span>The&nbsp;100% rule: error and hint</span></figcaption><button type="button" id="zoom-sums" class="zoom" aria-label="Enlarge: Validation spec: the shares of interior finishes must add up to 100%, and the form shows how much to remove or add"><img src="../assets/insurance/en/sums.webp" width="1280" height="967" alt="Validation spec: the shares of interior finishes must add up to 100%, and the form shows how much to remove or add" loading="lazy"></button></figure>
+      <figure><figcaption><span>Date picker: entering and resetting a&nbsp;date</span></figcaption><button type="button" id="zoom-library" class="zoom" aria-label="Enlarge: Design library page: how the date picker behaves when a date is entered and reset"><img src="../assets/insurance/en/library.webp" width="1280" height="941" alt="Design library page: how the date picker behaves when a date is entered and reset" loading="lazy"></button></figure>
+    </div>
+  </section>
+
+  <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Leadership</p>
+        <h2 data-read="Дошли: 8. Команда, согласования и перемены по…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;team, approvals and changes along the&nbsp;way</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">I&nbsp;led a&nbsp;team of up to 6 designers and was responsible for the&nbsp;process on&nbsp;the&nbsp;studio side. Over the&nbsp;year, the&nbsp;project went through several difficult turns:</p>
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
+          <li><strong style="font-weight:600">Many approvers.</strong> More than 20 experts had a&nbsp;say in decisions, and I&nbsp;set up the&nbsp;approval process with them</li>
+          <li><strong style="font-weight:600">A&nbsp;new client team.</strong> It changed completely during the&nbsp;project</li>
+          <li><strong style="font-weight:600">New priorities.</strong> They were changed by&nbsp;the&nbsp;insurer’s top management</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Outcome</p>
+        <h2 data-read="Дошли: 9. MVP передан в разработку" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;MVP was handed over to development</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">We designed the&nbsp;MVP of&nbsp;a&nbsp;single workspace and handed it over to development. The&nbsp;studio’s contract with the&nbsp;client then ended, so I&nbsp;don’t know about the&nbsp;launch or its results.</p>
+        <p class="key">My main takeaway: when priorities are unclear, research is not only for the&nbsp;designer. It helps the&nbsp;business agree on what goes into the&nbsp;first version.</p>
+      </div>
+    </div>
+
+    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
+      <div style="position:sticky; top:96px">
+        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">More</p>
+        <h2 data-read="Дошли: 10. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What I&nbsp;can talk about in&nbsp;an&nbsp;interview</h2>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px; max-width:66ch">
+        <div style="display:flex; flex-direction:column; gap:16px">
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">01</p>
+            <p style="margin:0; font-size:16px">How I&nbsp;got decisions approved by 20+ experts</p>
+          </div>
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">02</p>
+            <p style="margin:0; font-size:16px">What I&nbsp;did when the&nbsp;whole client team changed</p>
+          </div>
+          <div>
+            <p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">03</p>
+            <p style="margin:0; font-size:16px">How I&nbsp;shared the&nbsp;work between 6 designers</p>
+          </div>
+        </div>
+        <div style="padding-bottom:96px">
+          <div><a href="#contact" style="display:inline-flex; align-items:center; justify-content:center; padding:14px 22px; border:1px solid rgba(16,16,20,0.2); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#101014; text-decoration:none; white-space:nowrap; transition:background .25s, color .25s, border-color .25s" class="btn">Get in touch →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nx" aria-label="Next case">
+    <a data-umami-event="Следующий кейс" data-reveal="" href="../partner-onboarding/">
+      <div class="nx-text">
+        <p class="nx-label">Next case</p>
+        <h2 data-read="Дошли: блок «Следующий кейс»">Partner onboarding platform</h2>
+        <p class="nx-sub">From an&nbsp;application landing page to&nbsp;a&nbsp;partner portal</p>
+        <span class="nx-go">View case →</span>
+      </div>
+      <span class="nx-cover nx-partners" aria-hidden="true"><img class="s1" src="../assets/partners/en/landing.webp" width="2000" height="1250" alt="" loading="lazy"><img class="s2" src="../assets/partners/en/status-partner.webp" width="1120" height="1240" alt="" loading="lazy"></span>
+    </a>
+  </nav>
+
+  <footer id="contact" class="ft">
+    <div class="ft-in">
+      <div class="ft-row">
+        <h2 data-read="Дошли: конец страницы">I’d be glad to work together</h2>
+        <div>
+          <p class="ft-lead">Looking for a&nbsp;Senior Product Designer role in&nbsp;a&nbsp;distributed product team</p>
+          <ul class="ft-list">
+            <li><button data-umami-event="Почта: скопировали" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="LinkedIn" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="Резюме" class="ft-link" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-row ft-foot">
+        <img class="ft-sign" src="../assets/footer/sign-en.svg" width="1044" height="174" alt="Kate Palu">
+        <span class="ft-mono">Brazil, now <local-time zone="America/Sao_Paulo"></local-time> <span style="white-space:nowrap">(UTC-3)</span></span>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+</div>
+<script>(function () {
+  var all = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  all.forEach(function (el) {
+    el.classList.add("armed");
+    requestAnimationFrame(function () { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
+  });
+  setTimeout(function () { all.forEach(function (el) { el.classList.add("in"); }); }, 2500);
+})();</script>
+</body>
+</html>

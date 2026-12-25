@@ -12,11 +12,14 @@
 .nx-cover::before { content: ''; position: absolute; inset: 0; background: url('assets/noise.svg') 0 0 / 180px 180px; opacity: 0.3; mix-blend-mode: multiply; pointer-events: none; }
 .nx-partners { background: radial-gradient(60% 90% at 24% 8%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 88% 92%, rgba(190,200,240,0.7), rgba(190,200,240,0) 72%), linear-gradient(118deg, #dcd9f6 0%, #f0eefc 38%, #d3dbf4 70%, #e9e6f9 100%); }
 .nx-medbook { background: radial-gradient(60% 90% at 78% 6%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 10% 94%, rgba(205,196,238,0.7), rgba(205,196,238,0) 72%), linear-gradient(242deg, #dde2f6 0%, #f1f0fb 38%, #dad6f2 70%, #e8eaf9 100%); }
+.nx-insurance { background: radial-gradient(60% 90% at 24% 8%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 88% 92%, rgba(190,200,240,0.7), rgba(190,200,240,0) 72%), linear-gradient(118deg, #dcd9f6 0%, #f0eefc 38%, #d3dbf4 70%, #e9e6f9 100%); }
 .nx-cover img { position: absolute; display: block; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px rgba(58,52,120,0.06), 0 16px 40px rgba(58,52,120,0.18); transition: transform 1.1s cubic-bezier(.45,0,.2,1), box-shadow 1.1s cubic-bezier(.45,0,.2,1); }
 .nx-partners .s1 { width: 78%; left: 6%; top: 13%; }
 .nx-partners .s2 { width: 36%; right: 6%; top: 30%; }
 .nx-medbook .s1 { width: 78%; left: 6%; top: 11%; }
 .nx-medbook .s2 { width: 29%; right: 6%; top: 23%; }
+.nx-insurance .s1 { width: 78%; left: 6%; top: 11%; }
+.nx-insurance .s2 { width: 24%; right: 6%; top: 23%; }
 @media (hover: hover) {
   .nx a:hover { color: #101014; }
   .nx a:hover .nx-go { background: #101014; color: #fff; border-color: #101014; }
