@@ -39,6 +39,7 @@
   @media (max-width: 1024px) {
     [data-grid="split"] { grid-template-columns: 1fr !important; gap: 32px !important; }
     [data-grid="split"] > div:first-child { position: static !important; }
+    [data-grid="split"] > div { padding-top: 0 !important; }
     [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
   }
   @media (max-width: 640px) {
@@ -109,7 +110,7 @@
           <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Статусная модель</span></div>
         </div>
       </div>
-      <div>
+      <div style="padding-top:calc(clamp(34px, 3.4vw, 48px) * 0.26 - 3px)">
         <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; padding-bottom:24px; border-bottom:1px solid rgba(16,16,20,0.12)">
           <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Роль</p><p style="margin:0; font-size:16px; line-height:1.45">Senior Product Designer: исследование, проектирование процесса, UX/UI, <span style="white-space:nowrap">юзабилити-тесты</span></p></div>
           <div><p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Команда</p><p style="margin:0; font-size:16px; line-height:1.45">Продакт, аналитик, <span style="white-space:nowrap">бизнес-стейкхолдеры</span>, команда разработки</p></div>
@@ -149,7 +150,7 @@
   <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Контекст</p>
         <h2 data-read="Дошли: 1. Подключение занимало месяцы и не…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Подключение занимало месяцы и&nbsp;не&nbsp;успевало за&nbsp;пиком спроса</h2>
       </div>
@@ -160,7 +161,7 @@
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Исследование</p>
         <h2 data-read="Дошли: 2. Задача расширилась от лендинга до…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Задача расширилась от&nbsp;лендинга до&nbsp;личного кабинета партнёра</h2>
       </div>
@@ -184,7 +185,7 @@
   <section data-pad="" style="padding:0 40px; max-width:1360px; margin:0 auto">
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Решения</p>
         <h2 data-read="Дошли: 3. Один процесс и общий статус для…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Один процесс и&nbsp;общий статус для&nbsp;партнёра и&nbsp;менеджера</h2>
       </div>
@@ -212,7 +213,7 @@
   <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Проверка</p>
         <h2 data-read="Дошли: 4. Тест показал, что описание услуги…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Тест показал, что&nbsp;описание услуги нужно переработать</h2>
       </div>
@@ -264,7 +265,7 @@
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Выводы</p>
         <h2 data-read="Дошли: 7. Я бы раньше предложила начать со ставок" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Я&nbsp;бы раньше предложила начать со&nbsp;ставок</h2>
       </div>
