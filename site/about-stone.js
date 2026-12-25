@@ -6,6 +6,8 @@
    Touch has taps only: a finger that moves always scrolls the page, so nothing is dragged by mistake.
    Small screens (this.small) get a closer camera, a higher and wider flight, and a breath of air that stirs the other prints.
    A print never lands under the stone: it takes a free place, and if there is none the stone moves aside.
+   The stone gives a little under the cursor (about-stone.css). The caption comes only if nobody touches the pile for CAPTION_AFTER ms
+   while it is in view; with reduced motion it is there from the start.
    To put real photos in: edit ITEMS. photo = path to the picture (640 x 815), alt = what is on it, fact = the line on the back, first = always on top of the pile (the rest are shuffled). */
 (() => {
   const BASE = new URL('.', document.currentScript.src).href;
@@ -23,6 +25,7 @@
     { photo: BASE + 'assets/about/falls.webp', alt: tr('На фоне водопадов Игуасу', 'In front of the Iguazu Falls'), fact: tr('Это я!', 'This is me!'), first: true },
     { photo: BASE + 'assets/about/diving.webp', alt: tr('Два дайвера у рифа', 'Two divers by a reef'), fact: tr('Я сертифицированный дайвер, хехе', 'I’m a certified diver, hehe') },
   ];
+  const CAPTION_AFTER = 5000;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const inOut = (t) => t * t * (3 - 2 * t);
@@ -55,8 +58,9 @@
       this.ro = new ResizeObserver(() => this.layout());
       this.ro.observe(this);
       this.layout();
+      this.awaitCaption();
     }
-    disconnectedCallback() { this.ro && this.ro.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.timer); }
+    disconnectedCallback() { this.io && this.io.disconnect(); clearTimeout(this.captionTimer); this.ro && this.ro.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.timer); }
 
     makePrint(item, i) {
       const el = document.createElement('button');
@@ -108,6 +112,22 @@
       this.target = null;
       this.drawStone();
       this.say();
+    }
+
+    awaitCaption() {
+      if (this.calm.matches) return this.showCaption();
+      this.io = new IntersectionObserver((list) => {
+        clearTimeout(this.captionTimer);
+        if (list[list.length - 1].intersectionRatio >= 0.85) this.captionTimer = setTimeout(() => this.showCaption(), CAPTION_AFTER);
+      }, { threshold: [0, 0.85] });
+      this.io.observe(this.pile[0].el);
+    }
+    showCaption() {
+      this.io && this.io.disconnect();
+      if (this.opened) return;
+      this.captioned = true;
+      this.say();
+      if (!this.calm.matches) this.bar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease' });
     }
 
     /* until the stone is moved there is nothing below the pile, so no empty room is kept there */
@@ -592,7 +612,7 @@
         this.bar.append(b);
         return;
       }
-      this.bar.textContent = this.busy || !n ? '' : !this.opened ? (this.touch.matches ? tr('Нажмите на камень', 'Tap the stone') : tr('Сдвиньте камень', 'Move the stone')) : this.landed.length === 1 ? tr('Нажмите на стопку, чтобы перевернуть следующий снимок', 'Click the pile to turn over the next photo') : '';
+      this.bar.textContent = this.busy || !n ? '' : !this.opened ? !this.captioned ? '' : (this.touch.matches ? tr('Нажмите на камень', 'Tap the stone') : tr('Сдвиньте камень', 'Move the stone')) : this.landed.length === 1 ? tr('Нажмите на стопку, чтобы перевернуть следующий снимок', 'Click the pile to turn over the next photo') : '';
     }
   }
   if (!customElements.get('photo-stone')) customElements.define('photo-stone', PhotoStone);
