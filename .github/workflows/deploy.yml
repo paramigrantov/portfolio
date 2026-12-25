@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SA_ID: ''   # number of the Yandex Cloud service account; not a secret
+      SA_ID: aje4qcdpc6peb8qb7iss   # number of the Yandex Cloud service account; not a secret
     steps:
       - name: Get the files
         run: curl -fsSL --retry 3 "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA" | tar xz --strip-components=1
