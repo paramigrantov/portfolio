@@ -59,6 +59,19 @@
 <script defer src="../zoom.js"></script>
 <script defer src="../anchors.js"></script>
 <script defer src="../reel.js"></script>
+<script>(function () {
+  var m = /[?&]stats=(on|off)\b/.exec(location.search); if (!m) return;
+  var off = m[1] === "off", ok = true;
+  try { if (off) localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled"); } catch (e) { ok = false; }
+  history.replaceState(null, "", location.pathname + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.setAttribute("role", "status");
+    n.textContent = !ok ? "Не получилось: браузер запрещает хранить настройки" : off ? "Готово: заходы с этого браузера больше не считаются" : "Готово: заходы с этого браузера снова считаются";
+    n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;padding:14px 20px;border-radius:12px;background:#101014;color:#fff;font:15px/1.4 sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box";
+    document.body.append(n); setTimeout(function () { n.remove(); }, 8000);
+  });
+})();</script>
+<script defer src="../stats.js"></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1a19847a-cce6-4c7a-82fa-0bda9f9b2a87" data-domains="katepalu.com,ru.katepalu.com"></script>
 </head>
 <body>
@@ -74,8 +87,8 @@
           <a href="../#about">About</a>
         </nav>
         <nav style="display:flex; gap:22px; font-size:14px">
-          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
-          <a data-umami-event="resume" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
+          <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="Резюме" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
           <a class="lang" href="../ru/partner-onboarding/" lang="ru" aria-label="Русский (RU)"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
         </nav>
       </div>
@@ -136,7 +149,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Context</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Onboarding took months and couldn’t keep up with peak demand</h2>
+        <h2 data-read="Дошли: 1. Подключение занимало месяцы и не…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Onboarding took months and couldn’t keep up with peak demand</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;company hires couriers and order pickers through external partner companies. After onboarding, a&nbsp;partner needs a&nbsp;few more months to ramp up. By that time the&nbsp;peak had passed: the&nbsp;company was left short of people, and the&nbsp;new partner had no work and could leave.</p>
@@ -147,7 +160,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Research</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;task grew from a&nbsp;landing page to&nbsp;a&nbsp;partner portal</h2>
+        <h2 data-read="Дошли: 2. Задача расширилась от лендинга до…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;task grew from a&nbsp;landing page to&nbsp;a&nbsp;partner portal</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;original request was a&nbsp;landing page for collecting applications. The&nbsp;analyst and I&nbsp;interviewed stakeholders, managers and partners. We had no access to potential partners, so we talked to current ones.</p>
@@ -171,7 +184,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Decisions</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">One process and one status for partner and manager</h2>
+        <h2 data-read="Дошли: 3. Один процесс и общий статус для…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">One process and one status for partner and manager</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Shared status.</strong> When the&nbsp;manager changes the&nbsp;status, the&nbsp;partner immediately sees what is happening with the&nbsp;application and what to do next. Emails are tied to&nbsp;the&nbsp;same transitions.</p>
@@ -199,7 +212,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Testing</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;test showed that the&nbsp;service description needed a&nbsp;redesign</h2>
+        <h2 data-read="Дошли: 4. Тест показал, что описание услуги…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;test showed that the&nbsp;service description needed a&nbsp;redesign</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;usability test participants were managers at partner companies who sign contracts with clients. All of them submitted an&nbsp;application and called the&nbsp;interface simple, but everyone struggled with the&nbsp;terms on&nbsp;the&nbsp;service card. The&nbsp;idea of&nbsp;a&nbsp;standard contract was also unclear.</p>
@@ -220,7 +233,7 @@
   <section data-pad="" style="padding:96px 40px 48px; max-width:1360px; margin:0 auto">
     <div data-reveal="">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">How it works</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Landing page, portal and workspace as one path</h2>
+        <h2 data-read="Дошли: 5. Лендинг, кабинет и рабочее место как…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Landing page, portal and workspace as one path</h2>
     </div>
   </section>
 
@@ -239,7 +252,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Outcome</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Two of five stages are live, the&nbsp;effect hasn’t been measured yet</h2>
+        <h2 data-read="Дошли: 6. Запущены два этапа из пяти, эффект…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Two of five stages are live, the&nbsp;effect hasn’t been measured yet</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <ol class="stages"><li><span class="n">1</span><span>Access application: landing page, manager review, invitation to&nbsp;the&nbsp;portal</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Live</span></li><li><span class="n">2</span><span>Service application: the&nbsp;partner chooses services, the&nbsp;manager processes it</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Live</span></li><li><span class="n">3</span><span>Linking the&nbsp;contract number before the&nbsp;partner is onboarded</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Designed</span></li><li><span class="n">4</span><span>Uploading the&nbsp;standard contract and viewing it in&nbsp;the&nbsp;portal</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Ready for development</span></li><li><span class="n">5</span><span>Managing coefficients, tax settings and rates</span><span class="s"><span class="demo-dot" style="background:#B3B3BF" aria-hidden="true"></span>Coefficients and taxes are designed, rates are on hold until requirements are clarified</span></li></ol>
@@ -251,7 +264,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Takeaways</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">I&nbsp;would suggest starting with rates earlier</h2>
+        <h2 data-read="Дошли: 7. Я бы раньше предложила начать со ставок" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">I&nbsp;would suggest starting with rates earlier</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">What happened.</strong> Onboarding with a&nbsp;standard contract doesn’t work without rates. The&nbsp;link was visible after the&nbsp;first research, but no one expected rates to stop the&nbsp;move to&nbsp;the&nbsp;new contract type and delay the&nbsp;project.</p>
@@ -263,7 +276,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">More</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What I&nbsp;can talk about in&nbsp;an&nbsp;interview</h2>
+        <h2 data-read="Дошли: 8. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What I&nbsp;can talk about in&nbsp;an&nbsp;interview</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <div style="display:flex; flex-direction:column; gap:16px"><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">01</p><p style="margin:0; font-size:16px">How a&nbsp;landing page request grew into a&nbsp;partner space</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">02</p><p style="margin:0; font-size:16px">How the&nbsp;service blueprint helped set strategy priorities</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">03</p><p style="margin:0; font-size:16px">How I&nbsp;worked with the&nbsp;owners of&nbsp;the&nbsp;rates process</p></div></div>
@@ -274,10 +287,10 @@
   </section>
 
   <nav class="nx" aria-label="Next case">
-    <a data-reveal="" href="../health-certificates/">
+    <a data-umami-event="Следующий кейс" data-reveal="" href="../health-certificates/">
       <div class="nx-text">
         <p class="nx-label">Next case</p>
-        <h2>Courier health certificate tracking</h2>
+        <h2 data-read="Дошли: блок «Следующий кейс»">Courier health certificate tracking</h2>
         <p class="nx-sub">From a&nbsp;manual report to&nbsp;a&nbsp;service on&nbsp;the&nbsp;HR&nbsp;platform</p>
         <span class="nx-go">View case →</span>
       </div>
@@ -288,13 +301,13 @@
   <footer id="contact" class="ft">
     <div class="ft-in">
       <div class="ft-row">
-        <h2>I’d be glad to work together</h2>
+        <h2 data-read="Дошли: конец страницы">I’d be glad to work together</h2>
         <div>
           <p class="ft-lead">Looking for a&nbsp;Senior Product Designer role in&nbsp;a&nbsp;distributed product team</p>
           <ul class="ft-list">
-            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
-            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
-            <li><a data-umami-event="resume" class="ft-link" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
+            <li><button data-umami-event="Почта: скопировали" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="LinkedIn" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="Резюме" class="ft-link" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
           </ul>
         </div>
       </div>

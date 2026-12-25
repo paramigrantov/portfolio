@@ -60,6 +60,19 @@
 <script defer src="../../zoom.js"></script>
 <script defer src="../../anchors.js"></script>
 <script defer src="../../reel.js"></script>
+<script>(function () {
+  var m = /[?&]stats=(on|off)\b/.exec(location.search); if (!m) return;
+  var off = m[1] === "off", ok = true;
+  try { if (off) localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled"); } catch (e) { ok = false; }
+  history.replaceState(null, "", location.pathname + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.setAttribute("role", "status");
+    n.textContent = !ok ? "Не получилось: браузер запрещает хранить настройки" : off ? "Готово: заходы с этого браузера больше не считаются" : "Готово: заходы с этого браузера снова считаются";
+    n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;padding:14px 20px;border-radius:12px;background:#101014;color:#fff;font:15px/1.4 sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box";
+    document.body.append(n); setTimeout(function () { n.remove(); }, 8000);
+  });
+})();</script>
+<script defer src="../../stats.js"></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1a19847a-cce6-4c7a-82fa-0bda9f9b2a87" data-domains="katepalu.com,ru.katepalu.com"></script>
 </head>
 <body>
@@ -75,8 +88,8 @@
           <a href="../../ru/#about">Обо мне</a>
         </nav>
         <nav style="display:flex; gap:22px; font-size:14px">
-          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
-          <a data-umami-event="resume" href="../../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download aria-label="CV, скачать резюме в PDF">CV</a>
+          <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="Резюме" href="../../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download aria-label="CV, скачать резюме в PDF">CV</a>
           <a class="lang" href="../../health-certificates/" lang="en" aria-label="English (EN)"><span class="lang-full">English</span><span class="lang-short">EN</span></a>
         </nav>
       </div>
@@ -157,7 +170,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Проблема</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Данные есть, но&nbsp;работать с&nbsp;ними неудобно</h2>
+        <h2 data-read="Дошли: 1. Данные есть, но работать с ними неудобно" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Данные есть, но&nbsp;работать с&nbsp;ними неудобно</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6"><span style="white-space:nowrap">HR-платформа</span> заменила таблицы и переписку, через которые компания и партнёры вели массовый найм. Когда я пришла в команду, она уже работала. Медкнижки оставались вне платформы: отчёт по ним аналитики собирали вручную.</p>
@@ -190,7 +203,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Исследование</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Задача шире, чем&nbsp;отчёт</h2>
+        <h2 data-read="Дошли: 2. Задача шире, чем отчёт" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Задача шире, чем&nbsp;отчёт</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Я спланировала исследование и согласовала план с <span style="white-space:nowrap">UX-исследователем</span>. 11 интервью с менеджерами компаний-партнёров и <span style="white-space:nowrap">HR-менеджерами</span> заказчика показали, как работа устроена на обеих сторонах. CJM собрала их в один процесс и показала, где он рвётся. На двух <span style="white-space:nowrap">JTBD-воркшопах</span> с продактом и аналитиком мы превратили находки в список работ пользователя и по нему расставили приоритеты, а не начали сразу с фич.</p>
@@ -205,7 +218,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Решение</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Модель статусов: что&nbsp;случилось, почему и&nbsp;что&nbsp;делать первым</h2>
+        <h2 data-read="Дошли: 3. Модель статусов: что случилось, почему…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Модель статусов: что&nbsp;случилось, почему и&nbsp;что&nbsp;делать первым</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Технический сервис уже сверял данные с Реестром, но его технические состояния не отвечали на вопросы менеджера. Вместе с <span style="white-space:nowrap">бизнес-аналитиком</span> я разделила три понятия: статус (действительна ли медкнижка), причину и срочность.</p>
@@ -222,7 +235,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">MVP</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Таблица, которая сразу показывает, кем заниматься</h2>
+        <h2 data-read="Дошли: 4. Таблица, которая сразу показывает, кем…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Таблица, которая сразу показывает, кем заниматься</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Ресурсы разработки были ограничены, поэтому интерфейс остался таблицей: пользователи и так работают со списками, фильтрами и выгрузками, и такое решение быстрее в разработке</p>
@@ -260,7 +273,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Концепт</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Источником данных становится платформа</h2>
+        <h2 data-read="Дошли: 5. Источником данных становится платформа" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Источником данных становится платформа</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Одновременно с MVP я подготовила концепт TO BE и презентовала его стейкхолдерам. Его основа: платформа становится источником данных о медкнижках, а 1С только получает их. Концепт закрывает работы, которые MVP оставил на потом:</p>
@@ -293,7 +306,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Итог</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">MVP запущен, отчёт собирают за&nbsp;30&nbsp;минут вместо двух&nbsp;дней</h2>
+        <h2 data-read="Дошли: 6. MVP запущен, отчёт собирают за 30…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">MVP запущен, отчёт собирают за&nbsp;30&nbsp;минут вместо двух&nbsp;дней</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">MVP запущен, продукт развивается по роадмапу. Отчёт о доле аналитики <span style="white-space:nowrap">по-прежнему</span> собирают сами, потому что платформа пока не умеет её считать. Но все данные теперь выгружаются из одного места, и вместо двух дней это занимает 30&nbsp;минут. После запуска средняя доля актуальных медкнижек выросла, и до нужного уровня её теперь подтягивают быстрее. С помощью фильтров менеджеры находят ошибки сразу по многим курьерам и быстрее вносят данные, поэтому меньше курьеров ошибочно числится без медкнижки.</p>
@@ -305,7 +318,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Другие задачи</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Что ещё я&nbsp;делала <span style="white-space:nowrap">на&nbsp;HR-платформе</span></h2>
+        <h2 data-read="Дошли: 7. Что ещё я делала на HR-платформе" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Что ещё я&nbsp;делала <span style="white-space:nowrap">на&nbsp;HR-платформе</span></h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
@@ -320,7 +333,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Подробнее</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
+        <h2 data-read="Дошли: 8. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; max-width:66ch">
         <div style="display:flex; flex-direction:column; gap:16px">
@@ -345,10 +358,10 @@
   </section>
 
   <nav class="nx" aria-label="Следующий кейс">
-    <a data-reveal="" href="../../ru/partner-onboarding/">
+    <a data-umami-event="Следующий кейс" data-reveal="" href="../../ru/partner-onboarding/">
       <div class="nx-text">
         <p class="nx-label">Следующий кейс</p>
-        <h2>Платформа подключения партнёров</h2>
+        <h2 data-read="Дошли: блок «Следующий кейс»">Платформа подключения партнёров</h2>
         <p class="nx-sub">От&nbsp;лендинга для&nbsp;заявок к&nbsp;личному кабинету партнёра</p>
         <span class="nx-go">Смотреть кейс →</span>
       </div>
@@ -359,14 +372,14 @@
   <footer id="contact" class="ft">
     <div class="ft-in">
       <div class="ft-row">
-        <h2>Буду рада поработать вместе</h2>
+        <h2 data-read="Дошли: конец страницы">Буду рада поработать вместе</h2>
         <div>
           <p class="ft-lead">Ищу роль Senior Product Designer в&nbsp;распределённой продуктовой команде</p>
           <ul class="ft-list">
-            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Адрес скопирован" data-copy="katemazieva@gmail.com" aria-label="Скопировать почту katemazieva@gmail.com"><span>Почта</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Скопировать</span><span class="done">Скопировано</span></span></button><span class="ft-said" role="status"></span></li>
-            <li><a data-umami-event="telegram" class="ft-link" href="https://t.me/catiabr" target="_blank" rel="noopener"><span>Telegram</span><span>@catiabr</span><span class="ft-end">↗</span></a></li>
-            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
-            <li><a data-umami-event="resume" class="ft-link" href="../../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download><span>CV</span><span>Резюме, PDF</span><span class="ft-end">↓</span></a></li>
+            <li><button data-umami-event="Почта: скопировали" type="button" class="ft-link ft-copy" data-said="Адрес скопирован" data-copy="katemazieva@gmail.com" aria-label="Скопировать почту katemazieva@gmail.com"><span>Почта</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Скопировать</span><span class="done">Скопировано</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="Telegram" class="ft-link" href="https://t.me/catiabr" target="_blank" rel="noopener"><span>Telegram</span><span>@catiabr</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="LinkedIn" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="Резюме" class="ft-link" href="../../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download><span>CV</span><span>Резюме, PDF</span><span class="ft-end">↓</span></a></li>
           </ul>
         </div>
       </div>

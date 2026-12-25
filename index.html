@@ -58,6 +58,19 @@
 <script defer src="hints.js"></script>
 <script defer src="about-stone.js"></script>
 <script defer src="footer.js"></script>
+<script>(function () {
+  var m = /[?&]stats=(on|off)\b/.exec(location.search); if (!m) return;
+  var off = m[1] === "off", ok = true;
+  try { if (off) localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled"); } catch (e) { ok = false; }
+  history.replaceState(null, "", location.pathname + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.setAttribute("role", "status");
+    n.textContent = !ok ? "Не получилось: браузер запрещает хранить настройки" : off ? "Готово: заходы с этого браузера больше не считаются" : "Готово: заходы с этого браузера снова считаются";
+    n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;padding:14px 20px;border-radius:12px;background:#101014;color:#fff;font:15px/1.4 sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box";
+    document.body.append(n); setTimeout(function () { n.remove(); }, 8000);
+  });
+})();</script>
+<script defer src="stats.js"></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1a19847a-cce6-4c7a-82fa-0bda9f9b2a87" data-domains="katepalu.com,ru.katepalu.com"></script>
 </head>
 <body>
@@ -74,8 +87,8 @@
           <a href="#about">About</a>
         </nav>
         <nav style="display:flex; gap:22px; font-size:14px">
-          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
-          <a data-umami-event="resume" href="assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
+          <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="Резюме" href="assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
           <a class="lang" href="ru/" lang="ru" aria-label="Русский (RU)"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
         </nav>
       </div>
@@ -111,7 +124,7 @@
       <a class="cover cover-a" href="partner-onboarding/" aria-label="Case: partner onboarding platform"><span class="stage"><img class="s1" src="assets/partners/en/status-change.webp" width="1600" height="1000" alt=""><img class="s2" src="assets/partners/en/landing.webp" width="2000" height="1250" alt=""><img class="s3" src="assets/partners/en/status-partner.webp" width="1120" height="1240" alt=""></span></a>
       <div data-reveal data-grid="split" data-pad style="display:grid; grid-template-columns:1fr 1fr; gap:64px; padding:48px 40px 0; max-width:1360px; margin:0 auto; width:100%">
         <div>
-          <h2 style="margin:0 0 14px; font-size:34px; font-weight:400; letter-spacing:-0.03em; line-height:1.1">Partner onboarding platform</h2>
+          <h2 data-read="Дошли: 1. Платформа подключения партнёров" style="margin:0 0 14px; font-size:34px; font-weight:400; letter-spacing:-0.03em; line-height:1.1">Partner onboarding platform</h2>
           <p style="margin:0; font-size:18px; line-height:1.4; color:#55555f; max-width:34ch">From an&nbsp;application landing page to&nbsp;a&nbsp;partner portal</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:24px">
@@ -140,7 +153,7 @@
       <a class="cover cover-b" href="health-certificates/" aria-label="Case: courier health certificate tracking"><span class="stage"><img class="s1" src="assets/medbook/en/table.webp" width="2560" height="1600" alt="" loading="lazy"><img class="s2" src="assets/medbook/en/card.webp" width="958" height="1360" alt="" loading="lazy"><img class="s3" src="assets/medbook/en/registry.webp" width="958" height="598" alt="" loading="lazy"></span></a>
       <div data-reveal data-grid="split" data-pad style="display:grid; grid-template-columns:1fr 1fr; gap:64px; padding:48px 40px 0; max-width:1360px; margin:0 auto; width:100%">
         <div>
-          <h2 style="margin:0 0 14px; font-size:34px; font-weight:400; letter-spacing:-0.03em; line-height:1.1">Courier health certificate tracking</h2>
+          <h2 data-read="Дошли: 2. Контроль медкнижек курьеров" style="margin:0 0 14px; font-size:34px; font-weight:400; letter-spacing:-0.03em; line-height:1.1">Courier health certificate tracking</h2>
           <p style="margin:0; font-size:18px; line-height:1.4; color:#55555f; max-width:34ch">From a&nbsp;manual report to&nbsp;a&nbsp;service on&nbsp;the&nbsp;HR&nbsp;platform</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:24px">
@@ -164,7 +177,7 @@
 
   <section id="experience" data-pad style="padding:96px 40px; max-width:1360px; margin:0 auto">
     <div data-grid="split" style="display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:start">
-      <h2 data-reveal style="margin:0; font-size:34px; font-weight:400; letter-spacing:-0.03em">Experience</h2>
+      <h2 data-read="Дошли: 3. Опыт" data-reveal style="margin:0; font-size:34px; font-weight:400; letter-spacing:-0.03em">Experience</h2>
       <div style="display:flex; flex-direction:column; gap:0">
         <div data-reveal data-grid="exp" style="display:grid; grid-template-columns:176px 1fr; gap:28px; padding:17px 0 26px; align-items:baseline">
           <span style="font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d; text-align:right; padding-right:16px">Sep 2023 – present</span>
@@ -208,7 +221,7 @@
 
   <section id="about" data-pad style="padding:0 40px 96px; max-width:1360px; margin:0 auto">
     <div data-reveal data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:baseline; padding-bottom:24px">
-      <h2 style="margin:0; font-size:34px; font-weight:400; letter-spacing:-0.03em">About</h2>
+      <h2 data-read="Дошли: 4. Обо мне" style="margin:0; font-size:34px; font-weight:400; letter-spacing:-0.03em">About</h2>
       <p style="margin:0; font-size:18px; line-height:1.5; max-width:52ch">Hi, I’m Kate! I&nbsp;live in Brazil with my family. I&nbsp;love traveling and hiking, and I’m always up for an&nbsp;adventure. I&nbsp;speak English and I’m learning Portuguese.</p>
     </div>
     <photo-stone axis></photo-stone>
@@ -217,13 +230,13 @@
   <footer id="contact" class="ft">
     <div class="ft-in">
       <div class="ft-row">
-        <h2>I’d be glad to work together</h2>
+        <h2 data-read="Дошли: конец страницы">I’d be glad to work together</h2>
         <div>
           <p class="ft-lead">Looking for a&nbsp;Senior Product Designer role in&nbsp;a&nbsp;distributed product team</p>
           <ul class="ft-list">
-            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
-            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
-            <li><a data-umami-event="resume" class="ft-link" href="assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
+            <li><button data-umami-event="Почта: скопировали" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="LinkedIn" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="Резюме" class="ft-link" href="assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
           </ul>
         </div>
       </div>

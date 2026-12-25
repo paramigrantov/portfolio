@@ -59,6 +59,19 @@
 <script defer src="../zoom.js"></script>
 <script defer src="../anchors.js"></script>
 <script defer src="../reel.js"></script>
+<script>(function () {
+  var m = /[?&]stats=(on|off)\b/.exec(location.search); if (!m) return;
+  var off = m[1] === "off", ok = true;
+  try { if (off) localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled"); } catch (e) { ok = false; }
+  history.replaceState(null, "", location.pathname + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.setAttribute("role", "status");
+    n.textContent = !ok ? "Не получилось: браузер запрещает хранить настройки" : off ? "Готово: заходы с этого браузера больше не считаются" : "Готово: заходы с этого браузера снова считаются";
+    n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;padding:14px 20px;border-radius:12px;background:#101014;color:#fff;font:15px/1.4 sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box";
+    document.body.append(n); setTimeout(function () { n.remove(); }, 8000);
+  });
+})();</script>
+<script defer src="../stats.js"></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1a19847a-cce6-4c7a-82fa-0bda9f9b2a87" data-domains="katepalu.com,ru.katepalu.com"></script>
 </head>
 <body>
@@ -74,8 +87,8 @@
           <a href="../#about">About</a>
         </nav>
         <nav style="display:flex; gap:22px; font-size:14px">
-          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
-          <a data-umami-event="resume" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
+          <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="Резюме" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download aria-label="CV, download the resume as a PDF">CV</a>
           <a class="lang" href="../ru/health-certificates/" lang="ru" aria-label="Русский (RU)"><span class="lang-full">Русский</span><span class="lang-short">RU</span></a>
         </nav>
       </div>
@@ -156,7 +169,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Problem</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;data exists but is hard to work with</h2>
+        <h2 data-read="Дошли: 1. Данные есть, но работать с ними неудобно" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;data exists but is hard to work with</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;HR&nbsp;platform replaced the&nbsp;spreadsheets and messages that the&nbsp;company and its partners used for high-volume hiring. It was already live when I&nbsp;joined the&nbsp;team. Health certificates were still handled outside the&nbsp;platform: analysts compiled the&nbsp;report on them by hand.</p>
@@ -189,7 +202,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Research</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;task is bigger than a&nbsp;report</h2>
+        <h2 data-read="Дошли: 2. Задача шире, чем отчёт" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;task is bigger than a&nbsp;report</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">I&nbsp;planned the&nbsp;research and agreed the&nbsp;plan with a&nbsp;UX researcher. 11 interviews with partner managers and the&nbsp;client’s HR managers showed how the&nbsp;work is done on both sides. A&nbsp;journey map brought them into one process and showed where it breaks. In two JTBD workshops with the&nbsp;product manager and the&nbsp;analyst, we turned the&nbsp;findings into a&nbsp;list of user jobs and set priorities from it instead of starting with features.</p>
@@ -204,7 +217,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Decision</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Status model: what happened, why, and what to do first</h2>
+        <h2 data-read="Дошли: 3. Модель статусов: что случилось, почему…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Status model: what happened, why, and what to do first</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">A&nbsp;backend service already checked the&nbsp;data against the&nbsp;state registry of certificates, but its technical states didn’t answer the&nbsp;manager’s questions. With the&nbsp;business analyst, I&nbsp;separated three concepts: status (whether the&nbsp;certificate is valid), reason and urgency.</p>
@@ -221,7 +234,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">MVP</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">A&nbsp;table that shows right away who needs attention</h2>
+        <h2 data-read="Дошли: 4. Таблица, которая сразу показывает, кем…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">A&nbsp;table that shows right away who needs attention</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Development resources were limited, so the&nbsp;interface stayed a&nbsp;table: users already work with lists, filters and exports, and it is faster to build</p>
@@ -259,7 +272,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Concept</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;platform becomes the&nbsp;source of data</h2>
+        <h2 data-read="Дошли: 5. Источником данных становится платформа" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;platform becomes the&nbsp;source of data</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Alongside the&nbsp;MVP, I&nbsp;prepared a&nbsp;concept of&nbsp;the&nbsp;target version and presented it to stakeholders. Its main idea: the&nbsp;platform becomes the&nbsp;source of certificate data, and the&nbsp;ERP only receives it. The&nbsp;concept covers the&nbsp;jobs that the&nbsp;MVP left for later:</p>
@@ -292,7 +305,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Outcome</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;MVP is live, the&nbsp;report takes 30&nbsp;minutes instead of two&nbsp;days</h2>
+        <h2 data-read="Дошли: 6. MVP запущен, отчёт собирают за 30…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;MVP is live, the&nbsp;report takes 30&nbsp;minutes instead of two&nbsp;days</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">The&nbsp;MVP is live, and the&nbsp;product is developing along the&nbsp;roadmap. Analysts still compile the&nbsp;report on&nbsp;the&nbsp;share of valid certificates themselves, because the&nbsp;platform can’t calculate it yet. But all the&nbsp;data is now exported from one place, and this takes 30&nbsp;minutes instead of two&nbsp;days. After the&nbsp;launch, the&nbsp;average share of valid certificates grew, and it now takes less time to bring it up to&nbsp;the&nbsp;target. With filters, managers find errors for many couriers at once and enter data faster, so fewer couriers are wrongly listed as having no certificate.</p>
@@ -304,7 +317,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Other work</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What else I&nbsp;did on&nbsp;the&nbsp;HR&nbsp;platform</h2>
+        <h2 data-read="Дошли: 7. Что ещё я делала на HR-платформе" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What else I&nbsp;did on&nbsp;the&nbsp;HR&nbsp;platform</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6">
@@ -319,7 +332,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">More</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What I&nbsp;can talk about in&nbsp;an&nbsp;interview</h2>
+        <h2 data-read="Дошли: 8. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What I&nbsp;can talk about in&nbsp;an&nbsp;interview</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; max-width:66ch">
         <div style="display:flex; flex-direction:column; gap:16px">
@@ -344,10 +357,10 @@
   </section>
 
   <nav class="nx" aria-label="Next case">
-    <a data-reveal="" href="../partner-onboarding/">
+    <a data-umami-event="Следующий кейс" data-reveal="" href="../partner-onboarding/">
       <div class="nx-text">
         <p class="nx-label">Next case</p>
-        <h2>Partner onboarding platform</h2>
+        <h2 data-read="Дошли: блок «Следующий кейс»">Partner onboarding platform</h2>
         <p class="nx-sub">From an&nbsp;application landing page to&nbsp;a&nbsp;partner portal</p>
         <span class="nx-go">View case →</span>
       </div>
@@ -358,13 +371,13 @@
   <footer id="contact" class="ft">
     <div class="ft-in">
       <div class="ft-row">
-        <h2>I’d be glad to work together</h2>
+        <h2 data-read="Дошли: конец страницы">I’d be glad to work together</h2>
         <div>
           <p class="ft-lead">Looking for a&nbsp;Senior Product Designer role in&nbsp;a&nbsp;distributed product team</p>
           <ul class="ft-list">
-            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
-            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
-            <li><a data-umami-event="resume" class="ft-link" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
+            <li><button data-umami-event="Почта: скопировали" type="button" class="ft-link ft-copy" data-said="Email copied" data-copy="katemazieva@gmail.com" aria-label="Copy email katemazieva@gmail.com"><span>Email</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Copy</span><span class="done">Copied</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="LinkedIn" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="Резюме" class="ft-link" href="../assets/resume/Kate_Palu_Senior_Product_Designer_EN.pdf" download><span>CV</span><span>Resume, PDF</span><span class="ft-end">↓</span></a></li>
           </ul>
         </div>
       </div>
