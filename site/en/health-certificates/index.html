@@ -38,6 +38,7 @@
   @media (max-width: 1024px) {
     [data-grid="split"] { grid-template-columns: 1fr !important; gap: 32px !important; }
     [data-grid="split"] > div:first-child { position: static !important; }
+    [data-grid="split"] > div { padding-top: 0 !important; }
     [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
   }
   @media (max-width: 640px) {
@@ -107,7 +108,7 @@
           <div><span style="display:inline-flex; align-items:center; padding:6px 11px; border:1px solid rgba(16,16,20,0.12); border-radius:999px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#55555f; white-space:nowrap">Roadmap</span></div>
         </div>
       </div>
-      <div>
+      <div style="padding-top:calc(clamp(34px, 3.4vw, 48px) * 0.26 - 3px)">
         <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; padding-bottom:24px; border-bottom:1px solid rgba(16,16,20,0.12)">
           <div>
             <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Role</p>
@@ -167,7 +168,7 @@
   <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Problem</p>
         <h2 data-read="Дошли: 1. Данные есть, но работать с ними неудобно" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;data exists but is hard to work with</h2>
       </div>
@@ -200,7 +201,7 @@
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Research</p>
         <h2 data-read="Дошли: 2. Задача шире, чем отчёт" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;task is bigger than a&nbsp;report</h2>
       </div>
@@ -215,7 +216,7 @@
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Decision</p>
         <h2 data-read="Дошли: 3. Модель статусов: что случилось, почему…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Status model: what happened, why, and what to do first</h2>
       </div>
@@ -232,7 +233,7 @@
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">MVP</p>
         <h2 data-read="Дошли: 4. Таблица, которая сразу показывает, кем…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">A&nbsp;table that shows right away who needs attention</h2>
       </div>
@@ -270,7 +271,7 @@
   <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Concept</p>
         <h2 data-read="Дошли: 5. Источником данных становится платформа" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;platform becomes the&nbsp;source of data</h2>
       </div>
@@ -303,7 +304,7 @@
   <section data-pad="" style="padding:96px 40px 0; max-width:1360px; margin:0 auto">
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Outcome</p>
         <h2 data-read="Дошли: 6. MVP запущен, отчёт собирают за 30…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">The&nbsp;MVP is live, the&nbsp;report takes 30&nbsp;minutes instead of two&nbsp;days</h2>
       </div>
@@ -315,7 +316,7 @@
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px">
+      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Other work</p>
         <h2 data-read="Дошли: 7. Что ещё я делала на HR-платформе" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">What else I&nbsp;did on&nbsp;the&nbsp;HR&nbsp;platform</h2>
       </div>

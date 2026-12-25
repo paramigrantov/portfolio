@@ -1,9 +1,10 @@
 /* Site footer: heading and signature on the left, contacts from the middle axis. */
 .ft { position: relative; isolation: isolate; overflow: hidden; background: #fff; border-top: 1px solid rgba(16,16,20,0.12); }
 .ft-in { max-width: 1360px; margin: 0 auto; padding: 96px 40px 44px; }
-.ft-row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: baseline; }
+.ft-row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 .ft h2 { margin: 0; font-size: clamp(34px, 3.4vw, 48px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.16; text-wrap: balance; }
-.ft-lead { margin: 0 0 24px; font-size: 18px; line-height: 1.5; max-width: 40ch; }
+/* The first line starts level with the tops of the heading's letters */
+.ft-lead { margin: 0 0 24px; padding-top: calc(clamp(34px, 3.4vw, 48px) * 0.28 - 8px); font-size: 18px; line-height: 1.5; max-width: 40ch; }
 .ft-list { margin: 0; padding: 0; list-style: none; }
 .ft-list li + li { border-top: 1px solid rgba(16,16,20,0.12); }
 .ft-link { display: grid; grid-template-columns: 132px 1fr auto; align-items: baseline; box-sizing: border-box; width: 100%; min-height: 52px; padding: 14px 0; border: 0; background: none; font: inherit; font-size: 18px; letter-spacing: inherit; text-align: left; color: #101014; cursor: pointer; transition: color .25s; }
@@ -22,7 +23,7 @@
 .ft-foot { align-items: end; margin-top: 88px; }
 .ft-sign { display: block; width: min(100%, 440px); height: auto; }
 .ft-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 1024px) { .ft-in { padding-left: 24px; padding-right: 24px; } .ft-row { grid-template-columns: 1fr; gap: 28px; } .ft-foot { margin-top: 56px; } .ft-sign { width: min(78%, 360px); } }
+@media (max-width: 1024px) { .ft-in { padding-left: 24px; padding-right: 24px; } .ft-row { grid-template-columns: 1fr; gap: 28px; } .ft-lead { padding-top: 0; } .ft-foot { margin-top: 56px; } .ft-sign { width: min(78%, 360px); } }
 @media (max-width: 640px) { .ft-in { padding: 72px 20px 32px; } .ft-link { grid-template-columns: 76px 1fr auto; font-size: 16px; } .ft-link .ft-end { letter-spacing: 0; font-size: 11px; } .ft-link > :first-child { letter-spacing: 0.02em; } }
 /* Phones have no room for the words beside the address: a copy sign on the right, "Скопировано" in place of the label */
 @media (max-width: 640px) {
