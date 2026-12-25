@@ -60,6 +60,19 @@
 <script defer src="../zoom.js"></script>
 <script defer src="../anchors.js"></script>
 <script defer src="../reel.js"></script>
+<script>(function () {
+  var m = /[?&]stats=(on|off)\b/.exec(location.search); if (!m) return;
+  var off = m[1] === "off", ok = true;
+  try { if (off) localStorage.setItem("umami.disabled", "1"); else localStorage.removeItem("umami.disabled"); } catch (e) { ok = false; }
+  history.replaceState(null, "", location.pathname + location.hash);
+  document.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.setAttribute("role", "status");
+    n.textContent = !ok ? "Не получилось: браузер запрещает хранить настройки" : off ? "Готово: заходы с этого браузера больше не считаются" : "Готово: заходы с этого браузера снова считаются";
+    n.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999;padding:14px 20px;border-radius:12px;background:#101014;color:#fff;font:15px/1.4 sans-serif;max-width:calc(100vw - 32px);box-sizing:border-box";
+    document.body.append(n); setTimeout(function () { n.remove(); }, 8000);
+  });
+})();</script>
+<script defer src="../stats.js"></script>
 <script async src="https://cloud.umami.is/script.js" data-website-id="1a19847a-cce6-4c7a-82fa-0bda9f9b2a87" data-domains="katepalu.com,ru.katepalu.com"></script>
 </head>
 <body>
@@ -75,8 +88,8 @@
           <a href="../#about">Обо мне</a>
         </nav>
         <nav style="display:flex; gap:22px; font-size:14px">
-          <a data-umami-event="linkedin" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
-          <a data-umami-event="resume" href="../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download aria-label="CV, скачать резюме в PDF">CV</a>
+          <a data-umami-event="LinkedIn" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener">LinkedIn</a>
+          <a data-umami-event="Резюме" href="../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download aria-label="CV, скачать резюме в PDF">CV</a>
           <a class="lang" href="../en/partner-onboarding/" lang="en" aria-label="English (EN)"><span class="lang-full">English</span><span class="lang-short">EN</span></a>
         </nav>
       </div>
@@ -137,7 +150,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Контекст</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Подключение занимало месяцы и&nbsp;не&nbsp;успевало за&nbsp;пиком спроса</h2>
+        <h2 data-read="Дошли: 1. Подключение занимало месяцы и не…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Подключение занимало месяцы и&nbsp;не&nbsp;успевало за&nbsp;пиком спроса</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Компания нанимает курьеров и сборщиков через внешние компании-партнёры. После подключения партнёру нужно ещё несколько месяцев на адаптацию. За это время пик спроса проходил: компания не закрывала потребность в людях, а новый партнёр оставался без загрузки и мог уйти.</p>
@@ -148,7 +161,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Исследование</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Задача расширилась от&nbsp;лендинга до&nbsp;личного кабинета партнёра</h2>
+        <h2 data-read="Дошли: 2. Задача расширилась от лендинга до…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Задача расширилась от&nbsp;лендинга до&nbsp;личного кабинета партнёра</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">Исходный запрос был на лендинг для сбора заявок. Мы с аналитиком провели интервью со стейкхолдерами, менеджерами и партнёрами. К потенциальным партнёрам доступа не было, поэтому говорили с действующими.</p>
@@ -172,7 +185,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Решения</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Один процесс и&nbsp;общий статус для&nbsp;партнёра и&nbsp;менеджера</h2>
+        <h2 data-read="Дошли: 3. Один процесс и общий статус для…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Один процесс и&nbsp;общий статус для&nbsp;партнёра и&nbsp;менеджера</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Общий статус.</strong> Менеджер меняет статус, и партнёр сразу видит, что происходит с заявкой и что нужно от него. Письма привязаны к тем же переходам.</p>
@@ -200,7 +213,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Проверка</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Тест показал, что&nbsp;описание услуги нужно переработать</h2>
+        <h2 data-read="Дошли: 4. Тест показал, что описание услуги…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Тест показал, что&nbsp;описание услуги нужно переработать</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6">В <span style="white-space:nowrap">юзабилити-тесте</span> участвовали менеджеры компаний-партнёров, которые заключают договоры с контрагентами. Все подали заявку и назвали интерфейс простым, но условия в карточке услуги вызвали трудности у каждого. Смысл оферты тоже остался неясен.</p>
@@ -221,7 +234,7 @@
   <section data-pad="" style="padding:96px 40px 48px; max-width:1360px; margin:0 auto">
     <div data-reveal="">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Как это работает</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Лендинг, кабинет и&nbsp;рабочее место как&nbsp;один путь</h2>
+        <h2 data-read="Дошли: 5. Лендинг, кабинет и рабочее место как…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Лендинг, кабинет и&nbsp;рабочее место как&nbsp;один путь</h2>
     </div>
   </section>
 
@@ -240,7 +253,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Итог</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Запущены два этапа из&nbsp;пяти, эффект измерить не&nbsp;успели</h2>
+        <h2 data-read="Дошли: 6. Запущены два этапа из пяти, эффект…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Запущены два этапа из&nbsp;пяти, эффект измерить не&nbsp;успели</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <ol class="stages"><li><span class="n">1</span><span>Заявка на доступ: лендинг, проверка менеджером, приглашение в кабинет</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Запущен</span></li><li><span class="n">2</span><span>Заявка на услугу: партнёр выбирает услуги, менеджер обрабатывает</span><span class="s"><span class="demo-dot" style="background:#1F8A4C" aria-hidden="true"></span>Запущен</span></li><li><span class="n">3</span><span>Привязка номера договора перед подключением партнёра</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Спроектирован</span></li><li><span class="n">4</span><span>Загрузка оферты и просмотр её в кабинете</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span>Готов к разработке</span></li><li><span class="n">5</span><span>Управление коэффициентами, налогообложением и ставками</span><span class="s"><span class="demo-dot" style="background:#B3B3BF" aria-hidden="true"></span>Коэффициенты и налоги спроектированы, ставки приостановлены на уточнении требований</span></li></ol>
@@ -252,7 +265,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Выводы</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Я&nbsp;бы раньше предложила начать со&nbsp;ставок</h2>
+        <h2 data-read="Дошли: 7. Я бы раньше предложила начать со ставок" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Я&nbsp;бы раньше предложила начать со&nbsp;ставок</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <p style="margin:0; font-size:16px; line-height:1.6"><strong style="font-weight:600">Что произошло.</strong> Без ставок не работает подключение по оферте. Связь было видно после первых исследований, но никто не ожидал, что ставки остановят переход на новый тип договора и растянут проект.</p>
@@ -264,7 +277,7 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Подробнее</p>
-        <h2 style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
+        <h2 data-read="Дошли: 8. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
         <div style="display:flex; flex-direction:column; gap:16px"><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">01</p><p style="margin:0; font-size:16px">Как запрос на лендинг вырос в пространство партнёра</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">02</p><p style="margin:0; font-size:16px">Как service blueprint помог выбрать приоритеты в стратегии</p></div><div><p style="margin:0 0 6px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">03</p><p style="margin:0; font-size:16px">Как шла работа с владельцами процесса ставок</p></div></div>
@@ -275,10 +288,10 @@
   </section>
 
   <nav class="nx" aria-label="Следующий кейс">
-    <a data-reveal="" href="../health-certificates/">
+    <a data-umami-event="Следующий кейс" data-reveal="" href="../health-certificates/">
       <div class="nx-text">
         <p class="nx-label">Следующий кейс</p>
-        <h2>Контроль медкнижек курьеров</h2>
+        <h2 data-read="Дошли: блок «Следующий кейс»">Контроль медкнижек курьеров</h2>
         <p class="nx-sub">От&nbsp;сводного отчёта к&nbsp;сервису <span style="white-space:nowrap">на&nbsp;HR-платформе</span></p>
         <span class="nx-go">Смотреть кейс →</span>
       </div>
@@ -289,14 +302,14 @@
   <footer id="contact" class="ft">
     <div class="ft-in">
       <div class="ft-row">
-        <h2>Буду рада поработать вместе</h2>
+        <h2 data-read="Дошли: конец страницы">Буду рада поработать вместе</h2>
         <div>
           <p class="ft-lead">Ищу роль Senior Product Designer в&nbsp;распределённой продуктовой команде</p>
           <ul class="ft-list">
-            <li><button data-umami-event="email" type="button" class="ft-link ft-copy" data-said="Адрес скопирован" data-copy="katemazieva@gmail.com" aria-label="Скопировать почту katemazieva@gmail.com"><span>Почта</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Скопировать</span><span class="done">Скопировано</span></span></button><span class="ft-said" role="status"></span></li>
-            <li><a data-umami-event="telegram" class="ft-link" href="https://t.me/catiabr" target="_blank" rel="noopener"><span>Telegram</span><span>@catiabr</span><span class="ft-end">↗</span></a></li>
-            <li><a data-umami-event="linkedin" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
-            <li><a data-umami-event="resume" class="ft-link" href="../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download><span>CV</span><span>Резюме, PDF</span><span class="ft-end">↓</span></a></li>
+            <li><button data-umami-event="Почта: скопировали" type="button" class="ft-link ft-copy" data-said="Адрес скопирован" data-copy="katemazieva@gmail.com" aria-label="Скопировать почту katemazieva@gmail.com"><span>Почта</span><span class="ft-value">katemazieva@gmail.com</span><span class="ft-end"><span class="ask">Скопировать</span><span class="done">Скопировано</span></span></button><span class="ft-said" role="status"></span></li>
+            <li><a data-umami-event="Telegram" class="ft-link" href="https://t.me/catiabr" target="_blank" rel="noopener"><span>Telegram</span><span>@catiabr</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="LinkedIn" class="ft-link" href="https://www.linkedin.com/in/palukate" target="_blank" rel="noopener"><span>LinkedIn</span><span>palukate</span><span class="ft-end">↗</span></a></li>
+            <li><a data-umami-event="Резюме" class="ft-link" href="../assets/resume/Ekaterina_Palu_Senior_Product_Designer_RU.pdf" download><span>CV</span><span>Резюме, PDF</span><span class="ft-end">↓</span></a></li>
           </ul>
         </div>
       </div>
