@@ -61,12 +61,15 @@
   .site-header nav a::after { inset: -14px -9px -5px; }
   .site-header nav + nav a::after { inset: -5px -9px -14px; }
 }
-/* The Russian header has one link more (Telegram): tighter gaps where the row gets narrow, and no wrapping */
-.site-header .logo-ru + div nav { white-space: nowrap; }
+/* Five links in the header, with Telegram: tighter gaps where the row gets narrow, and no wrapping */
+.site-header .logo + div nav { white-space: nowrap; }
 @media (min-width: 641px) and (max-width: 700px), (min-width: 1025px) and (max-width: 1099px) {
-  .site-header .logo-ru + div, .site-header .logo-ru + div nav { gap: 16px !important; }
+  .site-header .logo + div, .site-header .logo + div nav { gap: 16px !important; }
+}
+@media (min-width: 641px) and (max-width: 670px) {
+  .site-header .logo + div, .site-header .logo + div nav { gap: 13px !important; }
 }
 @media (max-width: 345px) {
-  .site-header > div:has(> .logo-ru) { gap: 10px !important; }
-  .site-header .logo-ru + div nav { gap: 11px !important; }
+  .site-header > div:has(> .logo) { gap: 10px !important; }
+  .site-header .logo + div nav { gap: 11px !important; }
 }
