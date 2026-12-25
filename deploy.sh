@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Runs in GitHub Actions (.github/workflows/deploy.yml): uploads the files of site/ that differ from the published ones.
 set -euo pipefail
+LIM='--connect-timeout 10 --speed-limit 1000 --speed-time 20 --retry-all-errors'   # a stalled connection is dropped and tried again
+export LIM
 BUCKET=ru.katepalu.com
 STORE=https://storage.yandexcloud.net/$BUCKET
 
@@ -28,9 +30,9 @@ export TOKEN STORE
 send() {   # send FILE CONTENT-TYPE: skipped when the published file is already the same
   local f=${1#./} have want
   want=$(md5sum <"$1" | cut -d' ' -f1)
-  have=$(curl -sS --retry 3 -I "$STORE/$f" | tr -d '\r"' | sed -n 's/^[Ee][Tt][Aa][Gg]: *//p')
+  have=$(curl -sS $LIM --max-time 30 --retry 3 -I "$STORE/$f" | tr -d '\r"' | sed -n 's/^[Ee][Tt][Aa][Gg]: *//p')
   [ "$have" != "$want" ] || return 0
-  curl -fsS --retry 3 -o /dev/null -T "$1" -H "Authorization: Bearer $TOKEN" -H "Content-Type: $2" "$STORE/$f" \
+  curl -fsS $LIM --max-time 300 --retry 3 -o /dev/null -T "$1" -H "Authorization: Bearer $TOKEN" -H "Content-Type: $2" "$STORE/$f" \
     || { echo "FAILED $f"; return 1; }
   echo "uploaded $f"
 }
