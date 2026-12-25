@@ -46,16 +46,20 @@ all=$(find . -type f | wc -l)
 echo "3/4 Включаю сайт..."
 yc storage bucket update --name "$BUCKET" --public-read --website-settings '{"index": "index.html", "error": "index.html"}' >/dev/null
 
-echo "4/4 Запрашиваю сертификат безопасности..."
+echo "4/4 Проверяю сертификат безопасности..."
 CERT=ru-katepalu-com
 cert_id() { yc certificate-manager certificate get --name "$CERT" --format json 2>/dev/null | sed -n 's/^  "id": "\([^"]*\)".*/\1/p' | head -1; }
 id=$(cert_id || true)
+new=
 if [ -z "$id" ]; then
+  new=1
   yc certificate-manager certificate request --name "$CERT" --domains "$BUCKET" --challenge dns >/dev/null
   id=$(cert_id || true)
 fi
 
 echo
 echo "ГОТОВО. Загружено файлов: $total"
-echo "Номер сертификата: ${id:-не получен}"
-echo "Скопируйте эти две строки и пришлите их Claude."
+if [ -n "$new" ]; then
+  echo "Номер сертификата: ${id:-не получен}"
+  echo "Скопируйте эти две строки и пришлите их Claude."
+fi
