@@ -44,10 +44,12 @@
 #works, #about { scroll-margin-top: 92px; }
 
 /* Language link: last in the header, set apart from the menu. The full name, on phones the short one. */
-.site-header .lang { margin-left: 14px; }
+.site-header .lang { margin-left: 34px; }
+@media (max-width: 1180px) { .site-header .lang { margin-left: 20px; } }
+@media (max-width: 767px) { .site-header .lang { margin-left: 14px; } }
 .lang-short { display: none; }
 @media (max-width: 640px) {
-  .site-header .lang { margin-left: 6px; }
+  .site-header .lang { margin-left: 16px; }
   .lang-full { display: none; }
   .lang-short { display: inline; }
 }

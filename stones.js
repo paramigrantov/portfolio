@@ -91,18 +91,11 @@
       this.setAttribute('aria-hidden', 'true');
       this.innerHTML = '<div>' + LAYERS[this.getAttribute('scene')].map((n) => `<img data-l="${n}" src="${DIR}${n}.webp" alt="" draggable="false">`).join('') + '</div>';
       this.moves = [];
-      if (calm.matches || !('IntersectionObserver' in window)) return;
+      if (calm.matches || !window.whenSettled) return;
       this.ready();
-      this.io = new IntersectionObserver(async (list) => {
-        if (!list.some((e) => e.isIntersecting)) return;
-        this.io.disconnect();
-        await pictures(this);
-        /* a moment for the eye to arrive before the stones move */
-        setTimeout(() => this.play(), 350);
-      }, { threshold: 0.5 });
-      this.io.observe(this);
+      this.unwait = whenSettled(this, () => pictures(this), () => this.play());
     }
-    disconnectedCallback() { this.io && this.io.disconnect(); }
+    disconnectedCallback() { this.unwait && this.unwait(); }
     /* the first frame, waiting */
     ready() {
       this.moves.forEach((m) => m.cancel());
