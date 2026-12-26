@@ -1,7 +1,9 @@
 /* "Фото под камнем": a pile of prints held down by a river stone.
    Move the stone once (drag, click or Enter) and a draught turns the top print over.
-   From then on a click on the pile turns the next print; the stone moves on its own and can be dropped anywhere,
-   back on the pile too. A click on a print that lies under the stone moves the stone aside first.
+   From then on a click on the pile turns the next print; a click on a print that lies under the stone moves the stone aside first.
+   The stone is a toggle: a tap, a click or Enter on it takes it off the pile, the next one gathers the prints and puts it back on top,
+   however many of them are out. See press() and gather(). When all of them are out, a button on the empty place does the same. Prints nobody has turned yet go nearer the top, under the one marked `first`.
+   Dragging (mouse and pen only) just moves the stone: anywhere on the table, back on the pile too. It never gathers anything.
    Prints can be dragged too: off the pile, around the table, back onto the pile. A press without movement is a click.
    Touch has taps only: a finger that moves always scrolls the page, so nothing is dragged by mistake.
    Small screens (this.small) get a closer camera, a higher and wider flight, and a breath of air that stirs the other prints.
@@ -49,7 +51,12 @@
       this.stone.type = 'button';
       this.stone.className = 'ps-stone';
       this.stone.innerHTML = '<img src="' + BASE + 'assets/about/pebble-shadow.webp" alt=""><img src="' + BASE + 'assets/about/pebble.webp" alt=""><span class="ps-hit"></span>';
-      this.scene.append(this.stone);
+      /* the button on the place of the pile, under the prints and the stone, see say() */
+      this.again = document.createElement('button');
+      this.again.type = 'button'; this.again.className = 'ps-again'; this.again.hidden = true;
+      this.again.textContent = tr('Собрать снимки', 'Gather the photos');
+      this.again.onclick = () => { this.gather(); this.stone.focus({ preventScroll: true }); };
+      this.scene.append(this.again, this.stone);
       this.bar = div('ps-bar', this);
       this.live = div('ps-live', this);
       this.live.setAttribute('aria-live', 'polite');
@@ -94,6 +101,7 @@
       const axis = !small && this.hasAttribute('axis') && matchMedia('(min-width: 1025px)').matches ? W / 2 + 32 : 0;
       this.style.setProperty('--axis', axis + 'px'); this.classList.toggle('on-axis', !!axis);
       this.cx = axis ? axis + w / 2 + 8 : W / 2; this.cy = h / 2 + (small ? 48 : 64);
+      this.again.style.left = this.cx + 'px'; this.again.style.top = this.cy + 'px';
       const H = small ? h * 2 + st * 0.6 + 134 : h * 1.55 + 174;
       this.H = H;
       this.room();
@@ -107,7 +115,7 @@
         ? [[-1.24, 0.0, -5], [1.22, -0.03, 4], [-2.42, 0.05, 5], [-1.72, 0.56, 3], [1.4, 0.55, -4], [-0.98, 0.62, -3], [-2.6, 0.62, -4], [-1.86, 0.02, 4], [1.46, 0.24, 6]].map(([a, b, r]) => ({ x: clamp(this.cx + a * w, w * 0.56, W - w * 0.56), y: this.cy + b * h, r }))
         : [[-near, 0.0, -5], [near, -0.03, 4], [-far, 0.04, 5], [far, 0.05, -5], [-mid, 0.56, 3], [mid, 0.54, -3], [-far * 1.02, 0.6, -4], [far * 1.02, 0.58, 5], [-mid, 0.06, 4]].map(([a, b, r]) => ({ x: this.cx + a, y: this.cy + b * h, r }));
       clearTimeout(this.timer);
-      if (this.busy) { this.busy = false; this.prints.forEach((p) => p.fly && this.endFly(p)); this.prints.forEach((p) => { p.side = 0; }); this.pile = this.prints.slice(); this.landed = []; this.on = true; this.opened = false; this.say(); }
+      if (this.busy) { this.busy = false; this.prints.forEach((p) => p.fly && this.endFly(p)); this.prints.forEach((p) => { p.side = 0; }); this.pile = this.prints.slice(); this.landed = []; this.on = true; this.opened = false; this.stone.classList.remove('is-lifted'); this.say(); }
       this.st = st;
       this.landed.forEach((p, k) => { p.spot = this.slots[k]; });
       this.classList.remove('is-carrying');
@@ -130,7 +138,7 @@
     }
     showCaption() {
       this.stopIdle && this.stopIdle();
-      if (this.opened) return;
+      if (this.opened || this.known) return;
       this.captioned = true;
       this.say();
       if (!this.calm.matches) this.bar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease' });
@@ -325,7 +333,7 @@
       let d = null;
       this.pressable(st, () => st);
       st.addEventListener('pointerdown', (e) => {
-        if (e.button || e.pointerType === 'touch') return;
+        if (e.button || e.pointerType === 'touch' || this.busy) return;
         d = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: this.s.x, sy: this.s.y, moved: false };
         try { st.setPointerCapture(e.pointerId); } catch (_) {}
       });
@@ -344,7 +352,7 @@
         const moved = d.moved;
         d = null;
         st.classList.remove('is-held');
-        if (moved && this.target) {
+        if (moved && this.target && this.pile.length) { /* with no pile there is nothing to hold down: it lies where it was put */
           if (this.over(this.target)) this.goStone(this.homeS);
           else if (this.hits(this.target, this.deck)) {
             /* dropped on the edge of the pile: let it slide the rest of the way off */
@@ -358,7 +366,15 @@
       };
       st.addEventListener('pointerup', up);
       st.addEventListener('pointercancel', up);
-      st.addEventListener('click', () => { if (!this.dragged) this.goStone(this.on ? this.restS : this.homeS); });
+      st.addEventListener('click', () => { if (!this.dragged) this.press(); });
+      st.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }); /* a held key is one press */
+    }
+    /* the first press opens the pile, the next one closes it. The second half of a double click is not an answer to the first */
+    press() {
+      const now = performance.now();
+      if (this.busy || now - (this.lastPress || -1e9) < 600) return;
+      this.lastPress = now;
+      if (this.pile.length && this.hits(this.target || this.s, this.deck)) this.goStone(this.restS); else this.gather();
     }
     /* does the stone at q cover any part of a print at a? (ellipse against rectangle, with a small margin) */
     hits(q, a) {
@@ -397,8 +413,9 @@
     }
     over(q) { return Math.abs(q.x - this.cx) < this.w * 0.62 && Math.abs(q.y - this.cy) < this.h * 0.6; }
 
-    goStone(to, hand) {
+    goStone(to, hand, lifted) {
       this.letGo();
+      if (!lifted) this.stone.classList.remove('is-lifted');
       this.target = { x: to.x, y: to.y };
       this.hand = !!hand;
       if (!this.wide) { this.wide = true; this.room(); }
@@ -419,16 +436,20 @@
       this.drawStone();
       this.checkStone();
       const top = this.pile[0];
-      if (top && !top.fly && this.on) this.pose(top, clamp((s.x - this.homeS.x) * 0.12, -9, 9), clamp((s.y - this.homeS.y) * 0.12, -9, 9));
+      this.putDown();
+      if (top && !top.fly && this.on && !this.busy && !this.stone.classList.contains('is-lifted')) this.pose(top, clamp((s.x - this.homeS.x) * 0.12, -9, 9), clamp((s.y - this.homeS.y) * 0.12, -9, 9));
       const still = Math.hypot(s.vx, s.vy) < 3 && Math.hypot(g.x - s.x, g.y - s.y) < 0.5 && Math.abs(s.r) < 0.15;
       this.raf = still ? 0 : requestAnimationFrame((t) => this.tick(t));
     }
+    /* carried in the air while the prints gather, the stone touches the paper only at the very end */
+    putDown() { if (!this.busy && Math.hypot(this.homeS.x - this.s.x, this.homeS.y - this.s.y) < 14) this.stone.classList.remove('is-lifted'); }
     drawStone() { this.stone.style.transform = `translate(${this.s.x}px, ${this.s.y}px) rotate(${this.s.r}deg)`; this.stone.style.setProperty('--turn', -this.s.r + 'deg'); }
 
     checkStone() {
       const on = this.hits(this.s, this.deck);
       if (on === this.on) return;
       this.on = on;
+      if (this.busy) return;
       clearTimeout(this.timer);
       const top = this.pile[0];
       /* the draught comes only the first time; later the stone leaves the pile without any effect on it */
@@ -581,7 +602,7 @@
       if (this.stoneOn(spot)) {
         /* no free place at all: the stone makes room first */
         this.goStone(this.park(spot));
-        if (!this.calm.matches) { this.opened = true; this.whenClear(spot, () => { if (this.pile[0] === p && !p.fly) this.blow(p, click); }); return; }
+        if (!this.calm.matches) { this.opened = true; this.whenClear(spot, () => { if (this.pile[0] === p && !p.fly && !this.busy) this.blow(p, click); }); return; }
       }
       const focused = document.activeElement === p.el;
       this.opened = true;
@@ -593,7 +614,7 @@
       this.landed.push(p);
       this.raise(p);
       const to = 1 - p.side;
-      const done = () => { p.side = to; this.place(p); if (to) this.live.textContent = tr(`На обороте снимка: ${p.item.fact}`, `On the back of the photo: ${p.item.fact}`); this.say(); if (focused && !this.pile.length && this.bar.firstElementChild) this.bar.firstElementChild.focus({ preventScroll: true }); };
+      const done = () => { p.side = to; p.seen = true; this.place(p); if (to) this.live.textContent = tr(`На обороте снимка: ${p.item.fact}`, `On the back of the photo: ${p.item.fact}`); this.say(); if (focused && !this.again.hidden) this.again.focus({ preventScroll: true }); };
       this.promote(focused);
       if (this.calm.matches) { p.el.style.pointerEvents = ''; done(); return this.fade(p); }
       this.stir(from, p, 0.8);
@@ -602,37 +623,54 @@
     }
     turn(p) {
       this.raise(p);
-      const to = 1 - p.side, done = () => { p.side = to; this.place(p); if (to) this.live.textContent = tr(`На обороте снимка: ${p.item.fact}`, `On the back of the photo: ${p.item.fact}`); };
+      const to = 1 - p.side, done = () => { p.side = to; p.seen = true; this.place(p); if (to) this.live.textContent = tr(`На обороте снимка: ${p.item.fact}`, `On the back of the photo: ${p.item.fact}`); };
       if (this.calm.matches) { done(); return this.fade(p); }
       const at = { x: p.x, y: p.y, r: p.r };
       this.fly(p, at, at, this.small ? 1150 : 900, this.small ? 0.8 : 0.55, done);
     }
+    /* The stone answers at once: it lifts. The prints slide together, whatever is on the table and in the air, and the stone comes down last */
     gather() {
+      if (this.busy) return;
+      this.letGo(); this.endCurl();
+      clearTimeout(this.timer);
+      this.stopIdle && this.stopIdle();
+      this.want = null; this.captioned = false; this.known = true;
       /* the order of the new pile is known at once: the bottom print goes first, so nothing changes places at the end */
-      const next = shuffle(this.prints, (p) => p.item), list = next.slice().reverse();
-      this.goStone(this.restS);
-      this.live.textContent = tr('Снимки снова в стопке', 'The photos are back in the pile');
+      if (this.prints.every((p) => p.seen)) this.prints.forEach((p) => { p.seen = false; });
+      const rank = (p) => (p.item.first ? 0 : p.seen ? 2 : 1);
+      const next = [...this.pile, ...shuffle(this.landed, (p) => p.item)].sort((a, b) => rank(a) - rank(b));
       const finish = () => {
         this.busy = false;
         this.pile = next;
-        this.landed = []; this.top = 0; this.opened = false; this.want = null;
+        this.landed = []; this.top = 0; this.opened = false;
         this.prints.forEach((p) => { p.z = 0; p.side = 0; });
         this.prints.forEach((p) => this.place(p));
-        this.goStone(this.homeS);
-        this.stone.focus({ preventScroll: true });
+        this.live.textContent = tr('Снимки снова в стопке', 'The photos are back in the pile');
+        this.putDown();
         this.say();
       };
-      if (this.calm.matches) return finish();
+      if (this.calm.matches) { finish(); return this.goStone(this.homeS); }
       this.busy = true;
-      this.prints.forEach((p) => { if (p.hold) { Object.assign(p, { x: p.hold.x, y: p.hold.y }); this.settle(p); } });
       const run = this.run = {}, live = () => this.busy && this.run === run;
-      const wait = list.some((p) => this.hits(this.s, p)) ? 240 : 0;
-      let left = list.length;
-      list.forEach((p, i) => setTimeout(() => {
+      /* a print on its way down from the hand goes to the pile from where it is */
+      this.prints.forEach((p) => { if (p.hold) { p.hold = null; p.el.classList.remove('is-held'); } if (p.fly) p.fly.rate = 3; });
+      this.classList.remove('is-carrying');
+      const list = next.filter((p) => this.landed.includes(p) || p.side || p.fly).reverse();
+      const aside = this.hits(this.s, this.deck) || list.some((p) => this.hits(this.s, p));
+      this.stone.classList.add('is-lifted');
+      if (aside) this.goStone(this.restS, false, true);
+      const home = () => { if (live()) this.goStone(this.homeS, false, true); };
+      next.forEach((p, n) => { if (!list.includes(p)) p.el.style.zIndex = 880 - n; });
+      let left = list.length, waiting = left;
+      const go = (p) => {
         if (!live()) return;
-        p.el.style.zIndex = 800 + i;
+        if (p.fly) { p.fly.then = () => go(p); return; }
+        p.el.style.zIndex = 880 - next.indexOf(p);
+        if (!--waiting) setTimeout(home, 260);
         this.sweep(p, { x: this.cx + p.jx, y: this.cy + p.jy, r: p.jr }, p.side ? 640 : 540, () => { if (live() && !--left) finish(); });
-      }, wait + i * 60));
+      };
+      list.forEach((p, i) => setTimeout(() => go(p), (aside ? 240 : 90) + i * 60));
+      if (!left) { home(); finish(); }
       this.say();
     }
 
@@ -692,11 +730,12 @@
       p.el.style.zIndex = 800;
       const shade = this.shade.cloneNode(); this.scene.append(shade); shade.style.zIndex = 799;
       if (S) { shade.style.filter = 'blur(13px)'; shade.style.willChange = 'transform, opacity'; } /* a blur that changes every frame is too slow on phones */
-      const job = { air, shade, t0: performance.now(), side: noflip ? p.side : 1 - p.side };
+      const job = { air, shade, clock: 0, last: performance.now(), rate: 1, side: noflip ? p.side : 1 - p.side, leaving: !!seek };
       p.fly = job;
       const frame = (now) => {
         if (p.fly !== job) return;
-        const t = clamp((now - job.t0) / ms, 0, 1);
+        job.clock += Math.max(0, now - job.last) * job.rate; job.last = now; /* gather() hurries what is still in the air */
+        const t = clamp(job.clock / ms, 0, 1);
         /* the stone was put where the print is heading: steer to another place while still in the air */
         if (seek) {
           if (t < 0.8 && this.stoneOn(p.spot)) p.spot = this.pick(p) || p.spot;
@@ -730,10 +769,13 @@
         if (!S) shade.style.filter = `blur(${5 + hgt * 20}px)`;
         shade.style.opacity = Math.min(1, t * 7, (1 - t) * 7) * (0.5 - Math.min(0.28, hgt * 0.2));
         if (!felt && t > 0.84 && !noflip) { felt = true; this.stir({ x, y }, p, seek ? 1 : 0.6); }
-        if (t < 1) requestAnimationFrame(frame); else { this.endFly(p); done(); }
+        if (t < 1) requestAnimationFrame(frame); else {
+          this.endFly(p);
+          if (!job.then) return done();
+          Object.assign(p, b); this.face(p); this.pose(p); job.then();
+        }
       };
-      job.done = done;
-      frame(job.t0);
+      frame(job.last);
     }
     endFly(p) {
       if (p.fly.anims) p.fly.anims.forEach((a) => a.cancel()); else p.fly.air.remove();
@@ -743,17 +785,14 @@
     }
 
     say() {
-      const n = this.pile.length, flying = this.prints.some((p) => p.fly);
-      this.stone.setAttribute('aria-label', this.on ? tr('Камень на стопке снимков. Сдвинуть', 'Stone on the pile of photos. Move it') : tr('Камень на столе. Вернуть на стопку', 'Stone on the table. Put it back on the pile'));
-      this.bar.textContent = '';
+      const n = this.pile.length;
+      this.stone.setAttribute('aria-label', this.on && n ? tr('Камень на стопке снимков. Сдвинуть', 'Stone on the pile of photos. Move it') : tr('Собрать снимки', 'Gather the photos'));
       this.bar.style.top = (!this.opened ? this.cy + this.h * 0.5 + 72 : this.H) + 'px';
-      if (!n && !flying && !this.busy) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.textContent = tr('Собрать снимки', 'Gather the photos'); b.onclick = () => this.gather();
-        this.bar.append(b);
-        return;
-      }
-      this.bar.textContent = this.busy || !n ? '' : !this.opened ? !this.captioned ? '' : (this.touch.matches ? tr('Нажмите на камень', 'Tap the stone') : tr('Сдвиньте камень', 'Move the stone')) : this.landed.length === 1 ? tr('Нажмите на стопку, чтобы перевернуть следующий снимок', 'Click the pile to turn over the next photo') : '';
+      /* every print is out: the button waits on the empty place of the pile */
+      const over = !n && !this.busy && !this.prints.some((p) => p.fly && p.fly.leaving);
+      if (over && this.again.hidden && !this.calm.matches) this.again.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease' });
+      this.again.hidden = !over;
+      this.bar.textContent = this.busy || !n ? '' : this.opened || !this.captioned ? '' : (this.touch.matches ? tr('Нажмите на камень', 'Tap the stone') : tr('Сдвиньте камень', 'Move the stone'));
     }
   }
   if (!customElements.get('photo-stone')) customElements.define('photo-stone', PhotoStone);
