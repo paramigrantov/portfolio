@@ -81,8 +81,8 @@
 .st-head { padding-bottom:48px !important; }
 .st-wrap { max-width:1360px; margin:0 auto; padding:0 40px 56px; }
 .st { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:24px 64px; }
-.st li { display:flex; flex-direction:column; gap:8px; padding-top:16px; border-top:1px solid rgba(16,16,20,0.2); color:#6f6f7d; }
-.st .on { color:#101014; border-top-color:#101014; box-shadow:inset 0 1px 0 #101014; }
+.st li { display:flex; flex-direction:column; gap:8px; padding-top:16px; border-top:1px solid rgba(16,16,20,0.12); color:#6f6f7d; }
+.st .on { color:#101014; }
 .st-n { font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; }
 .st-t { font-size:28px; line-height:1.15; letter-spacing:-0.03em; max-width:16ch; }
 .st-c { font-size:16px; line-height:1.45; max-width:24ch; }
@@ -98,3 +98,8 @@
 .lightbox.is-small img { cursor: zoom-in; }
 .lightbox.is-big img { cursor: zoom-out; }
 @media (max-width: 640px) { .lightbox-close { margin: 8px 12px 0; } .lightbox-area { padding: 8px 12px 12px; } }
+/* The same strip with words in place of numbers; .w2 takes half of the page */
+.st .w2 { grid-column: span 2; }
+.st .w2 .st-t { max-width: 24ch; }
+.st .w2 .st-c { max-width: 44ch; }
+@media (max-width: 640px) { .st .w2 { grid-column: auto; } .st-w li { display: flex; gap: 6px; } }
