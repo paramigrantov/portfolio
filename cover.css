@@ -3,14 +3,12 @@
 .cover:focus-visible { outline: 3px solid #5b53d6; outline-offset: 4px; }
 .cover::before { content: ''; position: absolute; inset: 0; background: url('assets/noise.svg') 0 0 / 240px 240px; opacity: 0.8; mix-blend-mode: soft-light; pointer-events: none; }
 .cover::after { content: ''; position: absolute; inset: 0; background: url('assets/noise.svg') 0 0 / 180px 180px; opacity: 0.3; mix-blend-mode: multiply; pointer-events: none; z-index: 0; }
-.cover-a { background: radial-gradient(60% 90% at 24% 8%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 88% 92%, rgba(190,200,240,0.7), rgba(190,200,240,0) 72%), linear-gradient(118deg, #dcd9f6 0%, #f0eefc 38%, #d3dbf4 70%, #e9e6f9 100%); }
-.cover-b { background: radial-gradient(60% 90% at 78% 6%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 10% 94%, rgba(205,196,238,0.7), rgba(205,196,238,0) 72%), linear-gradient(242deg, #dde2f6 0%, #f1f0fb 38%, #dad6f2 70%, #e8eaf9 100%); }
-.cover-c { background: radial-gradient(60% 90% at 24% 8%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 88% 92%, rgba(190,200,240,0.7), rgba(190,200,240,0) 72%), linear-gradient(118deg, #dcd9f6 0%, #f0eefc 38%, #d3dbf4 70%, #e9e6f9 100%); }
+.cover-a { --shade: 71,60,28; background: radial-gradient(60% 90% at 24% 8%, rgba(255,255,255,0.8), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 88% 92%, rgba(227,208,174,0.75), rgba(227,208,174,0) 72%), linear-gradient(118deg, #e9dfc2 0%, #f4f0e3 38%, #eadabf 70%, #eee8d3 100%); }
+.cover-b { --shade: 46,68,43; background: radial-gradient(60% 90% at 78% 8%, rgba(255,255,255,0.8), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 10% 92%, rgba(205,216,186,0.75), rgba(205,216,186,0) 72%), linear-gradient(242deg, #d3e6d1 0%, #ebf3e9 38%, #d7e1c8 70%, #dfecde 100%); }
+.cover-c { --shade: 40,63,87; background: radial-gradient(60% 90% at 24% 8%, rgba(255,255,255,0.8), rgba(255,255,255,0) 70%), radial-gradient(50% 80% at 88% 92%, rgba(188,215,235,0.75), rgba(188,215,235,0) 72%), linear-gradient(118deg, #d0e2f5 0%, #e9f1fa 38%, #cae0f0 70%, #dde9f7 100%); }
 .cover .stage { position: absolute; z-index: 1; top: 0; bottom: 0; left: 50%; width: min(100%, 1680px); transform: translateX(-50%); }
-.cover img { position: absolute; display: block; height: auto; border-radius: clamp(8px, 1vw, 16px); }
-.cover-a img { box-shadow: 0 0 0 1px rgba(58,52,120,0.06), 0 24px 60px rgba(58,52,120,0.18); }
-.cover-b img { box-shadow: 0 0 0 1px rgba(58,52,120,0.06), 0 24px 60px rgba(58,52,120,0.18); }
-.cover-c img { box-shadow: 0 0 0 1px rgba(58,52,120,0.06), 0 24px 60px rgba(58,52,120,0.18); }
+/* each case has its own colour, picked to go with the amethyst: sand, sage, grey blue. Same colours in next-case.css; --shade is the shadow in the tone of the background */
+.cover img { box-shadow: 0 0 0 1px rgba(var(--shade),0.07), 0 24px 60px rgba(var(--shade),0.2); position: absolute; display: block; height: auto; border-radius: clamp(8px, 1vw, 16px); }
 .cover-a .s1 { width: 58%; left: 3%; top: 19%; }
 .cover-a .s2 { width: 58%; right: 3%; top: 19%; }
 .cover-a .s3 { width: 28%; left: 33%; top: 10%; }
@@ -31,7 +29,7 @@
   .cover:hover .stage::before { opacity: 1; }
   .cover:hover .s1, .cover-a:hover .s2 { transform: translateY(-4px); }
   .cover-b:hover .s2, .cover-c:hover .s2 { transform: translateY(-8px); }
-  .cover:hover .s3 { transform: translateY(-12px); box-shadow: 0 0 0 1px rgba(58,52,120,0.06), 0 36px 72px rgba(58,52,120,0.26); }
+  .cover:hover .s3 { transform: translateY(-12px); box-shadow: 0 0 0 1px rgba(var(--shade),0.06), 0 36px 72px rgba(var(--shade),0.26); }
 }
 @media (max-width: 640px) {
   /* every screen fits the width of the phone */
