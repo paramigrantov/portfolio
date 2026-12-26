@@ -45,7 +45,7 @@
       this.stone = document.createElement('button');
       this.stone.type = 'button';
       this.stone.className = 'ps-stone';
-      this.stone.innerHTML = '<img src="' + BASE + 'assets/about/stone-shadow.webp" alt=""><img src="' + BASE + 'assets/about/stone.webp" alt=""><span class="ps-hit"></span>';
+      this.stone.innerHTML = '<img src="' + BASE + 'assets/about/pebble-shadow.webp" alt=""><img src="' + BASE + 'assets/about/pebble.webp" alt=""><span class="ps-hit"></span>';
       this.scene.append(this.stone);
       this.bar = div('ps-bar', this);
       this.live = div('ps-live', this);
@@ -84,7 +84,7 @@
       this.W = W;
       const small = this.small = W < 760, w = small ? Math.min(196, W * 0.54) : clamp(W * 0.185, 176, 236), h = w * 1.25;
       this.w = w; this.h = h;
-      const st = small ? w * 1.5 : w * 1.72;
+      const st = small ? w * 1.02 : w * 1.12;
       this.style.setProperty('--w', w + 'px'); this.style.setProperty('--h', h + 'px'); this.style.setProperty('--stone', st + 'px');
       /* <photo-stone axis>: on wide screens the pile starts on the page's middle axis (two equal columns, 64px gap) */
       const axis = !small && this.hasAttribute('axis') && matchMedia('(min-width: 1025px)').matches ? W / 2 + 32 : 0;
@@ -284,7 +284,7 @@
       const still = Math.hypot(s.vx, s.vy) < 3 && Math.hypot(g.x - s.x, g.y - s.y) < 0.5 && Math.abs(s.r) < 0.15;
       this.raf = still ? 0 : requestAnimationFrame((t) => this.tick(t));
     }
-    drawStone() { this.stone.style.transform = `translate(${this.s.x}px, ${this.s.y}px) rotate(${this.s.r}deg)`; }
+    drawStone() { this.stone.style.transform = `translate(${this.s.x}px, ${this.s.y}px) rotate(${this.s.r}deg)`; this.stone.style.setProperty('--turn', -this.s.r + 'deg'); }
 
     checkStone() {
       const on = this.hits(this.s, this.deck);

@@ -9,7 +9,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Катя Палу: портфолио">
 <meta property="og:description" content="Senior Product Designer, 6 лет опыта. Проектирую B2B-сервисы и внутренние системы, где много ролей, статусов и ручных операций">
-<meta property="og:image" content="https://ru.katepalu.com/assets/share/home-ru.jpg?v=b0e558">
+<meta property="og:image" content="https://ru.katepalu.com/assets/share/home-ru.jpg?v=783752">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,14 +18,15 @@
 <link rel="alternate" hreflang="en" href="https://katepalu.com/">
 <link rel="alternate" hreflang="ru" href="https://ru.katepalu.com/">
 <link rel="alternate" hreflang="x-default" href="https://katepalu.com/">
-<link rel="icon" type="image/png" href="assets/share/icon-64.png?v=96a8c2">
-<link rel="apple-touch-icon" href="assets/share/icon-180.png?v=419048">
+<link rel="icon" type="image/png" href="assets/share/icon-64.png?v=e931e1">
+<link rel="apple-touch-icon" href="assets/share/icon-180.png?v=a13b76">
 <link rel="preload" href="fonts/ProdigySans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Onest-Cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="logo.css">
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="cover.css">
 <link rel="stylesheet" href="hints.css">
+<link rel="stylesheet" href="stones.css">
 <link rel="stylesheet" href="about-stone.css">
 <link rel="stylesheet" href="fonts-ru.css">
 <link rel="stylesheet" href="site.css">
@@ -58,6 +59,7 @@
 <script defer src="header.js"></script>
 <script defer src="anchors.js"></script>
 <script defer src="hints.js"></script>
+<script defer src="stones.js"></script>
 <script defer src="about-stone.js"></script>
 <script defer src="footer.js"></script>
 <script>(function () {
@@ -100,7 +102,10 @@
 
   <section id="top" data-pad style="padding:96px 40px; max-width:1360px; margin:0 auto">
     <div data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start">
-      <h1 data-reveal style="margin:min(0px, calc((40px - clamp(34px, 3.4vw, 48px)) * 0.75)) 0 0; font-size:clamp(34px, 3.4vw, 48px); font-weight:400; line-height:1.16; letter-spacing:-0.03em; text-wrap:balance">Проектирую продукты, которые упрощают сложную работу</h1>
+      <div>
+        <h1 data-reveal style="margin:min(0px, calc((40px - clamp(34px, 3.4vw, 48px)) * 0.75)) 0 0; font-size:clamp(34px, 3.4vw, 48px); font-weight:400; line-height:1.16; letter-spacing:-0.03em; text-wrap:balance">Проектирую продукты, которые упрощают сложную работу</h1>
+        <falling-stones scene="hero"></falling-stones>
+      </div>
       <div data-reveal style="display:flex; flex-direction:column; gap:20px; padding-top:calc(clamp(34px, 3.4vw, 48px) * 0.28 - 7px)">
         <p style="margin:0; font-size:16px; line-height:1.5; max-width:58ch; color:#101014">Senior Product Designer, 6&nbsp;лет опыта. Работаю с&nbsp;<span style="white-space:nowrap">B2B-сервисами</span> и&nbsp;внутренними системами, где много ролей, статусов и&nbsp;ручных операций.</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px">
@@ -262,7 +267,10 @@
   <footer id="contact" class="ft">
     <div class="ft-in">
       <div class="ft-row">
-        <h2 data-read="Дошли: конец страницы">Буду рада поработать вместе</h2>
+        <div>
+          <h2 data-read="Дошли: конец страницы">Буду рада поработать вместе</h2>
+          <falling-stones scene="lean"></falling-stones>
+        </div>
         <div>
           <p class="ft-lead">Ищу роль Senior Product Designer в&nbsp;распределённой продуктовой команде</p>
           <ul class="ft-list">

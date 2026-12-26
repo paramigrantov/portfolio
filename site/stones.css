@@ -1,0 +1,16 @@
+/* Stones on the first screen and in the footer. The block is as wide as the stones; soft shadows run a little past it */
+falling-stones { display: block; position: relative; margin-top: 36px; pointer-events: none; user-select: none; }
+falling-stones[scene="hero"] { --k: 1; width: calc(240px * var(--k)); height: calc(94px * var(--k)); }
+falling-stones[scene="lean"] { --k: 1.15; width: calc(122px * var(--k)); height: calc(89px * var(--k)); }
+falling-stones > div { position: absolute; transform-origin: 0 0; scale: var(--k); }
+falling-stones[scene="hero"] > div { left: calc(-16px * var(--k)); bottom: calc(-18px * var(--k)); width: 320px; height: 110px; transform-origin: 0 100%; }
+falling-stones[scene="lean"] > div { left: calc(-18px * var(--k)); bottom: calc(-16px * var(--k)); width: 220px; height: 124px; transform-origin: 0 100%; }
+falling-stones img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+falling-stones :is([data-l*="-ground-"], [data-l*="-foot-"]):not([data-l$="-0"]) { opacity: 0; }
+/* turning points: the foot of each stone; in the footer, the middle of its mass */
+falling-stones [data-l="hero-1"] { transform-origin: 65px 91px; }
+falling-stones [data-l="hero-2"] { transform-origin: 158px 91px; }
+falling-stones [data-l="hero-3"] { transform-origin: 229px 91px; }
+falling-stones [data-l="a"], falling-stones [data-l="a-shade"] { transform-origin: 48.13px 73.78px; }
+falling-stones [data-l="b"], falling-stones [data-l="b-shade"] { transform-origin: 110.3px 62.24px; }
+@media (max-width: 760px) { falling-stones[scene="hero"] { --k: .75; } falling-stones[scene="lean"] { --k: 1; } }
