@@ -306,6 +306,12 @@
       el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' && !this.busy) { off(); on = which(); on.classList.add('is-press'); } });
       for (const n of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(n, off);
     }
+    /* The button can be let go outside the thing, before it is captured: the whole window listens for that.
+       A release can also get lost (a context menu, a system shortcut): then the next move comes with no button pressed and ends the drag */
+    onRelease(up) {
+      const kinds = ['pointerup', 'pointercancel'], once = (e) => { kinds.forEach((k) => window.removeEventListener(k, once, true)); up(e); };
+      kinds.forEach((k) => window.addEventListener(k, once, true));
+    }
     /* moving paper pushes air: the prints around it stir and lie down again, the nearer the more */
     stir(at, but, power) {
       if (!this.small || this.calm.matches) return;
@@ -335,10 +341,12 @@
       st.addEventListener('pointerdown', (e) => {
         if (e.button || e.pointerType === 'touch' || this.busy) return;
         d = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: this.s.x, sy: this.s.y, moved: false };
+        this.onRelease(up);
         try { st.setPointerCapture(e.pointerId); } catch (_) {}
       });
       st.addEventListener('pointermove', (e) => {
         if (!d || e.pointerId !== d.id) return;
+        if (!(e.buttons & 1)) return up(e);
         const dx = e.clientX - d.x, dy = e.clientY - d.y;
         if (!d.moved && Math.hypot(dx, dy) < 6) return;
         d.moved = true;
@@ -359,13 +367,11 @@
             const a = this.deck, q = { ...this.target }, l = Math.hypot(q.x - a.x, q.y - a.y) || 1, ux = (q.x - a.x) / l, uy = (q.y - a.y) / l;
             for (let i = 0; i < 80 && this.hits(q, a); i++) { q.x += ux * 6; q.y += uy * 6; }
             const inside = q.x > this.w * 0.3 && q.x < this.W - this.w * 0.3 && q.y > this.w * 0.2 && q.y < this.H - this.w * 0.5;
-            this.goStone(inside ? q : this.restS);
+            this.goStone(inside ? q : this.park(a));
           }
         }
         setTimeout(() => { this.dragged = false; }, 0);
       };
-      st.addEventListener('pointerup', up);
-      st.addEventListener('pointercancel', up);
       st.addEventListener('click', () => { if (!this.dragged) this.press(); });
       st.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); }); /* a held key is one press */
     }
@@ -374,12 +380,14 @@
       const now = performance.now();
       if (this.busy || now - (this.lastPress || -1e9) < 600) return;
       this.lastPress = now;
-      if (this.pile.length && this.hits(this.target || this.s, this.deck)) this.goStone(this.restS); else this.gather();
+      if (this.pile.length && this.hits(this.target || this.s, this.deck)) this.goStone(this.park(this.deck)); else this.gather();
     }
     /* does the stone at q cover any part of a print at a? (ellipse against rectangle, with a small margin) */
     hits(q, a) {
-      const hx = this.w * 0.54, hy = this.h * 0.53, x = q.x + this.st * 0.01, y = q.y + this.st * 0.01;
-      const dx = Math.max(0, Math.abs(x - a.x) - hx), dy = Math.max(0, Math.abs(y - a.y) - hy);
+      /* the pile is a little wider than one print; a single print is taken with its turn */
+      const pile = a.r === undefined, hx = pile ? this.w * 0.54 : this.w * 0.5 + 6, hy = pile ? this.h * 0.53 : this.h * 0.5 + 6;
+      const t = -(a.r || 0) * Math.PI / 180, ox = q.x + this.st * 0.01 - a.x, oy = q.y + this.st * 0.01 - a.y;
+      const dx = Math.max(0, Math.abs(ox * Math.cos(t) - oy * Math.sin(t)) - hx), dy = Math.max(0, Math.abs(ox * Math.sin(t) + oy * Math.cos(t)) - hy);
       return Math.hypot(dx / (this.st * 0.26), dy / (this.st * 0.212)) < 1;
     }
     stoneOn(a) { return this.hits(this.s, a) || (!!this.target && this.hits(this.target, a)); }
@@ -400,16 +408,22 @@
       }
       return best;
     }
-    /* where the stone goes to clear a print: its usual resting place, else the nearest free one */
+    /* where the stone goes by itself to clear a: its usual resting place, else the nearest one, with no print under it if there is such a place */
     park(a) {
-      if (!this.hits(this.restS, a)) return this.restS;
-      let best = this.restS, cost = 1e9;
-      for (let i = 0; i <= 10; i++) for (let j = 0; j <= 8; j++) {
-        const q = { x: lerp(this.w * 0.45, this.W - this.w * 0.45, i / 10), y: lerp(this.w * 0.4, this.H - this.w * 0.62, j / 8) };
-        const d = Math.hypot(q.x - this.s.x, q.y - this.s.y);
-        if (d < cost && !this.hits(q, a) && !this.hits(q, this.deck)) { cost = d; best = q; }
+      const clear = (q) => !this.hits(q, a) && !(this.pile.length && this.hits(q, this.deck));
+      const empty = (q) => clear(q) && !this.landed.some((p) => this.hits(q, p.hold || p.spot || p));
+      if (empty(this.restS)) return this.restS;
+      let best = null, cost = 1e9;
+      for (const fits of [empty, clear]) {
+        for (let i = 0; i <= 20; i++) for (let j = 0; j <= 14; j++) {
+          const q = { x: lerp(this.w * 0.45, this.W - this.w * 0.45, i / 20), y: lerp(this.w * 0.4, this.H - this.w * 0.45, j / 14) };
+          const d = Math.hypot(q.x - this.s.x, q.y - this.s.y);
+          if (d < cost && fits(q)) { cost = d; best = q; }
+        }
+        if (best) return best;
+        if (fits(this.restS)) return this.restS;
       }
-      return best;
+      return this.restS;
     }
     over(q) { return Math.abs(q.x - this.cx) < this.w * 0.62 && Math.abs(q.y - this.cy) < this.h * 0.6; }
 
@@ -474,14 +488,16 @@
       let d = null, dragged = false;
       this.pressable(el, () => (this.pile.includes(own) ? this.pile[0] : own).el);
       el.addEventListener('pointerdown', (e) => {
+        dragged = false;
         /* the edge of a lower print belongs to the pile, so the top one is taken */
         const p = this.pile.includes(own) ? this.pile[0] : own;
         if (e.button || e.pointerType === 'touch' || this.busy || p.fly) return;
         d = { id: e.pointerId, p, x: e.clientX, y: e.clientY, px: p.x, py: p.y, hold: null };
-        dragged = false;
+        this.onRelease(up);
       });
       el.addEventListener('pointermove', (e) => {
         if (!d || e.pointerId !== d.id) return;
+        if (!(e.buttons & 1)) return up(e);
         const dx = e.clientX - d.x, dy = e.clientY - d.y;
         if (!d.hold) {
           if (Math.hypot(dx, dy) < 6 || d.p.fly || this.busy) return;
@@ -499,8 +515,6 @@
         if (d.hold && d.p.hold === d.hold) this.drop(d.p);
         d = null;
       };
-      el.addEventListener('pointerup', up);
-      el.addEventListener('pointercancel', up);
       el.addEventListener('click', () => {
         if (dragged) { dragged = false; return; }
         this.tap(this.pile.includes(own) ? this.pile[0] : own);
@@ -574,7 +588,7 @@
           for (let i = 0; i <= 24; i++) for (let j = 0; j <= 14; j++) {
             const a = { x: lerp(this.w * 0.45, this.W - this.w * 0.45, i / 24), y: lerp(this.h * 0.5, this.H - this.h * 0.45, j / 14) };
             const v = Math.hypot(a.x - h.x, a.y - h.y);
-            if (v < cost && !this.stoneOn(a) && !(this.pile.length && this.over(a))) { cost = v; best = a; }
+            if (v < cost && !this.stoneOn({ ...a, r: h.r }) && !(this.pile.length && this.over(a))) { cost = v; best = a; }
           }
           if (best) Object.assign(h, best); else this.goStone(this.park(h));
         }
@@ -590,7 +604,7 @@
       const go = () => { if (p.fly || this.busy) return; if (this.pile[0] === p) { const now = performance.now(); if (now - (this.lastBlow || 0) > 300) this.blow(p, true); } else if (this.landed.includes(p)) this.turn(p); };
       if (!this.stoneOn(p)) return go();
       const first = !this.opened && this.pile[0] === p;
-      this.want = p;
+      this.want = first ? null : p;
       this.goStone(this.park(p));
       if (first) return;
       if (this.calm.matches) return go();
