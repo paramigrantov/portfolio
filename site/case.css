@@ -67,6 +67,27 @@
 .pair p { margin: 0; font-size: 16px; line-height: 1.5; }
 .pair .k { font-family: 'Fragment Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6f6f7d; margin-bottom: 6px; }
 @media (max-width: 640px) { .pair { grid-template-columns: 1fr; gap: 12px; } }
+/* On a phone the pairs and the three numbers keep to the left edge of the page */
+@media (max-width:640px) {
+  .pairs { border-radius:0; }
+  .pair { padding:20px 0; }
+  .pair:first-child { padding-top:0; }
+  .pair:last-child { padding-bottom:0; }
+  [data-grid="pair"] > div { padding:20px 0 !important; }
+  [data-grid="pair"] > div:first-child { padding-top:0 !important; }
+  [data-grid="pair"] > div:last-child { padding-bottom:0 !important; }
+}
+/* The turning point of a case: its steps across the whole page, one of them dark. Once per case */
+.st-head { padding-bottom:48px !important; }
+.st-wrap { max-width:1360px; margin:0 auto; padding:0 40px 56px; }
+.st { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:24px 64px; }
+.st li { display:flex; flex-direction:column; gap:8px; padding-top:16px; border-top:1px solid rgba(16,16,20,0.2); color:#6f6f7d; }
+.st .on { color:#101014; border-top-color:#101014; box-shadow:inset 0 1px 0 #101014; }
+.st-n { font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; }
+.st-t { font-size:28px; line-height:1.15; letter-spacing:-0.03em; max-width:16ch; }
+.st-c { font-size:16px; line-height:1.45; max-width:24ch; }
+@media (max-width:1024px) { .st { grid-template-columns:1fr 1fr; } .st-gap { display:none; } .st-wrap { padding-left:24px; padding-right:24px; } }
+@media (max-width:640px) { .st { grid-template-columns:1fr; gap:16px; } .st li { display:grid; grid-template-columns:24px 1fr; align-items:baseline; gap:4px 8px; padding-top:12px; } .st-t { font-size:22px; max-width:none; } .st-c { grid-column:2; } .st-wrap { padding-left:20px; padding-right:20px; } }
 /* Enlarged picture (zoom.js). The close button has a row of its own, so it never covers the picture */
 .lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: rgba(10,10,14,0.92); cursor: zoom-out; }
 .lightbox-close { flex: none; align-self: flex-end; width: 44px; height: 44px; margin: 12px 24px 0; padding: 0; border: none; border-radius: 50%; background: rgba(60,60,70,0.9); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
