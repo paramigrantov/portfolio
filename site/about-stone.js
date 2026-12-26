@@ -8,6 +8,7 @@
    A print never lands under the stone: it takes a free place, and if there is none the stone moves aside.
    The stone gives a little under the cursor (about-stone.css). The caption comes only if nobody touches the pile for CAPTION_AFTER ms
    while it is in view; with reduced motion it is there from the start.
+   Before that the pile itself invites: see awaitHint(). It needs in-view.js.
    To put real photos in: edit ITEMS. photo = path to the picture (640 x 815), alt = what is on it, fact = the line on the back, first = always on top of the pile (the rest are shuffled). */
 (() => {
   const BASE = new URL('.', document.currentScript.src).href;
@@ -26,6 +27,8 @@
     { photo: BASE + 'assets/about/diving.webp', alt: tr('Два дайвера у рифа', 'Two divers by a reef'), fact: tr('Я сертифицированный дайвер, хехе', 'I’m a certified diver, hehe') },
   ];
   const CAPTION_AFTER = 5000;
+  /* the invitation: its length, ms */
+  const HINT = { ms: 2600 };
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const inOut = (t) => t * t * (3 - 2 * t);
@@ -58,9 +61,9 @@
       this.ro = new ResizeObserver(() => this.layout());
       this.ro.observe(this);
       this.layout();
-      this.awaitCaption();
+      this.awaitHint();
     }
-    disconnectedCallback() { this.io && this.io.disconnect(); clearTimeout(this.captionTimer); this.ro && this.ro.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.timer); }
+    disconnectedCallback() { this.stopIdle && this.stopIdle(); this.unwait && this.unwait(); this.endCurl(); clearTimeout(this.captionTimer); this.ro && this.ro.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.timer); }
 
     makePrint(item, i) {
       const el = document.createElement('button');
@@ -82,6 +85,7 @@
       const W = this.clientWidth;
       if (!W || W === this.W) return;
       this.W = W;
+      this.endCurl();
       const small = this.small = W < 760, w = small ? Math.min(196, W * 0.54) : clamp(W * 0.185, 176, 236), h = w * 1.25;
       this.w = w; this.h = h;
       const st = small ? w * 1.02 : w * 1.12;
@@ -114,20 +118,154 @@
       this.say();
     }
 
+    /* the caption is only a safety net: it comes when the pile is in view and nobody has done anything for CAPTION_AFTER:
+       no scrolling, no pointer, no keys. Any movement starts the count again */
     awaitCaption() {
-      if (this.calm.matches) return this.showCaption();
-      this.io = new IntersectionObserver((list) => {
-        clearTimeout(this.captionTimer);
-        if (list[list.length - 1].intersectionRatio >= 0.85) this.captionTimer = setTimeout(() => this.showCaption(), CAPTION_AFTER);
-      }, { threshold: [0, 0.85] });
-      this.io.observe(this.pile[0].el);
+      const kinds = ['scroll', 'wheel', 'pointermove', 'pointerdown', 'keydown'], opts = { passive: true, capture: true };
+      const seen = () => { const r = this.pile[0] ? this.pile[0].el.getBoundingClientRect() : this.getBoundingClientRect(); return document.visibilityState === 'visible' && Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) >= r.height * 0.75; };
+      const count = () => { clearTimeout(this.captionTimer); this.captionTimer = setTimeout(() => { if (this.opened || seen()) this.showCaption(); }, CAPTION_AFTER); };
+      this.stopIdle = () => { clearTimeout(this.captionTimer); kinds.forEach((k) => window.removeEventListener(k, count, opts)); };
+      kinds.forEach((k) => window.addEventListener(k, count, opts));
+      count();
     }
     showCaption() {
-      this.io && this.io.disconnect();
+      this.stopIdle && this.stopIdle();
       if (this.opened) return;
       this.captioned = true;
       this.say();
       if (!this.calm.matches) this.bar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease' });
+    }
+
+    /* ---- the invitation ----
+       Once, when the pile is well in view, a draught lifts the free corner of the top print: the handwriting on the back shows for a moment.
+       The stone holds the print, so the tug rocks it a little: it is loose and can be moved. Then the corner lies down again.
+       With reduced motion nothing moves, only the caption comes after a while */
+    awaitHint() {
+      if (this.closest('x-dc')) return;
+      if (!window.whenSettled) return this.showCaption();
+      const top = this.pile[0];
+      if (this.calm.matches) { this.unwait = whenSettled(top.el, () => {}, () => this.awaitCaption()); return; }
+      /* the picture and the handwriting are needed for the curl: without them the pile just lies there */
+      const photo = new Image(), font = document.fonts ? document.fonts.load('24px "Bad Script"', top.item.fact) : null;
+      photo.src = top.item.photo;
+      this.unwait = whenSettled(top.el, () => Promise.all([photo.decode(), font]).catch(() => {}), () => { if (photo.naturalWidth) this.hint(photo); this.captionTimer = setTimeout(() => this.awaitCaption(), HINT.ms); });
+    }
+    hint(photo) {
+      if (this.opened || !this.on || this.target || this.busy || !this.draught(photo)) return;
+      const [shadow, body] = this.stone.querySelectorAll('img'), N = 40;
+      /* the tug comes when the corner is almost up; the rocking dies out by itself */
+      const at = (t) => { const q = t - 0.24; return q < 0 ? [0, 0] : [Math.exp(-q * 5.2) * Math.sin(q * 25), Math.exp(-q * 4.4) * Math.sin(Math.min(q * 25, Math.PI * 1.02) )]; };
+      const way = Array.from({ length: N + 1 }, (_, i) => at(i / N));
+      this.nudge = [
+        body.animate(way.map(([rock, pull]) => ({ transform: `translate(${pull * 4 + rock * 1.4}px, ${-pull * 3}px) rotate(${rock * 5.2}deg)` })), HINT.ms),
+        shadow.animate(way.map(([rock, pull]) => ({ transform: `translate(${pull * 4 + rock * 2.4}px, ${-pull * 3 + rock * 0.8}px)` })), HINT.ms),
+      ];
+    }
+    /* both sides of a print as flat pictures for the curl; they repeat .ps-front and .ps-back */
+    sides(p, photo) {
+      const w = this.w, h = this.h, k = 2;
+      const sheet = (paint) => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.scale(c.width / w, c.height / h); paint(g); return c; };
+      const front = sheet((g) => {
+        g.fillStyle = '#fdfcf9'; g.fillRect(0, 0, w, h);
+        const bw = w - 22, bh = h - 22, z = Math.max(bw / photo.naturalWidth, bh / photo.naturalHeight), sw = bw / z, sh = bh / z;
+        g.drawImage(photo, (photo.naturalWidth - sw) / 2, (photo.naturalHeight - sh) / 2, sw, sh, 11, 11, bw, bh);
+        const a = 118 * Math.PI / 180, x = Math.sin(a), y = -Math.cos(a), l = (Math.abs(w * x) + Math.abs(h * y)) / 2;
+        const shine = g.createLinearGradient(w / 2 - x * l, h / 2 - y * l, w / 2 + x * l, h / 2 + y * l);
+        for (const [at, o] of [[0, 0.34], [0.34, 0], [0.7, 0], [1, 0.14]]) shine.addColorStop(at, `rgba(255,255,255,${o})`);
+        g.fillStyle = shine; g.fillRect(0, 0, w, h);
+      });
+      const back = sheet((g) => {
+        g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, w, h);
+        const size = w * 0.108, step = size * 1.42;
+        g.font = `${size}px "Bad Script", cursive`; g.fillStyle = '#2c356f'; g.textBaseline = 'alphabetic';
+        g.translate(w / 2, h / 2); g.rotate(-3 * Math.PI / 180); g.translate(-w / 2, -h / 2);
+        let line = '', y = 26 + step * 0.72;
+        for (const word of p.item.fact.split(' ')) {
+          const next = line ? line + ' ' + word : word;
+          if (line && g.measureText(next).width > w - 40) { g.fillText(line, 20, y); y += step; line = word; } else line = next;
+        }
+        g.fillText(line, 20, y);
+      });
+      return { front, back, k };
+    }
+    /* The corner bends over a curve that tightens and lets go: the paper is drawn in thin slices across the lift, each a little steeper
+       than the one before. The rest of the print stays the usual flat element with the corner clipped away */
+    draught(photo) {
+      const p = this.pile[0], w = this.w, h = this.h;
+      if (!p || p.fly || p.hold || p.side || this.curl) return false;
+      const { front, back, k } = this.sides(p, photo), N = 48, PAD = 36, X0 = w * 0.22, Y1 = h * 0.8; /* only the part of the print that the corner can reach is drawn */
+      const a = 50 * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), D = w * 0.53, sw = D / N;
+      const ox = w - ca * D, oy = sa * D; /* the fold line runs through this point, square to the lift */
+      const far = (n, m) => `${ox + sa * n - ca * m}px ${oy + ca * n + sa * m}px`;
+      p.flat.style.clipPath = `polygon(${far(-900, -0.6)}, ${far(900, -0.6)}, ${far(900, 1500)}, ${far(-900, 1500)})`;
+      const air = document.createElement('canvas'), g = air.getContext('2d');
+      air.className = 'ps-curl';
+      air.width = Math.round((w - X0 + PAD) * k); air.height = Math.round((Y1 + PAD) * k);
+      air.style.cssText = `left:${X0}px;top:${-PAD}px;width:${air.width / k}px;height:${air.height / k}px`;
+      p.el.append(air);
+      p.el.classList.add('is-curling');
+      const job = this.curl = { p, air, t0: performance.now(), free: 0 };
+      const draw = job.draw = (t, ease = 1) => {
+        /* lifts, flutters against the stone's weight, lies down */
+        const env = (t < 0.36 ? inOut(t / 0.36) : t < 0.58 ? 1 : 1 - inOut((t - 0.58) / 0.42)) * ease;
+        const bend = (158 + Math.sin((t - 0.4) * 34) * 9 * clamp((t - 0.3) * 6, 0, 1)) * env * Math.PI / 180;
+        const at = []; let x = 0, z = 0;
+        for (let i = 0; i < N; i++) { const an = bend * Math.min(1, (i + 0.5) / N / 0.56); at.push([x, z, an]); x += Math.cos(an) * sw; z += Math.sin(an) * sw; }
+        at.push([x, z, bend]);
+        g.setTransform(k, 0, 0, k, 0, 0);
+        g.clearRect(0, 0, air.width, air.height);
+        g.translate(ox - X0, PAD + oy); g.rotate(-a); /* now x goes along the lift, y along the fold */
+        /* the shadow of the lifted paper falls to the lower right, like all the others */
+        if (env > 0.01) {
+          const cast = (from, clip) => {
+            g.save();
+            if (clip) { g.beginPath(); g.rect(0, -h * 2, D * 3, h * 4); g.clip(); }
+            g.shadowColor = `rgba(40,36,62,${0.5 * Math.min(1, env * 2)})`; g.shadowBlur = (3 + 11 * env) * k; g.shadowOffsetX = 5 * env * k; g.shadowOffsetY = 7 * env * k;
+            g.beginPath();
+            for (let i = from; i <= N; i++) g.lineTo(at[i][0], -(D - i * sw) * sa / ca);
+            for (let i = N; i >= from; i--) g.lineTo(at[i][0], (D - i * sw) * ca / sa);
+            g.fillStyle = '#e9e6dd'; g.fill();
+            g.restore();
+          };
+          /* on the print below, and on the photo itself where the corner hangs over it; none along the fold, there the paper is whole */
+          cast(0, true);
+          const turn = at.findIndex((q) => q[2] > Math.PI / 2);
+          if (turn >= 0 && turn < N) cast(turn, false);
+        }
+        for (let i = 0; i < N; i++) {
+          const [px, , an] = at[i], c = Math.cos(an), over = Math.cos(an) < 0;
+          if (Math.abs(c) < 0.004) continue;
+          g.save();
+          g.translate(px, 0); g.scale(c, 1); g.translate(-i * sw, 0);
+          g.beginPath(); g.rect(i * sw, -h * 2, Math.min(sw + 0.7 / Math.max(0.12, Math.abs(c)), D - i * sw), h * 4); g.clip();
+          g.rotate(a); g.translate(-ox, -oy);
+          if (over) { g.save(); g.translate(w, 0); g.scale(-1, 1); g.drawImage(back, 0, 0, w, h); g.restore(); } else g.drawImage(front, 0, 0, w, h);
+          /* the lamp is at the upper left: the steeper the paper, the less light it gets */
+          const light = over ? -(0.77 * c - 0.13 * Math.sin(an)) : 0.77 * c - 0.13 * Math.sin(an);
+          g.fillStyle = `rgba(44,40,60,${clamp((1 - light / 0.77) * 0.36, 0, 0.36)})`; g.fillRect(0, 0, w, h);
+          g.restore();
+        }
+        if (!this.target) this.pose(p, -1.5 * env, 1 * env);
+      };
+      const frame = (now) => {
+        if (this.curl !== job) return;
+        const t = clamp((now - job.t0) / HINT.ms, 0, 1), left = job.free ? 1 - inOut(clamp((now - job.free) / 200, 0, 1)) : 1;
+        draw(t, left);
+        if (t < 1 && left > 0) requestAnimationFrame(frame); else this.endCurl();
+      };
+      frame(job.t0);
+      return true;
+    }
+    /* somebody took the stone: the corner drops quickly and the stone stops rocking */
+    letGo() { if (this.curl && !this.curl.free) this.curl.free = performance.now(); (this.nudge || []).forEach((n) => n.cancel()); this.nudge = null; }
+    endCurl() {
+      const c = this.curl;
+      if (!c) return;
+      this.curl = null;
+      c.air.remove();
+      c.p.flat.style.clipPath = '';
+      c.p.el.classList.remove('is-curling');
+      if (!c.p.fly && !c.p.hold && !this.target) this.pose(c.p);
     }
 
     /* until the stone is moved there is nothing below the pile, so no empty room is kept there */
@@ -260,6 +398,7 @@
     over(q) { return Math.abs(q.x - this.cx) < this.w * 0.62 && Math.abs(q.y - this.cy) < this.h * 0.6; }
 
     goStone(to, hand) {
+      this.letGo();
       this.target = { x: to.x, y: to.y };
       this.hand = !!hand;
       if (!this.wide) { this.wide = true; this.room(); }
@@ -352,6 +491,7 @@
       return { l: x - s.left, r: document.documentElement.clientWidth - s.left - x, t: y - s.top, b: window.innerHeight - s.top - y };
     }
     grab(p) {
+      this.letGo(); this.endCurl();
       this.classList.add('is-carrying');
       this.opened = this.wide = true;
       this.room();
@@ -527,6 +667,7 @@
 
     /* The print is cut into strips laid along a curve, so the paper bends as it turns */
     fly(p, a, b, ms, lift, done, noflip, seek) {
+      this.endCurl();
       b = { x: b.x, y: b.y, r: b.r };
       const S = this.small, STRIPS = 20, w = this.w, h = this.h, sw = w / STRIPS, dir = b.x >= a.x ? 1 : -1, back = p.side;
       const rise = S ? 0.17 : 0.03, near = S ? 120 : 60, swing = S && seek ? w * 0.2 * dir : 0;

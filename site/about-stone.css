@@ -46,3 +46,6 @@ photo-stone.on-axis .ps-bar { justify-content: flex-start; text-align: left; pad
 /* a print in the hand passes over the header and the footer */
 photo-stone.is-carrying { z-index: 40; }
 photo-stone.is-carrying .ps-scene { z-index: 1; }
+/* the invitation: the lifted corner of the top print, see draught() in about-stone.js */
+photo-stone .ps-curl { position: absolute; max-width: none; pointer-events: none; }
+photo-stone .ps-print.is-curling .ps-flat { transform: none !important; }
