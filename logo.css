@@ -26,7 +26,7 @@
   /* two-line logo on the left, two rows of links on the right */
   .site-header { padding-top: 14px !important; padding-bottom: 14px !important; }
   .site-header > div { display: flex !important; justify-content: space-between; gap: 20px !important; }
-  .site-header > div > div { flex-direction: column; align-items: flex-end !important; gap: 10px !important; }
+  .site-header > div > div { flex-direction: column; align-items: flex-end !important; gap: 20px !important; }
   .site-header nav { gap: 18px !important; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .logo::after { transition: none; } }
@@ -54,15 +54,6 @@
   .lang-short { display: inline; }
 }
 
-/* Tap area: the links look the same, but a finger gets about 36px in height. The rows and neighbours do not overlap. */
-@media (max-width: 1024px) {
-  .site-header nav a { position: relative; }
-  .site-header nav a::after { content: ''; position: absolute; inset: -14px -11px; }
-}
-@media (max-width: 640px) {
-  .site-header nav a::after { inset: -14px -9px -5px; }
-  .site-header nav + nav a::after { inset: -5px -9px -14px; }
-}
 /* Five links in the header, with Telegram: tighter gaps where the row gets narrow, and no wrapping */
 .site-header .logo + div nav { white-space: nowrap; }
 @media (min-width: 641px) and (max-width: 700px), (min-width: 1025px) and (max-width: 1099px) {
@@ -74,4 +65,35 @@
 @media (max-width: 345px) {
   .site-header > div:has(> .logo) { gap: 10px !important; }
   .site-header .logo + div nav { gap: 11px !important; }
+}
+
+/* Tap area: the links look the same, but each one answers to a press 44px high (40 to 42px on phones).
+   Neighbours meet halfway between the words and never overlap, and nothing sticks out of the header.
+   --tap: half of the gap between links. --tap-lang: half of the gap before the language link.
+   Change them together with the gaps above. */
+.site-header { --tap: 11px; --tap-lang: 28px; --tap-t: 13.5px; --tap-b: 13.5px; --tap-edge: var(--tap); }
+.site-header nav a { position: relative; }
+.site-header nav a::after { content: ''; position: absolute; inset: calc(-1 * var(--tap-t)) calc(-1 * var(--tap)) calc(-1 * var(--tap-b)); }
+.site-header nav a:last-child::after { right: calc(-1 * var(--tap-edge)); }
+.site-header nav a:has(+ .lang)::after { right: calc(-1 * var(--tap-lang)); }
+.site-header nav a.lang::after { left: calc(-1 * var(--tap-lang)); }
+@media (min-width: 641px) {
+  /* a clear border grows the logo's area without moving the drawing */
+  .site-header .logo { box-sizing: content-box; border: solid transparent; border-width: 10px 6px; margin: -10px -6px; }
+  .site-header .logo:focus-visible { outline-offset: 0; }
+}
+@media (max-width: 1180px) { .site-header { --tap-lang: 21px; } }
+@media (min-width: 1025px) and (max-width: 1099px) { .site-header { --tap: 8px; --tap-lang: 18px; } }
+@media (max-width: 767px) { .site-header { --tap-lang: 18px; } }
+@media (min-width: 641px) and (max-width: 700px) { .site-header { --tap: 8px; --tap-lang: 15px; } }
+@media (min-width: 641px) and (max-width: 670px) {
+  .site-header { --tap: 6.5px; --tap-lang: 13.5px; }
+}
+@media (max-width: 640px) {
+  .site-header { --tap: 9px; --tap-lang: 17px; --tap-t: 14px; --tap-b: 10px; --tap-edge: 20px; }
+  .site-header nav + nav { --tap-t: 10px; --tap-b: 14px; }
+}
+@media (max-width: 359px) { .site-header { --tap-edge: 11px; } }
+@media (max-width: 345px) {
+  .site-header { --tap: 5.5px; --tap-lang: 13.5px; --tap-edge: 14px; }
 }
