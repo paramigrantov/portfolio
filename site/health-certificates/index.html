@@ -361,9 +361,16 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
   all.forEach(function (el) {
     el.classList.add("armed");
-    requestAnimationFrame(function () { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); else io.observe(el); });
+    requestAnimationFrame(function () {
+      if (el.getBoundingClientRect().top >= innerHeight) return io.observe(el);
+      /* the heading and the stones of the first screen appear together: wait for the stones, 400 ms at most */
+      var show = function () { el.classList.add("in"); }, scene = el.closest("section");
+      if (window.stonesReady || !scene || !scene.querySelector('falling-stones[scene="hero"]')) return show();
+      addEventListener("stones-ready", show, { once: true });
+      setTimeout(show, 400);
+    });
   });
-  setTimeout(function () { all.forEach(function (el) { el.classList.add("in"); }); }, 2500);
+  requestAnimationFrame(function () { setTimeout(function () { all.forEach(function (el) { el.classList.add("in"); }); }, 2500); });
 })();</script>
 </body>
 </html>
