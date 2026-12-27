@@ -2,7 +2,9 @@
    Every stone has its own shadow, rendered for one lamp (upper left) at several heights: the higher the stone, the wider, paler and farther
    from it the shadow. While a stone falls, the shadow goes through these pictures by the stone's height.
    The thin dark line of contact (-foot, -touch) is there only while the stone touches: light gets into the gap at once.
-   Plays once when it comes into view; with reduced motion the stones simply lie there. Size: --k in stones.css.
+   The first screen: the heading and the stones are one entrance. The page holds the text back until 'stones-ready' (never longer than HOLD in the page's
+   reveal script), so the first stone is already falling while the text appears. The footer plays every time it comes into view.
+   With reduced motion the stones simply lie there. Size: --k in stones.css.
    To replay by hand: document.querySelector('falling-stones').play() */
 (() => {
   const BASE = new URL('.', document.currentScript.src).href;
@@ -42,10 +44,10 @@
 
   const SCENES = {
     hero: {
-      length: 1350,
+      length: 1130,
       frame(t, set) {
         [1, 2, 3].forEach((n, i) => {
-          const t0 = i * 260, up = fall(t, t0, t0 + 330, 18, [[1.3, 130], [0.3, 70]]), seen = clamp((t - t0) / 170), high = up / 18;
+          const t0 = 100 + i * 170, up = fall(t, t0, t0 + 330, 18, [[1.3, 130], [0.3, 70]]), seen = clamp((t - t0) / 170), high = up / 18;
           const turn = [-2.2, 2.6, 5][i] * high + rock(t, t0 + 330, [0.35, 0.7, 1.3][i], 300, 130);
           set('hero-' + n, T, `translateY(${-up}px) rotate(${turn}deg)`); set('hero-' + n, O, seen);
           shadow(set, 'hero-' + n + '-ground', [0, 2.67, 8, 18], up, seen); set('hero-' + n + '-foot', O, seen * touch(up));
@@ -54,10 +56,10 @@
     },
     /* two stones lean on each other: each is tilted inwards and would fall alone */
     lean: {
-      length: 1300,
+      length: 1140,
       frame(t, set) {
         /* both stand almost upright, lose balance and meet: clink; a small recoil and one more, quieter */
-        const START = 180, CLINK = 640;
+        const START = 20, CLINK = 480;
         const away = t < START ? 1 : t < CLINK ? 1 - ((t - START) / (CLINK - START)) ** 2 : fall(t, 0, CLINK, 0, [[0.13, 190], [0.03, 100]]);
         const a = pose('a', -10 * away), b = pose('b', 8 * away);
         for (const [n, p] of [['a', a], ['b', b]]) {
@@ -91,9 +93,17 @@
       this.setAttribute('aria-hidden', 'true');
       this.innerHTML = '<div>' + LAYERS[this.getAttribute('scene')].map((n) => `<img data-l="${n}" src="${DIR}${n}.webp" alt="" draggable="false">`).join('') + '</div>';
       this.moves = [];
-      if (calm.matches || !window.whenSettled) return;
+      const hero = this.scene === SCENES.hero, tell = () => { window.stonesReady = true; window.dispatchEvent(new Event('stones-ready')); };
+      if (calm.matches || !window.whenSettled) { if (hero) tell(); return; }
       this.ready();
-      this.unwait = whenSettled(this, () => pictures(this), () => this.play());
+      const r = this.getBoundingClientRect();
+      if (hero && r.bottom > 0 && r.top < window.innerHeight) {
+        /* a frame is drawn only in an open tab: in a background one both the text and the stones wait for the visitor */
+        pictures(this).then(() => requestAnimationFrame(() => { if (this.isConnected) { tell(); this.play(); } }));
+        return;
+      }
+      if (hero) tell();
+      this.unwait = whenSettled(this, () => pictures(this), () => this.play(), hero ? undefined : () => this.ready());
     }
     disconnectedCallback() { this.unwait && this.unwait(); }
     /* the first frame, waiting */

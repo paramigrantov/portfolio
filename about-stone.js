@@ -30,7 +30,7 @@
   ];
   const CAPTION_AFTER = 5000;
   /* the invitation: its length, ms */
-  const HINT = { ms: 2600 };
+  const HINT = { ms: 2300 };
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const inOut = (t) => t * t * (3 - 2 * t);
@@ -68,22 +68,27 @@
       this.ro = new ResizeObserver(() => this.layout());
       this.ro.observe(this);
       this.layout();
+      /* the photos are heavy: they give way to the first screen and load right after it, or as soon as the pile is a screen away */
+      if (document.readyState === 'complete') this.loadPhotos();
+      else window.addEventListener('load', () => this.loadPhotos(), { once: true });
+      this.photosNear = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) this.loadPhotos(); }, { rootMargin: '150% 0px' });
+      this.photosNear.observe(this);
       this.awaitHint();
     }
-    disconnectedCallback() { this.stopIdle && this.stopIdle(); this.unwait && this.unwait(); this.endCurl(); clearTimeout(this.captionTimer); this.ro && this.ro.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.timer); }
+    loadPhotos() { this.photosNear && this.photosNear.disconnect(); this.prints.forEach((p) => { if (!p.ph.style.backgroundImage) p.ph.style.backgroundImage = `url("${p.item.photo}")`; }); }
+    disconnectedCallback() { this.photosNear && this.photosNear.disconnect(); this.stopIdle && this.stopIdle(); this.unwait && this.unwait(); this.endCurl(); clearTimeout(this.captionTimer); this.ro && this.ro.disconnect(); cancelAnimationFrame(this.raf); clearTimeout(this.timer); }
 
     makePrint(item, i) {
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'ps-print';
       const front = div('ps-face ps-front'), ph = div('ps-photo', front);
-      ph.style.backgroundImage = `url("${item.photo}")`;
       const back = div('ps-face ps-back');
       div('ps-fact', back).textContent = item.fact;
       const flat = div('ps-flat', el);
       flat.append(front, back);
       this.scene.append(el);
-      const p = { el, flat, front, back, item, i, jx: (Math.random() - 0.5) * 16, jy: (Math.random() - 0.5) * 12, jr: (Math.random() - 0.5) * 11, side: 0, x: 0, y: 0, r: 0 };
+      const p = { el, flat, front, back, ph, item, i, jx: (Math.random() - 0.5) * 16, jy: (Math.random() - 0.5) * 12, jr: (Math.random() - 0.5) * 11, side: 0, x: 0, y: 0, r: 0 };
       this.bindPrint(p);
       return p;
     }
@@ -145,7 +150,7 @@
     }
 
     /* ---- the invitation ----
-       Once, when the pile is well in view, a draught lifts the free corner of the top print: the handwriting on the back shows for a moment.
+       Every time the pile comes into view and the stone lies on it, a draught lifts the free corner of the top print: the handwriting on the back shows for a moment.
        The stone holds the print, so the tug rocks it a little: it is loose and can be moved. Then the corner lies down again.
        With reduced motion nothing moves, only the caption comes after a while */
     awaitHint() {
@@ -156,13 +161,16 @@
       /* the picture and the handwriting are needed for the curl: without them the pile just lies there */
       const photo = new Image(), font = document.fonts ? document.fonts.load('24px "Bad Script"', top.item.fact) : null;
       photo.src = top.item.photo;
-      this.unwait = whenSettled(top.el, () => Promise.all([photo.decode(), font]).catch(() => {}), () => { if (photo.naturalWidth) this.hint(photo); this.captionTimer = setTimeout(() => this.awaitCaption(), HINT.ms); });
+      this.unwait = whenSettled(top.el, () => Promise.all([photo.decode(), font]).catch(() => {}), () => {
+        if (photo.naturalWidth && this.pile[0] === top) this.hint(photo);
+        if (!this.invited) { this.invited = true; this.captionTimer = setTimeout(() => this.awaitCaption(), HINT.ms); }
+      }, () => { if (this.curl) { this.letGo(); this.endCurl(); } });
     }
     hint(photo) {
-      if (this.opened || !this.on || this.target || this.busy || !this.draught(photo)) return;
+      if (this.opened || !this.on || this.raf || this.busy || !this.draught(photo)) return;
       const [shadow, body] = this.stone.querySelectorAll('img'), N = 40;
       /* the tug comes when the corner is almost up; the rocking dies out by itself */
-      const at = (t) => { const q = t - 0.24; return q < 0 ? [0, 0] : [Math.exp(-q * 5.2) * Math.sin(q * 25), Math.exp(-q * 4.4) * Math.sin(Math.min(q * 25, Math.PI * 1.02) )]; };
+      const at = (t) => { const q = t - 0.19; return q < 0 ? [0, 0] : [Math.exp(-q * 5.2) * Math.sin(q * 25), Math.exp(-q * 4.4) * Math.sin(Math.min(q * 25, Math.PI * 1.02) )]; };
       const way = Array.from({ length: N + 1 }, (_, i) => at(i / N));
       this.nudge = [
         body.animate(way.map(([rock, pull]) => ({ transform: `translate(${pull * 4 + rock * 1.4}px, ${-pull * 3}px) rotate(${rock * 5.2}deg)` })), HINT.ms),
@@ -215,8 +223,8 @@
       const job = this.curl = { p, air, t0: performance.now(), free: 0 };
       const draw = job.draw = (t, ease = 1) => {
         /* lifts, flutters against the stone's weight, lies down */
-        const env = (t < 0.36 ? inOut(t / 0.36) : t < 0.58 ? 1 : 1 - inOut((t - 0.58) / 0.42)) * ease;
-        const bend = (158 + Math.sin((t - 0.4) * 34) * 9 * clamp((t - 0.3) * 6, 0, 1)) * env * Math.PI / 180;
+        const env = (t < 0.3 ? inOut(t / 0.3) : t < 0.58 ? 1 : 1 - inOut((t - 0.58) / 0.42)) * ease;
+        const bend = (158 + Math.sin((t - 0.34) * 34) * 9 * clamp((t - 0.24) * 6, 0, 1)) * env * Math.PI / 180;
         const at = []; let x = 0, z = 0;
         for (let i = 0; i < N; i++) { const an = bend * Math.min(1, (i + 0.5) / N / 0.56); at.push([x, z, an]); x += Math.cos(an) * sw; z += Math.sin(an) * sw; }
         at.push([x, z, bend]);
@@ -253,7 +261,7 @@
           g.fillStyle = `rgba(44,40,60,${clamp((1 - light / 0.77) * 0.36, 0, 0.36)})`; g.fillRect(0, 0, w, h);
           g.restore();
         }
-        if (!this.target) this.pose(p, -1.5 * env, 1 * env);
+        if (!this.raf) this.pose(p, -1.5 * env, 1 * env);
       };
       const frame = (now) => {
         if (this.curl !== job) return;
@@ -273,7 +281,7 @@
       c.air.remove();
       c.p.flat.style.clipPath = '';
       c.p.el.classList.remove('is-curling');
-      if (!c.p.fly && !c.p.hold && !this.target) this.pose(c.p);
+      if (!c.p.fly && !c.p.hold && !this.raf) this.pose(c.p);
     }
 
     /* until the stone is moved there is nothing below the pile, so no empty room is kept there */
