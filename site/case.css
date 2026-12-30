@@ -28,10 +28,11 @@
 }
 .stages { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(16,16,20,0.12); }
 .stages li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 180px; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(16,16,20,0.12); font-size: 16px; line-height: 1.5; align-items: baseline; }
-.stages .n { font-family: 'Fragment Mono', monospace; font-size: 12px; color: #6f6f7d; }
-.stages .s { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #55555f; }
-.stages .s .demo-dot { margin-top: 6px; }
-@media (max-width: 640px) { .stages li { grid-template-columns: 24px minmax(0, 1fr); } .stages .s { grid-column: 2; } }
+/* Number, text and status share the baseline of the first line. The number is raised to the middle of the capitals: a 12px digit on the common baseline looks lower than 16px text. The dot is out of the flow, or its edge becomes the baseline of the status */
+.stages .n { position: relative; top: -1.5px; font-family: 'Fragment Mono', monospace; font-size: 12px; color: #6f6f7d; }
+.stages .s { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.45; color: #55555f; }
+.stages .s .demo-dot { position: absolute; left: 0; top: 0.72em; margin-top: -4px; }
+@media (max-width: 640px) { .stages li { grid-template-columns: 24px minmax(0, 1fr); row-gap: 8px; } .stages .s { grid-column: 2; } }
 .duo figure, .tiles figure { margin: 0; }
 .duo, .tiles { max-width: 1280px; margin: 0 auto; }
 .duo .zoom, .tiles .zoom { box-shadow: 0 24px 60px rgba(var(--shade, 40,63,87),0.18); }
