@@ -117,15 +117,15 @@
         <div style="display:flex; flex-direction:column; gap:24px; max-width:62ch">
           <div>
             <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Результат</p>
-            <div class="key"><p style="margin:0">Отчёт собирают за&nbsp;30&nbsp;минут вместо двух&nbsp;дней</p><p style="margin:8px 0 0; font-size:16px; line-height:1.55; color:#3a3a44">MVP запущен, средняя доля актуальных медкнижек выросла</p></div>
+            <p class="key">Отчёт собирают за&nbsp;30&nbsp;минут вместо двух&nbsp;дней</p>
           </div>
           <div>
-            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Задача</p>
-            <p style="margin:0; font-size:16px; line-height:1.55">Перенести на <span style="white-space:nowrap">HR-платформу</span> отчёт, который аналитики собирали вручную. Цель бизнеса: не меньше 80% курьеров с актуальной медкнижкой, иначе есть риск приостановки работы.</p>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Контекст</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">Курьеры обязаны иметь действующую медкнижку. Нанимают их&nbsp;компании-партнёры, а&nbsp;заказчик контролирует результат. Цель бизнеса: не&nbsp;меньше 80% курьеров с&nbsp;актуальной медкнижкой, иначе есть риск приостановки работы.</p>
           </div>
           <div>
-            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Что я сделала</p>
-            <p style="margin:0; font-size:16px; line-height:1.55">Показала, что отчёт закрывает только первый из четырёх шагов работы с медкнижками. Спроектировала MVP и концепт следующих версий, по нему команда определила роадмап.</p>
+            <p style="margin:0 0 8px; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Интерфейс</p>
+            <p style="margin:0; font-size:16px; line-height:1.55">Собран на&nbsp;готовой дизайн-системе, чтобы быстрее запустить MVP. Моя работа здесь в&nbsp;логике: что&nbsp;показать, в&nbsp;каком порядке и&nbsp;что&nbsp;отложить.</p>
           </div>
         </div>
         <div data-grid="meta" style="display:grid; grid-template-columns:1fr 1fr; gap:24px 40px; margin-top:24px; padding-top:24px; border-top:1px solid rgba(16,16,20,0.12)">
@@ -174,79 +174,33 @@
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px; padding-top:8px">
-        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Проблема</p>
-        <h2 data-read="Дошли: 1. Решения о курьерах принимали по…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Решения о&nbsp;курьерах принимали по&nbsp;устаревшим данным</h2>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch"><p style="margin:0; font-size:16px; line-height:1.6">Курьеры обязаны иметь действующую медкнижку, бумажную или электронную. Нанимают их компании-партнёры, они же отвечают за данные, а заказчик контролирует результат.</p><div data-grid="pair" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:8px; background:rgba(16,16,20,0.12)">
-          <div style="background:#fff; padding:24px">
-            <p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">2</p>
-            <p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">системы-источника, данные в них расходятся</p>
-          </div>
-          <div style="background:#fff; padding:24px">
-            <p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">1–2 раза</p>
-            <p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">в неделю партнёры получали сводный отчёт</p>
-          </div>
-          <div style="background:#fff; padding:24px">
-            <p style="margin:0; font-size:28px; line-height:1.15; letter-spacing:-0.03em">2 дня</p>
-            <p style="margin:6px 0 0; font-size:14px; line-height:1.45; color:#55555f">в неделю аналитики собирали его вручную</p>
-          </div>
-        </div>
-        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li>Многие партнёры ведут свои таблицы, потому что отчёт устаревает</li><li>Электронные медкнижки в отчёт не попадают</li><li>Исправления вносят в&nbsp;1С, а доступ к&nbsp;ней есть не у&nbsp;всех менеджеров</li></ul><figure style="margin:8px 0 0"><img class="board" src="../../assets/cjm-ru.webp" width="1280" height="720" loading="lazy" alt="CJM работы с медкнижками: семь этапов от найма до продления, по строкам шаги, артефакты, проблемы, точки контакта и идеи респондентов"><figcaption class="cap">CJM работы с медкнижками,&nbsp;NDA</figcaption>
-        </figure></div>
-    </div>
-
-    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Исследование</p>
-        <h2 data-read="Дошли: 2. Отчёт закрывал только первый шаг из…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Отчёт закрывал только первый шаг из&nbsp;четырёх</h2>
+        <h2 data-read="Дошли: 1. Отчёт находил проблему, но не помогал…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Отчёт находил проблему, но&nbsp;не&nbsp;помогал её решить</h2>
       </div>
-      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch"><p style="margin:0; font-size:16px; line-height:1.6">Я провела 11 интервью с&nbsp;менеджерами партнёров и&nbsp;заказчика, собрала CJM, а&nbsp;на&nbsp;двух <span style="white-space:nowrap">JTBD-воркшопах</span> вместе с&nbsp;продактом и&nbsp;аналитиком разложила работу с&nbsp;медкнижками на&nbsp;четыре шага:</p>
-        <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li>Найти проблему</li><li>Понять причину</li><li>Исправить данные</li><li>Довести курьера до&nbsp;результата</li></ol><p style="margin:0; font-size:16px; line-height:1.6">Отчёт, который просил бизнес, закрывал только первый шаг</p>
-        <p style="margin:0; font-size:16px; line-height:1.6">MVP решили строить вокруг мониторинга, но так, чтобы следующие шаги ложились на&nbsp;него без переделки</p>
-        <p style="margin:0; font-size:16px; line-height:1.6">Первым пользователем выбрали менеджера партнёра: таких пользователей большинство, и&nbsp;всю работу с&nbsp;данными делают они</p>
-        <figure style="margin:8px 0 0"><img class="board" src="../../assets/job-stories-ru.webp" width="1280" height="720" loading="lazy" alt="Доска с JTBD-воркшопов: job stories и фичи для менеджера и руководителя компании-партнёра и менеджера массподбора клиента"><figcaption class="cap">Job stories с <span style="white-space:nowrap">JTBD-воркшопов</span>,&nbsp;NDA</figcaption>
-        </figure>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">Бизнес просил перенести отчёт <span style="white-space:nowrap">на&nbsp;HR-платформу</span>. По&nbsp;интервью и&nbsp;воркшопам с&nbsp;продактом и&nbsp;аналитиком я&nbsp;разложила работу менеджера партнёра на&nbsp;шаги. По&nbsp;ним решали, что&nbsp;войдёт в&nbsp;MVP:</p>
+        <ol class="stages"><li><span class="n">1</span><span><strong style="font-weight:600">Найти проблему.</strong> Отчёт устаревал, и&nbsp;партнёры вели свои таблицы</span><span class="s"><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span><span>MVP</span></span></li><li><span class="n">2</span><span><strong style="font-weight:600">Понять причину.</strong> Данные в&nbsp;двух системах расходились</span><span class="s"><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span><span>MVP</span></span></li><li><span class="n">3</span><span><strong style="font-weight:600">Исправить данные.</strong> Исправления вносят в&nbsp;1С, а&nbsp;доступ к&nbsp;ней есть не&nbsp;у&nbsp;всех</span><span class="s"><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span><span>MVP: выгрузка в&nbsp;Excel</span><span style="display:block; position:relative; margin-top:8px"><span class="demo-dot" style="left:-18px; background:#465EE2" aria-hidden="true"></span>Концепт: данные хранятся и&nbsp;меняются только на&nbsp;платформе</span></span></li><li><span class="n">4</span><span><strong style="font-weight:600">Довести курьера до&nbsp;результата.</strong> Нужны ответственный, напоминания и&nbsp;история</span><span class="s"><span class="demo-dot" style="background:#465EE2" aria-hidden="true"></span><span>Концепт</span></span></li></ol>
       </div>
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Решение</p>
-        <h2 data-read="Дошли: 3. Модель статусов: что случилось, почему…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Модель статусов: что&nbsp;случилось, почему и&nbsp;что&nbsp;делать первым</h2>
+        <h2 data-read="Дошли: 2. Один список, где сверху самые срочные" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Один список, где сверху самые срочные</h2>
       </div>
-      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch"><p style="margin:0; font-size:16px; line-height:1.6">Технический сервис уже сверял данные с&nbsp;Реестром, но его состояния не отвечали на&nbsp;вопросы менеджера. Вместе с&nbsp;<span style="white-space:nowrap">бизнес-аналитиком</span> я разделила статус, причину и&nbsp;срочность.</p><ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li><strong style="font-weight:600">Статус:</strong> действительна ли медкнижка. Если проблем несколько, в&nbsp;строке стоит самая критичная</li><li><strong style="font-weight:600">Причина:</strong> что именно не так, полный список в&nbsp;подсказке</li><li><strong style="font-weight:600">Срочность:</strong> сколько дней осталось до&nbsp;медосмотра и&nbsp;аттестации, сколько часов новичок отработал без медкнижки</li></ul><p style="margin:0; font-size:16px; line-height:1.6">Эти термины сразу вошли в&nbsp;документацию, по&nbsp;ним же разработка обсуждала реализацию</p><figure style="margin:8px 0 0"><img class="board" src="../../assets/status-model-ru.webp" width="1280" height="720" loading="lazy" alt="Схема переходов между статусами медкнижки"><figcaption class="cap">Модель статусов: статус, причина и срочность разделены,&nbsp;NDA</figcaption>
-        </figure></div>
-    </div>
-
-    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px; padding-top:8px">
-        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">MVP</p>
-        <h2 data-read="Дошли: 4. Таблица, которая сразу показывает, кем…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Таблица, которая сразу показывает, кем заниматься</h2>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <div class="pairs"><div class="pair"><div><p class="k">Узнали</p><p>Партнёрам нужны только проблемные курьеры</p></div><div><p class="k">Сделали</p><p>Один список вместо вкладок по&nbsp;статусам. В&nbsp;строке сразу видно, что&nbsp;случилось, почему и&nbsp;сколько осталось дней</p></div></div><div class="pair"><div><p class="k">Узнали</p><p>На&nbsp;тесте статусы поняли, но&nbsp;не&nbsp;поняли, откуда данные: из&nbsp;1С или из&nbsp;приложения курьера</p></div><div><p class="k">Сделали</p><p>Добавила значок источника с&nbsp;подсказкой</p></div></div></div>
+        <div class="key"><p style="margin:0">Выгрузку в&nbsp;Excel оставили, хотя файл с&nbsp;персональными данными создаёт риск утечки.</p><p style="margin:8px 0 0; font-size:16px; line-height:1.55; color:#3a3a44">Без неё MVP не закрывал базовую работу, исправление данных. Отказ от&nbsp;выгрузки заложили в&nbsp;следующую версию.</p></div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch"><p style="margin:0; font-size:16px; line-height:1.6">Ресурсы разработки были ограничены, поэтому интерфейс остался таблицей: такое решение быстрее, а&nbsp;пользователи и&nbsp;так работают со&nbsp;списками и&nbsp;фильтрами</p><div class="pairs">
-          <div class="pair">
-            <div><p class="k">Узнали</p><p>Партнёрам нужны только проблемные курьеры</p></div>
-            <div><p class="k">Сделали</p><p>Один список, отсортированный по срочности, вместо вкладок по статусам: те, с кем нужно работать сегодня, стоят сверху</p></div>
-          </div>
-          <div class="pair">
-            <div><p class="k">Узнали</p><p>Статусы и причины поняли, но не понимали, откуда данные: из 1С или из приложения курьера</p></div>
-            <div><p class="k">Сделали</p><p>Индикатор источника с подсказкой</p></div>
-          </div>
-          <div class="pair">
-            <div><p class="k">Узнали</p><p>Исправлять данные всё равно нужно в 1С, а доступ есть не у всех</p></div>
-            <div><p class="k">Сделали</p><p>Выгрузку в Excel по текущим фильтрам сразу в формате импорта 1С, ФИО и телефон в разных колонках</p></div>
-          </div>
-        </div>
-        <div class="key"><p style="margin:0">Выгрузку в&nbsp;Excel оставили, хотя файл с&nbsp;персональными данными создаёт риск утечки</p><p style="margin:8px 0 0; font-size:16px; line-height:1.55; color:#3a3a44">Без неё MVP не закрывал базовую работу, исправление данных. Отказ от&nbsp;выгрузки заложили в&nbsp;следующую версию.</p></div><p style="margin:0; font-size:16px; line-height:1.6">Отложили: расчёт доли, редактирование на&nbsp;платформе, ответственных и&nbsp;комментарии, уведомления курьерам</p></div>
     </div>
 
   </section>
 
   <section class="demo-band" data-pad="" aria-label="MVP: таблица и две детали">
     <div class="tiles">
-      <figure class="w4"><figcaption><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span><span>Самые срочные сверху</span></figcaption><button type="button" id="zoom-tile" class="zoom" aria-label="Увеличить: Таблица мониторинга медкнижек: срочные курьеры сверху, открыта подсказка с причиной"><img src="../../assets/medbook/table-tile.webp" alt="Таблица мониторинга медкнижек: срочные курьеры сверху, открыта подсказка с причиной" loading="lazy"></button></figure>
-      <figure><figcaption><span>Все причины и что делать, в подсказке</span></figcaption><button type="button" id="zoom-reasons" class="zoom" aria-label="Увеличить: Подсказка в таблице: две причины у одного курьера и что с ними делать"><img src="../../assets/medbook/reasons.webp" alt="Подсказка в таблице: две причины у одного курьера и что с ними делать" loading="lazy"></button></figure>
-      <figure><figcaption><span>Откуда данные: значок с подсказкой</span></figcaption><button type="button" id="zoom-source" class="zoom" aria-label="Увеличить: Значок рядом с номером медкнижки и подсказка с источником данных"><img src="../../assets/medbook/source.webp" alt="Значок рядом с номером медкнижки и подсказка с источником данных" loading="lazy"></button></figure>
+      <figure class="w4"><figcaption><span class="demo-dot" style="background:#2E2E2E" aria-hidden="true"></span><span>MVP: самые срочные сверху</span></figcaption><button type="button" id="zoom-tile" class="zoom" aria-label="Увеличить: Таблица мониторинга медкнижек: срочные курьеры сверху, открыта подсказка с причиной"><img src="../../assets/medbook/table-tile.webp" alt="Таблица мониторинга медкнижек: срочные курьеры сверху, открыта подсказка с причиной" loading="lazy"></button></figure>
+      <figure><figcaption><span>Причины и&nbsp;что&nbsp;с&nbsp;ними делать</span></figcaption><button type="button" id="zoom-reasons" class="zoom" aria-label="Увеличить: Подсказка в таблице: две причины у одного курьера и что с ними делать"><img src="../../assets/medbook/reasons.webp" alt="Подсказка в таблице: две причины у одного курьера и что с ними делать" loading="lazy"></button></figure>
+      <figure><figcaption><span>Данные пришли из&nbsp;приложения курьера</span></figcaption><button type="button" id="zoom-source" class="zoom" aria-label="Увеличить: Значок рядом с номером медкнижки и подсказка с источником данных"><img src="../../assets/medbook/source.webp" alt="Значок рядом с номером медкнижки и подсказка с источником данных" loading="lazy"></button></figure>
     </div>
   </section>
 
@@ -255,13 +209,15 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Концепт</p>
-        <h2 data-read="Дошли: 5. Источником данных становится платформа" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Источником данных становится платформа</h2>
+        <h2 data-read="Дошли: 3. Источником данных становится платформа" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Источником данных становится платформа</h2>
       </div>
-      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch"><p style="margin:0; font-size:16px; line-height:1.6">Одновременно с&nbsp;MVP я подготовила концепт следующих версий: данные вносят на&nbsp;платформе, а&nbsp;1С только получает их. Стейкхолдеры его согласовали, и&nbsp;по&nbsp;нему команда определила технический роадмап.</p><blockquote style="margin:0; padding:20px 24px; background:var(--key); border-radius:10px">
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <p style="margin:0; font-size:16px; line-height:1.6">MVP остаётся зависимым от&nbsp;1С, поэтому одновременно с&nbsp;ним я&nbsp;подготовила концепт следующих версий: данные вносят на&nbsp;платформе, а&nbsp;1С только получает их. Стейкхолдеры его согласовали</p>
+        <blockquote style="margin:0; padding:20px 24px; background:var(--key); border-radius:10px">
           <p style="margin:0; font-size:16px; line-height:1.55">Мониторинг → Исправление → Управление → Автоматизация</p>
           <p style="margin:8px 0 0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Роадмап, MVP закрывает первый этап</p>
         </blockquote>
-      <p style="margin:0; font-size:16px; line-height:1.6">Отдельно концепт не тестировали, он опирается на&nbsp;интервью и&nbsp;результаты теста MVP</p></div>
+      </div>
     </div>
 
   </section>
@@ -280,23 +236,17 @@
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px; padding-top:8px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Итог</p>
-        <h2 data-read="Дошли: 6. MVP запущен, отчёт собирают за 30…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">MVP запущен, отчёт собирают за&nbsp;30&nbsp;минут вместо двух&nbsp;дней</h2>
+        <h2 data-read="Дошли: 4. Меньше ошибок и общий язык с…" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Меньше ошибок и&nbsp;общий язык с&nbsp;разработкой</h2>
       </div>
-      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch"><ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li><strong style="font-weight:600">Отчёт быстрее.</strong> Данные выгружаются из&nbsp;одного места. Долю аналитики <span style="white-space:nowrap">по-прежнему</span> считают сами, платформа пока этого не умеет</li><li><strong style="font-weight:600">Доля выросла.</strong> Средняя доля актуальных медкнижек стала выше, до&nbsp;нужного уровня её подтягивают быстрее</li><li><strong style="font-weight:600">Меньше ошибок.</strong> Фильтры показывают ошибки сразу по&nbsp;многим курьерам, поэтому меньше курьеров ошибочно числится без медкнижки</li></ul><p style="margin:0; font-size:16px; line-height:1.6">Job stories мы собирали вместе с&nbsp;продактом и&nbsp;аналитиком, модель данных и&nbsp;статусов с&nbsp;аналитикой и&nbsp;разработкой. По&nbsp;словам техлида, так гораздо проще выстраивать архитектуру.</p></div>
-    </div>
-
-    <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
-      <div style="position:sticky; top:96px; padding-top:8px">
-        <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Другие задачи</p>
-        <h2 data-read="Дошли: 7. Что ещё я делала на HR-платформе" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">Что ещё я&nbsp;делала <span style="white-space:nowrap">на&nbsp;HR-платформе</span></h2>
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch">
+        <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li><strong style="font-weight:600">Ошибки.</strong> Фильтры показывают их&nbsp;сразу по&nbsp;многим курьерам, поэтому меньше курьеров ошибочно числится без медкнижки</li><li><strong style="font-weight:600">Термины.</strong> Статус, причина и&nbsp;срочность вошли в&nbsp;документацию. По&nbsp;словам техлида, так гораздо проще выстраивать архитектуру</li><li><strong style="font-weight:600">Чего пока нет.</strong> Долю актуальных медкнижек аналитики <span style="white-space:nowrap">по-прежнему</span> считают сами. Концепт отдельно не&nbsp;тестировали, он опирается на&nbsp;интервью и&nbsp;тест MVP</li></ul>
       </div>
-      <div style="display:flex; flex-direction:column; gap:18px; max-width:66ch"><ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.6"><li><strong style="font-weight:600">Реферальная программа.</strong> Спроектировала MVP: заявки не&nbsp;теряются в&nbsp;Excel, курьер видит статус в&nbsp;приложении. Обращения в&nbsp;поддержку по&nbsp;этому вопросу снизились почти до&nbsp;нуля</li><li><strong style="font-weight:600">Аналитика найма.</strong> Ежедневный отчёт заменил тяжёлые файлы Excel, менеджеры быстрее реагируют</li><li><strong style="font-weight:600">Доступность курьеров.</strong> Курьеров без интервалов находят и&nbsp;обрабатывают быстрее</li><li><strong style="font-weight:600"><span style="white-space:nowrap">UI-кит</span> платформы.</strong> Пересобрала многие компоненты</li></ul></div>
     </div>
 
     <div data-reveal="" data-grid="split" style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; padding-bottom:96px">
       <div style="position:sticky; top:96px">
         <p style="margin:0; font-family:'Fragment Mono', monospace; font-size:12px; letter-spacing:0.05em; color:#6f6f7d">Подробнее</p>
-        <h2 data-read="Дошли: 8. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
+        <h2 data-read="Дошли: 5. О чём могу рассказать на интервью" style="margin:8px 0 0; font-size:28px; font-weight:400; letter-spacing:-0.03em; line-height:1.15; max-width:22ch">О&nbsp;чём могу рассказать на&nbsp;интервью</h2>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; max-width:66ch">
         <div style="display:flex; flex-direction:column; gap:16px">
@@ -321,14 +271,14 @@
   </section>
 
   <nav class="nx" aria-label="Следующий кейс">
-    <a data-umami-event="Следующий кейс" data-reveal="" href="../../ru/insurance-workspace/">
+    <a data-umami-event="Следующий кейс" data-reveal="" href="../../ru/partner-onboarding/">
       <div class="nx-text">
         <p class="nx-label">Следующий кейс</p>
-        <h2 data-read="Дошли: блок «Следующий кейс»">Кабинет страхового агента</h2>
-        <p class="nx-sub">Один сервис вместо нескольких порталов: договоры, клиенты и&nbsp;доход агента</p>
+        <h2 data-read="Дошли: блок «Следующий кейс»">Платформа подключения партнёров</h2>
+        <p class="nx-sub">От&nbsp;лендинга для&nbsp;заявок к&nbsp;личному кабинету партнёра</p>
         <span class="nx-go">Смотреть кейс →</span>
       </div>
-      <span class="nx-cover nx-insurance" aria-hidden="true"><img class="s1" src="../../assets/insurance/home.webp" width="2400" height="1493" alt="" loading="lazy"><img class="s2" src="../../assets/insurance/phone-terms.webp" width="750" height="1625" alt="" loading="lazy"></span>
+      <span class="nx-cover nx-partners" aria-hidden="true"><img class="s1" src="../../assets/partners/landing.webp" width="2000" height="1250" alt="" loading="lazy"><img class="s2" src="../../assets/partners/status-partner.webp" width="1120" height="1240" alt="" loading="lazy"></span>
     </a>
   </nav>
 
