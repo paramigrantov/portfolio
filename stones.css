@@ -14,3 +14,8 @@ falling-stones [data-l="hero-3"] { transform-origin: 229px 91px; }
 falling-stones [data-l="a"], falling-stones [data-l="a-shade"] { transform-origin: 48.13px 73.78px; }
 falling-stones [data-l="b"], falling-stones [data-l="b-shade"] { transform-origin: 109.3px 62.24px; }
 @media (max-width: 760px) { falling-stones[scene="hero"] { --k: .75; } falling-stones[scene="lean"] { --k: 1; } }
+/* the pebble beside the label "Результат": out of the flow, so the text keeps to the axis */
+falling-stones[scene="result"] [data-l="hero-3"] { transform-origin: 229.97px 72.91px; }
+p:has(> falling-stones) { position: relative; width: fit-content; }
+falling-stones[scene="result"] { --k: .6; position: absolute; left: calc(100% + 10px); bottom: -2px; margin: 0; width: calc(54px * var(--k)); height: calc(41px * var(--k)); }
+falling-stones[scene="result"] > div { left: calc(-202px * var(--k)); bottom: calc(-17px * var(--k)); width: 320px; height: 110px; transform-origin: 0 100%; }
